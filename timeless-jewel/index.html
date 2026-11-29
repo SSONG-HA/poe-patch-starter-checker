@@ -110,6 +110,8 @@
   .hint{font-size:11.5px; color:var(--muted); line-height:1.6; margin-top:8px}
   .hint b{color:var(--text2)}
   .grid{display:grid; gap:12px}
+  .grid > *{min-width:0}
+  .card{min-width:0}
   @media (min-width:960px){
     .grid.two{grid-template-columns:1fr 1fr}
     .grid.step2{grid-template-columns:392px minmax(0,1fr)}
@@ -119,7 +121,7 @@
   label.f{display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin:10px 0 5px; letter-spacing:.02em}
   label.f:first-child{margin-top:0}
   textarea, input[type=text], input[type=number], select{
-    width:100%; background:#0a0a0e; color:var(--text); border:1px solid #2b2833;
+    width:100%; min-width:0; max-width:100%; background:#0a0a0e; color:var(--text); border:1px solid #2b2833;
     border-radius:10px; padding:10px 11px; font-size:13px; outline:none; transition:.15s;
     min-height:42px;
   }
