@@ -1212,6 +1212,11 @@ function runSearch(auto){
     return {id, type: n[5], alloc: state.allocated.has(id)};
   }).filter(n => n.type !== 'None');
 
+  if (allocScope && !nodes.some(n => n.alloc)){
+    $('searchStatus').innerHTML = `<span class="warn">이 슬롯(${esc(sock.label)}) 반경에는 찍은 노드가 없습니다 — 지도에서 다른 소켓을 고르거나 ‘반경 전체 기준’으로 바꿔 주세요.</span>`;
+    return;
+  }
+
   const t0 = performance.now();
   state.results = [];
   let seed = jw.min;
@@ -1636,7 +1641,8 @@ function mapBuild(){
     const g = mEl('g');
     g.appendChild(mEl('circle', {cx:n[3], cy:n[4], r:150, fill:'#1d1709', stroke:'#d7b45a',
                                  'stroke-width':1.6, 'vector-effect':'non-scaling-stroke'}));
-    const t = mEl('text', {x:n[3], y:n[4] - 235, 'text-anchor':'middle', fill:'#e8d9ae'});
+    const t = mEl('text', {x:n[3], y:n[4] - 235, 'text-anchor':'middle', fill:'#e8d9ae',
+                           stroke:'#0a0a0c', 'stroke-width':3, 'paint-order':'stroke', 'stroke-linejoin':'round'});
     t.textContent = n[2];
     t.dataset.fs = '12';
     MV.txt.push(t);
@@ -1650,7 +1656,8 @@ function mapBuild(){
     const g = mEl('g');
     g.appendChild(mEl('circle', {cx:c[1], cy:c[2], r:210, fill:'rgba(215,180,90,.10)', stroke:'#8d8163',
                                  'stroke-width':1.4, 'vector-effect':'non-scaling-stroke'}));
-    const t = mEl('text', {x:c[1], y:c[2] + 430, 'text-anchor':'middle', fill:'#a89c84'});
+    const t = mEl('text', {x:c[1], y:c[2] + 430, 'text-anchor':'middle', fill:'#b6a98e',
+                           stroke:'#0a0a0c', 'stroke-width':3, 'paint-order':'stroke'});
     t.textContent = c[3];
     t.dataset.fs = '12';
     MV.txt.push(t);
@@ -1663,7 +1670,8 @@ function mapBuild(){
     const g = mEl('g', {'class':'msock'});
     const dia = mEl('path', {d:`M${s.x} ${s.y-200}L${s.x+200} ${s.y}L${s.x} ${s.y+200}L${s.x-200} ${s.y}Z`,
                              fill:'#1b1608', stroke:'#8d7440', 'stroke-width':1.2, 'vector-effect':'non-scaling-stroke'});
-    const em = mEl('text', {x:s.x, y:s.y + 1, 'text-anchor':'middle', 'dominant-baseline':'central', fill:'#ffe08a'});
+    const em = mEl('text', {x:s.x, y:s.y + 1, 'text-anchor':'middle', 'dominant-baseline':'central', fill:'#ffe08a',
+                           stroke:'#0a0a0c', 'stroke-width':2.5, 'paint-order':'stroke'});
     em.textContent = '💎';
     em.dataset.fs = '15';
     MV.txt.push(em);
@@ -1672,7 +1680,7 @@ function mapBuild(){
     const ring = mEl('circle', {cx:s.x, cy:s.y, r:265, fill:'none', stroke:'#f2cb6d', 'stroke-width':1.8,
                                 'vector-effect':'non-scaling-stroke', opacity:0, 'pointer-events':'none'});
     const lab = mEl('text', {x:s.x, y:s.y + 330, 'text-anchor':'middle', fill:'#ffe08a', opacity:0,
-                             'pointer-events':'none'});
+                             'pointer-events':'none', stroke:'#0a0a0c', 'stroke-width':3, 'paint-order':'stroke'});
     lab.dataset.fs = '11';
     MV.txt.push(lab);
     g.appendChild(dia); g.appendChild(em); g.appendChild(hit); g.appendChild(ring); g.appendChild(lab);
@@ -1712,6 +1720,7 @@ function mapApply(){
   MV.world.setAttribute('transform', `translate(${MV.tx.toFixed(2)} ${MV.ty.toFixed(2)}) scale(${MV.s.toFixed(5)})`);
   for (const el of MV.txt){
     el.setAttribute('font-size', Math.max(7, +el.dataset.fs / MV.s).toFixed(2));
+    if (el.getAttribute('stroke')) el.setAttribute('stroke-width', (3 / MV.s).toFixed(2));
   }
   mapLabelVis();
 }
