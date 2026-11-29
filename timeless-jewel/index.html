@@ -1309,7 +1309,7 @@ function recommendOptions(){
       if (have.has(sid) || !avail.has(sid)) continue;
       const info = avail.get(sid);
       state.options.push({sid, label:info.label, sub:info.sub, lo:info.lo, hi:info.hi, scale:info.scale,
-                          count: state.options.length < 2 ? 1 : 0, minRoll:'', tag:'추천', why:''});
+                          count: 0, minRoll:'', tag:'가능', why:'이 주얼에서 나오는 효과'});
       have.add(sid);
     }
   }
