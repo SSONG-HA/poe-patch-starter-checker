@@ -117,9 +117,13 @@
   .chip b{color:var(--gold)}
 
   /* 패시브 트리 지도 */
-  .treemap{position:relative;width:100%;height:560px;border:1px solid var(--line);border-radius:9px;
+  .treemap{position:relative;width:100%;height:640px;border:1px solid var(--line);border-radius:9px;
     overflow:hidden;background:radial-gradient(circle at 50% 45%, #111116, #09090b 72%)}
   .treemap svg{display:block;cursor:grab;touch-action:none;user-select:none}
+  .mapflex{display:flex;gap:12px;align-items:stretch}
+  .mapside{flex:0 0 265px;display:flex;flex-direction:column;gap:9px;min-width:0}
+  .mapside .mt{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.3px}
+  .mapside .panel{border:1px solid #262631;border-radius:8px;padding:8px 9px;background:#101015}
   .treemap .maptip{position:absolute;pointer-events:none;background:rgba(20,20,26,.97);border:1px solid var(--line);
     border-radius:6px;padding:5px 8px;font-size:11.5px;max-width:300px;box-shadow:0 4px 14px rgba(0,0,0,.55);z-index:5}
   .treemap .maptip .s{color:var(--muted);font-size:11px;margin-top:2px}
@@ -168,7 +172,10 @@
           <select id="conqSel"></select>
         </div>
         <div>
-          <label class="f">슬롯 위치 <button class="mini" id="btnMapGo" style="float:right;padding:0 6px;font-size:10.5px">지도 ↓</button></label>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:7px 0 3px">
+            <span class="f" style="margin:0">슬롯 위치</span>
+            <button class="mini" id="btnMapGo" style="padding:0 6px;font-size:10.5px">지도에서 보기 ↓</button>
+          </div>
           <select id="socketSel"></select>
         </div>
       </div>
@@ -207,19 +214,30 @@
     <div class="card mapcard" id="mapCard">
       <h2>🗺️ 패시브 트리 <span class="pill" id="mapPill">💎 21개 소켓</span></h2>
       <div class="mapbar">
-        <span class="note">💎 소켓을 누르면 슬롯이 선택됩니다 · 원 = 무궁한 주얼 반경(대형) · 휠 확대 / 끌어서 이동</span>
+        <span class="note">💎 소켓을 누르면 슬롯이 선택됩니다 · 원 = 무궁한 주얼 반경(대형)</span>
         <button class="mini" id="btnMapFit">전체 보기</button>
       </div>
-      <div id="treeMap" class="treemap"></div>
-      <div class="maplegend">
-        <span><i style="background:#524c3e"></i>소형</span>
-        <span><i style="background:#8d8163"></i>노터블</span>
-        <span><i style="background:#1d1709;border:1px solid #d7b45a"></i>키스톤</span>
-        <span><i style="background:#f2cb6d"></i>찍은 노드</span>
-        <span><i style="background:#9fcbf2"></i>반경 안</span>
-        <span>💎 주얼 소켓</span>
+      <div class="mapflex">
+        <div id="treeMap" class="treemap" style="flex:1 1 auto"></div>
+        <div class="mapside">
+          <div class="panel">
+            <div class="mt" style="margin-bottom:5px">선택한 슬롯</div>
+            <div id="mapInfo" class="note" style="margin:0">슬롯을 고르면 반경 안 노드·키스톤을 보여 줍니다.</div>
+          </div>
+          <div class="panel">
+            <div class="mt" style="margin-bottom:6px">범례</div>
+            <div class="maplegend" style="margin:0;flex-direction:column;gap:5px">
+              <span><i style="background:#524c3e"></i>소형 노드</span>
+              <span><i style="background:#8d8163"></i>노터블</span>
+              <span><i style="background:#1d1709;border:1px solid #d7b45a"></i>키스톤 · 이름 표시</span>
+              <span><i style="background:#f2cb6d"></i>내가 찍은 노드</span>
+              <span><i style="background:#9fcbf2"></i>반경 안 노드</span>
+              <span>💎 무궁한 주얼 소켓 (클릭)</span>
+            </div>
+          </div>
+          <div class="note" style="margin:0">휠로 확대 · 끌어서 이동 · 키스톤 이름은 확대하면 모두 보입니다.</div>
+        </div>
       </div>
-      <div id="mapInfo" class="note">슬롯을 고르면 반경 안 노드·키스톤을 보여 줍니다.</div>
     </div>
 
     <div class="card">
