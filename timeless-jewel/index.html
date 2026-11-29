@@ -1607,7 +1607,7 @@ function mapBuild(){
   MV.gLinks = gLinks;
 
   /* 반경 원 (선택 시) */
-  MV.rad = mEl('circle', {r:RADIUS, cx:0, cy:0, fill:'rgba(127,178,224,.09)', stroke:'#7fb2e0',
+  MV.rad = mEl('circle', {r:RADIUS, cx:0, cy:0, fill:'rgba(127,178,224,.05)', stroke:'#7fb2e0',
                           'stroke-width':1.4, 'stroke-dasharray':'7 6', 'vector-effect':'non-scaling-stroke',
                           opacity:0, 'pointer-events':'none'});
   world.appendChild(MV.rad);
@@ -1891,8 +1891,8 @@ function mapSelect(id){
     if (n[5] === 'None' || CLASS_IDS.has(n[0])) continue;
     if (Math.hypot(n[3]-s.x, n[4]-s.y) > RADIUS) continue;
     if (n[5] === 'KeyStone'){ dInKs += mDot(n[3], n[4], 215); inKs.add(n[0]); ksNames.push(n[2]); }
-    else if (n[5] === 'Notable'){ dIn += mDot(n[3], n[4], 105); nbNames.push(n[2]); }
-    else dIn += mDot(n[3], n[4], 70);
+    else if (n[5] === 'Notable'){ dIn += mDot(n[3], n[4], 100); nbNames.push(n[2]); }
+    else dIn += mDot(n[3], n[4], 62);
   }
   MV.inRad.setAttribute('d', dIn);
   MV.inRadKs.setAttribute('d', dInKs);
