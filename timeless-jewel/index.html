@@ -85,7 +85,7 @@
     background:rgba(230,196,119,.14); color:var(--gold); font-size:10.5px}
 
   /* steps */
-  .step{margin-top:22px; scroll-margin-top:80px}
+  .step{margin-top:22px; scroll-margin-top:96px}
   .step-head{display:flex; align-items:flex-start; gap:12px; margin:0 2px 12px}
   .step-no{
     flex:0 0 auto; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
@@ -2143,6 +2143,7 @@ function wire(){
   $('realmSel').onchange = ()=>{ $('tradeLinks').innerHTML=''; };
   $('conqMode').onchange = ()=>{ $('tradeLinks').innerHTML=''; $('tradeNote').innerHTML=''; };
   $('leagueChip').textContent = '리그 Covens · PoE 3.30';
+  if ($('footVer')) $('footVer').textContent = '검증: 2026-11-29';
 }
 
 function refreshRow(sid){
