@@ -164,10 +164,9 @@
   .seg.wide button{flex:1}
 
   /* jewel cards */
-  .jewels{display:grid; gap:8px}
-  @media (min-width:600px){ .jewels{grid-template-columns:1fr 1fr} }
+  .jewels{display:grid; gap:7px; grid-template-columns:1fr}
   .jewel{
-    text-align:left; border:1px solid var(--line2); background:#0d0d11; border-radius:11px; padding:11px 12px;
+    text-align:left; border:1px solid var(--line2); background:#0d0d11; border-radius:11px; padding:9px 11px;
     transition:.15s; display:flex; gap:10px; align-items:flex-start;
   }
   .jewel:hover{border-color:#3a3444; background:#101017}
@@ -175,8 +174,8 @@
   .jewel .ico{width:26px; height:26px; border-radius:7px; flex:0 0 auto; display:grid; place-items:center; font-size:13px;
     background:rgba(230,196,119,.10); border:1px solid rgba(230,196,119,.18); color:var(--gold)}
   .jewel.on .ico{background:rgba(230,196,119,.2)}
-  .jewel b{display:block; font-size:13px; font-weight:750; line-height:1.35}
-  .jewel small{display:block; color:var(--muted); font-size:11px; margin-top:2px}
+  .jewel b{display:block; font-size:13px; font-weight:750; line-height:1.35; word-break:keep-all}
+  .jewel small{display:block; color:var(--muted); font-size:11px; margin-top:1px; word-break:keep-all}
   .jewel.on b{color:#f6e6bb}
 
   /* conqueror chips */
@@ -867,7 +866,7 @@ const RADIUS = 1500;   /* 무궁한 주얼 반경 — 게임 데이터 'local je
 
 /* ============================ 상태 ============================ */
 const state = {
-  ver: 5, conq: 3, socket: null, scope: 'alloc',
+  ver: 1, conq: 0, socket: null, scope: 'alloc',
   allocated: new Set(), hasPob: false,
   build: null,
   detect: null,
@@ -2528,8 +2527,8 @@ function mapSelect(id){
     o.ring.setAttribute('r', on ? '265' : '235');
     o.dia.setAttribute('stroke', on ? '#ffe08a' : '#8d7440');
     o.dia.setAttribute('fill', on ? '#3a2d10' : '#1b1608');
-    if (on){ o.lab.textContent = s.label; o.lab.setAttribute('opacity', '1'); }
-    else o.lab.setAttribute('opacity', '0');
+    /* 선택한 슬롯 이름은 아래 정보 패널에 나오므로 지도 위 이름표는 숨긴다(겹침 방지) */
+    o.lab.setAttribute('opacity', '0');
   }
   mapLabelVis();
 
