@@ -58,7 +58,7 @@
   .ok{color:var(--green)} .warn{color:#e0b76b} .bad{color:var(--red)}
   table{width:100%;border-collapse:collapse;font-size:12.5px}
   th,td{padding:6px 8px;border-bottom:1px solid #22222c;text-align:left}
-  th{color:var(--muted);font-weight:600;font-size:11.5px;position:sticky;top:0;background:var(--panel)}
+  th{color:var(--muted);font-weight:600;font-size:11.5px;position:sticky;top:0;background:var(--panel);white-space:nowrap}
   tbody tr:hover{background:#1a1a22}
   tbody tr.sel{background:linear-gradient(90deg, rgba(215,180,90,.16), transparent)}
   .seed{font-family:ui-monospace,Consolas,monospace;color:var(--gold);font-weight:700}
@@ -190,9 +190,10 @@
     <div class="card">
       <h2>결과</h2>
       <div id="resultSummary" class="note">아직 결과가 없습니다.</div>
+      <div id="staleNote" class="note"></div>
       <div style="max-height:430px;overflow:auto;margin-top:8px">
         <table id="resultTable"><thead><tr>
-          <th style="width:78px">시드</th><th>옵션별 적중</th><th style="width:64px">찍은 합계</th><th style="width:58px">전체</th>
+          <th style="width:78px">시드</th><th>옵션별 적중 (찍은/전체)</th><th style="width:56px" title="찍은 노드 적중 합계">찍은</th><th style="width:52px" title="반경 전체 적중 합계">전체</th>
         </tr></thead><tbody></tbody></table>
       </div>
       <div class="row" style="margin-top:9px">
@@ -440,27 +441,41 @@ function statLabel(sid, ver){
   const jw = J[ver];
   const sc = (RAW.stats[sid] && RAW.stats[sid].scale) || 1;
   const pools = ['a1','a2','a3','s1','s2','s3','s4'].map(k=>jw.pools[k]).filter(Boolean);
-  let best = null;
+  let bestFixed = null, bestRaw = null;
   for (const pool of pools) for (const row of pool){
     const idx = row.stats.findIndex(x=>x[0]===sid);
     if (idx < 0) continue;
     const lo = row.stats[idx][1], hi = row.stats[idx][2];
     const fixed = lo === hi;
     const dv = fmtNum(lo / sc);
+    const escDv = dv.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const numRe = new RegExp('(^|[^0-9.])'+escDv+'(?![0-9])','g');
+    const lines = (row.lines||[]).map(cleanText).filter(Boolean);
+    if (!lines.length) continue;
+    const ph = '%' + (idx+1);
+    const deRef = (t) => t.replace(/%\d/g,'#');
     let label = null;
-    for (const line of (row.lines||[])){
-      const t = cleanText(line);
-      if (!t) continue;
-      const ph = '%' + (idx+1);
-      if (t.includes(ph)) { label = t.replace(ph,'#'); break; }
-      if (fixed && t.includes(dv)) { label = t.replace(dv,'#'); break; }
+    /* 1) 스탯 수와 줄 수가 같으면 같은 위치의 줄 (데이터의 %1 중복 표기 대응) */
+    if (lines.length === row.stats.length && lines[idx]) label = deRef(lines[idx]);
+    /* 2) %N 자리표시자가 있는 줄 */
+    if (!label) for (const t of lines) if (t.includes(ph)){ label = t.replace(ph,'#'); break; }
+    /* 3) 고정 수치가 한 번만 나오는 줄 */
+    if (!label) for (const t of lines){
+      const hits = t.match(numRe);
+      if (fixed && hits && hits.length === 1){ label = t.replace(numRe, (m0,p1)=> p1 + '#'); break; }
     }
-    if (!label) continue;
-    const kor = /[가-힣]/.test(label);
-    const score = (kor?1:0)*1e9 + hi;
-    if (!best || score > best.score) best = {label, score};
+    const kor = (x) => /[가-힣]/.test(x) ? 1 : 0;
+    if (label){
+      const score = kor(label)*1e9 + hi;
+      if (!bestFixed || score > bestFixed.score) bestFixed = {label, score};
+    } else {
+      const raw = deRef(lines[Math.min(idx, lines.length-1)] || lines[0]);
+      const score = kor(raw)*1e9 + hi;
+      if (!bestRaw || score > bestRaw.score) bestRaw = {label: raw, score};
+    }
   }
-  if (best) return best.label;
+  if (bestFixed) return bestFixed.label;
+  if (bestRaw) return bestRaw.label;
   const en = cleanText((RAW.stats[sid] && RAW.stats[sid].en) || sid);
   return en.replace(/[+-]?\d+(?:\.\d+)?/,'#');
 }
@@ -473,6 +488,7 @@ function statIndex(ver){
   const pools = ['a1','a2','a3','s1','s2','s3','s4'].map(k=>jw.pools[k]).filter(Boolean);
   for (const pool of pools) for (const row of pool) for (const s of row.stats){
     const sid = s[0];
+    if (sid.indexOf('keystone_') === 0) continue;   /* 키스톤은 정복자로만 결정됨 */
     const e = map.get(sid);
     if (!e) map.set(sid, {sid, lo:s[1], hi:s[2]});
     else { e.lo = Math.min(e.lo, s[1]); e.hi = Math.max(e.hi, s[2]); }
@@ -506,6 +522,7 @@ const TRAIT_LABEL = {
 const TRAIT_MAP = {
   fire:[['fire_damage_+%',1],['physical_damage_%_to_add_as_fire',0.75],['fire_damage_with_attack_skills_+%',0.9],
         ['base_physical_damage_%_to_convert_to_fire',0.5],['base_reduce_enemy_fire_resistance_%',0.55],
+        ['physical_damage_%_to_convert_to_fire_at_devotion_threshold',0.55],
         ['inflict_fire_exposure_on_hit_%_chance_at_devotion_threshold',0.5]],
   burn:[['burn_damage_+%',1],['faster_burn_%',0.7],['base_chance_to_ignite_%',0.3]],
   dot:[['damage_over_time_+%',1],['skill_effect_duration_+%',0.35]],
@@ -528,7 +545,8 @@ const TRAIT_MAP = {
   armour:[['physical_damage_reduction_rating_+%',1],['physical_damage_reduction_rating_+%_per_endurance_charge',0.55],
         ['base_additional_physical_damage_reduction_%',0.5],['base_max_fortification',0.4],['shield_armour_+%',0.3]],
   evasion:[['evasion_rating_+%',1],['evasion_rating_+%_per_frenzy_charge',0.5]],
-  es:[['maximum_energy_shield_+%',1],['energy_shield_+%_per_power_charge',0.6],['energy_shield_recharge_rate_+%',0.35]],
+  es:[['maximum_energy_shield_+%',1],['energy_shield_+%_per_power_charge',0.6],['energy_shield_recharge_rate_+%',0.35],
+      ['mana_%_to_add_as_energy_shield_at_devotion_threshold',0.45]],
   block:[['additional_block_%',1],['base_spell_block_%',0.8],['life_gained_on_block',0.25]],
   suppression:[['base_spell_suppression_chance_%',1]],
   strength:[['base_strength',1],['strength_+%',0.55]],
@@ -538,7 +556,9 @@ const TRAIT_MAP = {
   aura:[['non_curse_aura_effect_+%',1],['base_aura_area_of_effect_+%',0.35]],
   reservation:[['base_mana_reservation_efficiency_+%',1]],
   charge:[['damage_+%_per_endurance_charge',0.8],['damage_+%_per_frenzy_charge',0.8],['damage_+%_per_power_charge',0.8],
-        ['endurance_charge_on_kill_%',0.25],['add_frenzy_charge_on_kill_%_chance',0.25],['add_power_charge_on_critical_strike_%',0.25]],
+        ['endurance_charge_on_kill_%',0.25],['add_frenzy_charge_on_kill_%_chance',0.25],['add_power_charge_on_critical_strike_%',0.25],
+        ['minimum_endurance_charges_at_devotion_threshold',0.5],['minimum_frenzy_charges_at_devotion_threshold',0.5],
+        ['minimum_power_charges_at_devotion_threshold',0.5]],
   resist:[['base_resist_all_elements_%',1],['base_chaos_damage_resistance_%',0.55],['base_maximum_fire_damage_resistance_%',0.35],
         ['base_maximum_cold_damage_resistance_%',0.35],['base_maximum_lightning_damage_resistance_%',0.35]],
   accuracy:[['accuracy_rating_+%',1]],
@@ -546,6 +566,7 @@ const TRAIT_MAP = {
   castSpeed:[['base_cast_speed_+%',1],['attack_and_cast_speed_+%',0.8]],
   trap:[['base_cast_speed_+%',0.2]],
   curse:[['curse_effect_+%',1],['curse_skill_effect_duration_+%',0.5]],
+  devotion:[['base_devotion',1]],
   lowlife:[['spell_damage_+%',0.3]],
 };
 
@@ -563,10 +584,11 @@ function analyzeBuild(doc){
   const A = activeGems.join(' | ').toLowerCase();
   const S = allNames.join(' | ').toLowerCase();
   const hit = (re, txt) => re.test(txt);
-  const pick = (re) => {
-    const out = activeGems.filter(n => re.test(n.toLowerCase()));
-    return out.slice(0,2);
-  };
+
+  /* 이동기·오라·저주·유틸은 피해 유형 판정에서 제외 */
+  const utilRe = /frostblink|flame dash|\bdash\b|blink|leap slam|shield charge|whirling blades|phase run|convocation|portal|withering step|smoke mine|desecrate|offering|blood rage|berserk|sigil of power|arcanist brand|enduring cry|rallying cry|intimidating cry|seismic cry|ancestral cry|battlemage|punishment|flammability|conductivity|despair|enfeeble|temporal chains|elemental weakness|purity of|malevolence|hatred|wrath|\banger\b|grace|determination|discipline|haste|clarity|precision|herald|flesh and stone|tempest shield/;
+  const dmgGems = activeGems.filter(n => !utilRe.test(n.toLowerCase()));
+  const D = dmgGems.join(' | ').toLowerCase();
   const ev = (names) => names.length ? ' (' + names.join(', ') + ')' : '';
 
   const reFire = /fire|flame|burn|ignite|scorch|incinerate|righteous fire|molten|magma|infernal|meteor|firestorm|flameblast|punishment|searing|volcan|herald of ash|anger/;
@@ -598,28 +620,30 @@ function analyzeBuild(doc){
       .map(g=>(g.getAttribute('nameSpec')||'').trim()).filter(Boolean);
   }
   const mainTxt = mainNames.join(' | ').toLowerCase();
+  const ordered = [...mainNames, ...activeGems.filter(n=>!mainNames.includes(n))];
+  const pick = (re) => ordered.filter(n => re.test(n.toLowerCase())).slice(0,2);
 
-  if (hit(reFire, A) || hit(reFire, mainTxt)){
+  if (hit(reFire, D) || hit(reFire, mainTxt)){
     const n = pick(reFire);
     put('fire', 1.0, '화염 피해' + ev(n));
   }
-  if (hit(reBurningDot, A) || /swift affliction|deadly ailments|burning damage/.test(S)){
+  if (hit(reBurningDot, D) || /swift affliction|deadly ailments|burning damage/.test(S)){
     const n = pick(reBurningDot);
     put('burn', 1.0, '화상·점화 지속 피해' + ev(n));
     put('dot', 1.0, '지속 피해 중심' + ev(pick(/swift affliction|deadly ailments|efficacy|controlled destruction|elemental focus/)));
   }
-  if (hit(reCold, A)) put('cold', 1.0, '냉기 피해' + ev(pick(reCold)));
-  if (hit(reLight, A)) put('lightning', 1.0, '번개 피해' + ev(pick(reLight)));
-  if (hit(reChaos, A)) put('chaos', 0.9, '카오스 피해' + ev(pick(reChaos)));
-  if (hit(rePoison, A)) put('poison', 1.0, '중독 피해' + ev(pick(rePoison)));
-  if (hit(reMinion, A)) put('minion', 1.0, '소환수' + ev(pick(reMinion)));
-  if (hit(reTotem, A)) put('totem', 0.9, '토템' + ev(pick(reTotem)));
-  if (hit(reTrap, A)) put('trap', 0.6, '덫·지뢰' + ev(pick(reTrap)));
-  if (hit(reBow, A)) put('bow', 0.7, '활' + ev(pick(reBow)));
-  if (hit(reProj, A)) put('projectile', 0.8, '투사체' + ev(pick(reProj)));
-  if (hit(reMelee, A)) put('melee', 0.9, '근접 피해' + ev(pick(reMelee)));
-  if (hit(reSpell, A)) put('spell', 0.6, '주문');
-  if (hit(reCrit, A) || /critical strike/.test(S)) put('crit', 0.8, '치명타');
+  if (hit(reCold, D)) put('cold', 1.0, '냉기 피해' + ev(pick(reCold)));
+  if (hit(reLight, D)) put('lightning', 1.0, '번개 피해' + ev(pick(reLight)));
+  if (hit(reChaos, D)) put('chaos', 0.9, '카오스 피해' + ev(pick(reChaos)));
+  if (hit(rePoison, D)) put('poison', 1.0, '중독 피해' + ev(pick(rePoison)));
+  if (hit(reMinion, D)) put('minion', 1.0, '소환수' + ev(pick(reMinion)));
+  if (hit(reTotem, D)) put('totem', 0.9, '토템' + ev(pick(reTotem)));
+  if (hit(reTrap, D)) put('trap', 0.6, '덫·지뢰' + ev(pick(reTrap)));
+  if (hit(reBow, D)) put('bow', 0.7, '활' + ev(pick(reBow)));
+  if (hit(reProj, D)) put('projectile', 0.8, '투사체' + ev(pick(reProj)));
+  if (hit(reMelee, D)) put('melee', 0.9, '근접 피해' + ev(pick(reMelee)));
+  if (hit(reSpell, D)) put('spell', 0.6, '주문');
+  if (hit(reCrit, D) || /critical strike/.test(S)) put('crit', 0.8, '치명타');
   if (hit(reWarcry, A)) put('warcry', 0.7, '함성' + ev(pick(reWarcry)));
   if (hit(reCurse, A)) put('curse', 0.6, '저주' + ev(pick(reCurse)));
   if (hit(reAura, A)) put('reservation', 0.45, '오라 사용' + ev(pick(/malevolence|hatred|wrath|anger|grace|determination|discipline|purity|haste/)));
@@ -629,8 +653,8 @@ function analyzeBuild(doc){
   /* 방어 · 생명력 · 능력치 */
   const num = (k) => { const m = doc.querySelector('Build PlayerStat[stat="'+k+'"]'); return m ? parseFloat(m.getAttribute('value')) || 0 : 0; };
   const armour = num('Armour'), eva = num('Evasion'), es = num('EnergyShield'), life = num('Life');
-  if (life >= 1500) put('life', 0.9, '생명력 기반 (Life ' + Math.round(life).toLocaleString() + ')');
-  if (armour >= 1200 && armour >= eva * 1.5) put('armour', 0.95, '방어도 중심 (Armour ' + Math.round(armour).toLocaleString() + ')');
+  if (life >= 1500) put('life', 1.0, '생명력 기반 (Life ' + Math.round(life).toLocaleString() + ')');
+  if (armour >= 1200 && armour >= eva * 1.5) put('armour', 0.85, '방어도 중심 (Armour ' + Math.round(armour).toLocaleString() + ')');
   else if (eva >= 1200 && eva >= armour * 1.5) put('evasion', 0.95, '회피 중심 (Evasion ' + Math.round(eva).toLocaleString() + ')');
   if (es >= 500 && es >= life * 0.4) put('es', 0.9, '에너지 보호막 (ES ' + Math.round(es).toLocaleString() + ')');
 
@@ -658,6 +682,7 @@ function analyzeBuild(doc){
   if (hasKs('Glancing Blows')) put('block', 0.7, '비껴내기(막기)');
   if (hasKs('Resolute Technique')) put('accuracy', 0.6, '확실한 기술(명중)');
 
+  if (state.build){ state.build.mainSkills = mainNames; state.build.skillSets = skillEls.length; }
   return traits;
 }
 
@@ -731,18 +756,32 @@ function recommendOptions(){
     if (why && !cur.whys.includes(why)) cur.whys.push(why);
     scored.set(sid, cur);
   };
+  /* 지속 피해 빌드에서는 '명중 시' 계열이 거의 쓸모없으므로 가중치를 낮춘다 */
+  const HIT_STATS = new Set(['physical_damage_%_to_add_as_fire','physical_damage_%_to_convert_to_fire',
+    'physical_damage_%_to_add_as_cold','physical_damage_%_to_convert_to_cold','base_physical_damage_%_to_convert_to_cold',
+    'base_physical_damage_%_to_convert_to_lightning','physical_damage_%_to_convert_to_fire_at_devotion_threshold',
+    'base_chance_to_ignite_%','melee_damage_+%','melee_critical_strike_chance_+%','melee_weapon_critical_strike_multiplier_+']);
+  const dotBuild = (tr.dot && tr.dot.w >= 0.9);
   for (const k of Object.keys(tr)){
     const maps = TRAIT_MAP[k];
     if (!maps) continue;
     const tw = tr[k].w || 0;
-    for (const [sid, w] of maps) add(sid, tw * w, tr[k].why || TRAIT_LABEL[k]);
+    for (const [sid, w0] of maps){
+      const w = (dotBuild && HIT_STATS.has(sid)) ? w0 * 0.35 : w0;
+      add(sid, tw * w, tr[k].why || TRAIT_LABEL[k]);
+    }
   }
+  /* 어느 빌드에나 무난한 바닥값 (리스트가 비지 않도록) */
+  const GENERIC = [['base_devotion',0.7,'헌신 150 기준 노드'],['maximum_life_+%',0.35,'생명력 보강'],
+                   ['base_resist_all_elements_%',0.3,'저항 보강'],['damage_over_time_+%',0.3,'지속 피해'],
+                   ['physical_damage_reduction_rating_+%',0.3,'방어도']];
+  for (const [sid, w, why] of GENERIC) add(sid, w, why);
   const list = [...scored.values()].sort((a,b)=> b.score - a.score).slice(0, 12);
   state.options = list.map((x, i) => {
     const info = avail.get(x.sid);
     return {
       sid: x.sid, label: info.label, sub: info.sub, lo: info.lo, hi: info.hi, scale: info.scale,
-      count: defaultCountFor(i), minRoll: '', tag: i < 2 ? '핵심' : '추천',
+      count: defaultCountFor(i), minRoll: '', tag: (i < 2 && Object.keys(tr).length) ? '핵심' : '추천',
       why: x.whys.slice(0,2).join(' · '), score: x.score,
     };
   });
@@ -787,7 +826,7 @@ function onJewelChange(jewelChanged){
     o.value = i; o.textContent = `${c.ko} — 핵심 노드: ${ks ? ks.ko : '-'}`;
     cs.appendChild(o);
   });
-  cs.onchange = () => { state.conq = +cs.value; renderAutoBadges(); };
+  cs.onchange = () => { state.conq = +cs.value; renderAutoBadges(); updateStale(); };
   state.conq = 0;
   if (state.detect && state.detect.ver === state.ver && state.detect.conqFound) state.conq = state.detect.conq;
   cs.value = state.conq;
@@ -802,6 +841,7 @@ function onJewelChange(jewelChanged){
   renderOptions();
   renderCandidates();
   renderAutoBadges();
+  updateStale();
 }
 
 function initSockets(){
@@ -821,7 +861,7 @@ function initSockets(){
   }
   state.socket = det || (list[0] && list[0].id);
   sel.value = state.socket;
-  sel.onchange = () => { state.socket = +sel.value; renderAutoBadges(); };
+  sel.onchange = () => { state.socket = +sel.value; renderAutoBadges(); updateStale(); };
 }
 
 function renderAutoBadges(){
@@ -903,6 +943,7 @@ function addOption(sid){
                       count:1, minRoll:'', tag:'직접 추가', why:''});
   renderOptions(); renderCandidates();
   $('optSearch').value = '';
+  updateStale();
 }
 
 /* ============================ PoB 불러오기 ============================ */
@@ -949,6 +990,12 @@ function parsePobXml(xml){
     if (!nodes.size) throw new Error('패시브 노드 목록을 찾지 못했습니다.');
 
     const buildEl = doc.querySelector('Build');
+    /* 새 빌드이므로 이전 검색 결과는 버린다 */
+    state.results = []; state.selected = null; state.searchSig = null;
+    $('resultTable').querySelector('tbody').innerHTML = '';
+    $('resultSummary').textContent = '아직 결과가 없습니다.';
+    $('detailCard').style.display = 'none';
+    if ($('staleNote')) $('staleNote').innerHTML = '';
     state.allocated = new Set([...nodes].filter(id=>NODE_BY_ID.has(id)));
     state.hasPob = true;
     state.build = {
@@ -975,7 +1022,7 @@ function parsePobXml(xml){
     }
 
     const cls = state.build.cls, asc = state.build.asc, lvl = state.build.level;
-    setPobStatus(`불러옴 · ${esc(cls)}${asc?' / '+esc(asc):''} ${lvl?esc(lvl)+'레벨':''} · 찍은 노드 <b>${state.allocated.size}</b>개`, 'ok');
+    setPobStatus(`불러옴 · ${esc(cls)}${asc?' / '+esc(asc):''} ${lvl?esc(lvl)+'레벨':''} · 찍은 패시브 <b>${state.build.nodes}</b>개 (그중 트리 노드 ${state.allocated.size}개)`, 'ok');
 
     /* 3) 주얼·슬롯·옵션 자동 세팅 */
     onJewelChange(true);
@@ -1000,9 +1047,7 @@ function renderDetectBox(extra){
   const lines = [];
   const hd = [];
   if (d && d.ver){
-    hd.push(`<span class="badge">💎 ${esc(J[d.ver].ko)}</span>`);
-    if (d.conqFound) hd.push(`<span class="badge">정복자 ${esc(J[d.ver].conquerors[d.conq].ko)}</span>`);
-    if (d.seed != null) hd.push(`<span class="badge">시드 ${d.seed}${d.seedGuess?'(추정)':''}</span>`);
+    if (d.seed != null) hd.push(`<span class="badge">장착 시드 ${d.seed}${d.seedGuess?'(추정)':''}</span>`);
     if (d.socketId) hd.push(`<span class="badge">슬롯 자동 선택</span>`);
     lines.push(`장착된 무궁한 주얼을 찾아 종류·정복자${d.socketId?'·슬롯':''}을 자동으로 맞췄습니다.`);
     if (!d.socketId && d.nodeId != null)
@@ -1017,10 +1062,14 @@ function renderDetectBox(extra){
   const tr = state.traits || {};
   const tl = Object.keys(tr).sort((a,b)=>tr[b].w-tr[a].w).slice(0,7).map(k=>TRAIT_LABEL[k]||k);
   const tline = tl.length ? `감지된 빌드 특성: <b>${esc(tl.join(' · '))}</b>` : '빌드 특성을 읽지 못했습니다.';
+  const ms = (state.build.mainSkills || []).slice(0,3);
+  const sets = (state.build.skillSets || 1) - 1;
+  const mline = ms.length ? `<div class="ln">주력 스킬: <b>${esc(ms.join(' · '))}</b>${sets>0?' <span class="pill">외 '+sets+'개 세트</span>':''}</div>` : '';
 
   box.className = 'detect on';
   box.innerHTML = `<div class="hd">${hd.join('')}</div>` +
     lines.map(l=>`<div class="ln">${l}</div>`).join('') +
+    mline +
     `<div class="ln">${tline}</div>`;
 }
 
@@ -1130,6 +1179,7 @@ function runSearch(auto){
   function finish(){
     btn.disabled = false;
     state.results.sort((a,b)=> b.alloc - a.alloc || b.all - a.all || a.seed - b.seed);
+    state.searchSig = currentSig();
     const ms = Math.round(performance.now()-t0);
     const label = reqs.map(r=>esc(shortLabel(r.label))+'≥'+r.need).join(' · ');
     $('searchStatus').innerHTML = `완료 · ${ms}ms · ${allocScope?'찍은 노드':'반경 전체'} 기준 [${label}] → 조건 만족 시드 <b>${state.results.length}</b>개`;
@@ -1137,6 +1187,7 @@ function runSearch(auto){
       $('searchStatus').innerHTML += `<div class="warn" style="margin-top:4px">조건이 너무 빡빡합니다. 옵션 개수를 줄이거나, 아래 '반경 전체 기준'으로 바꿔 보세요.</div>`;
     }
     renderResults();
+    updateStale();
     if (state.results.length) selectSeed(state.results[0]);
     else { $('detailCard').style.display='none'; }
   }
@@ -1144,8 +1195,18 @@ function runSearch(auto){
 }
 
 function shortLabel(l){
-  const m = String(l).replace(/#/g,'').replace(/증가|획득|감소/g,'').replace(/\s+/g,' ').trim();
-  return m.length > 14 ? m.slice(0,14)+'…' : m;
+  const m = String(l).replace(/\s+/g,' ').trim();
+  return m.length > 16 ? m.slice(0,16)+'…' : m;
+}
+
+function reqSig(reqs){ return reqs.map(r=>r.sid+':'+r.need+':'+r.minRollAbs).join('|'); }
+function currentSig(){ return [state.ver, state.conq, state.socket, state.scope, reqSig(activeReqs())].join('|'); }
+function staleNow(){ return state.results.length > 0 && state.searchSig && state.searchSig !== currentSig(); }
+function updateStale(){
+  const el = $('staleNote'); if (!el) return;
+  el.innerHTML = staleNow()
+    ? '<span class="warn">조건이 바뀌었습니다 — [시드 찾기]를 다시 눌러 주세요. (아래 결과·상세는 이전 조건 기준)</span>'
+    : '';
 }
 
 function renderResults(){
@@ -1198,7 +1259,7 @@ function showDetail(seed, r){
     rows.push({n, matched, texts, alloc: state.allocated.has(id)});
   }
   rows.sort((a,b)=> (b.matched.length - a.matched.length) || (b.alloc-a.alloc) || a.n[2].localeCompare(b.n[2],'ko'));
-  const title = r ? '' : ' (현재 장착 시드 미리보기)';
+  const title = r ? (staleNow() ? ' · <span class="warn">이전 조건의 결과</span>' : '') : ' (현재 장착 시드 미리보기)';
   $('detailBody').innerHTML =
     `<div class="note" style="margin:0 0 8px">${esc(jw.ko)} · 정복자 ${esc(jw.conquerors[state.conq].ko)} · ${esc(sock.label)} 반경 ${sock.nodes.length}개 노드${title}
       <div style="margin-top:4px">${reqs.map(q=>`<span class="chip">${esc(shortLabel(q.label))} ≥${q.need}</span>`).join('')}</div></div>
@@ -1324,6 +1385,7 @@ function refreshRow(sid){
     if (inp && String(inp.value) !== String(o.count)) inp.value = o.count;
   }
   $('optPill').textContent = state.options.filter(x=>x.count>0).length + '개 사용';
+  updateStale();
 }
 
 $('optList').addEventListener('click', (e)=>{
@@ -1333,7 +1395,7 @@ $('optList').addEventListener('click', (e)=>{
   const o = state.options.find(x=>x.sid===sid); if (!o) return;
   if (t.dataset.remove !== undefined){
     state.options = state.options.filter(x=>x.sid!==sid);
-    renderOptions(); renderCandidates(); return;
+    renderOptions(); renderCandidates(); updateStale(); return;
   }
   if (t.dataset.act === 'inc'){ o.count = Math.min(20, (o.count|0)+1); refreshRow(sid); return; }
   if (t.dataset.act === 'dec'){ o.count = Math.max(0, (o.count|0)-1); refreshRow(sid); return; }
@@ -1350,15 +1412,16 @@ $('optList').addEventListener('input', (e)=>{
   }
 });
 
-$('btnAllOne').onclick = ()=>{ state.options.forEach(o=>o.count=1); renderOptions(); };
-$('btnAllZero').onclick = ()=>{ state.options.forEach(o=>o.count=0); renderOptions(); };
-$('btnReRecommend').onclick = ()=>{ recommendOptions(); renderOptions(); renderCandidates(); };
+$('btnAllOne').onclick = ()=>{ state.options.forEach(o=>o.count=1); renderOptions(); updateStale(); };
+$('btnAllZero').onclick = ()=>{ state.options.forEach(o=>o.count=0); renderOptions(); updateStale(); };
+$('btnReRecommend').onclick = ()=>{ recommendOptions(); renderOptions(); renderCandidates(); updateStale(); };
 
 document.querySelectorAll('#scopeSeg button').forEach(b=>{
   b.onclick = () => {
     document.querySelectorAll('#scopeSeg button').forEach(x=>x.classList.remove('on'));
     b.classList.add('on');
     state.scope = b.dataset.scope;
+    updateStale();
   };
 });
 
@@ -1372,7 +1435,7 @@ $('filePob').onchange = async (e) => {
 $('btnClear').onclick = () => {
   state.allocated = new Set(); state.hasPob = false;
   state.build = null; state.detect = null; state.traits = {};
-  state.results = []; state.selected = null;
+  state.results = []; state.selected = null; state.searchSig = null;
   $('pobInput').value = '';
   $('detectBox').className = 'detect';
   $('detailCard').style.display = 'none';
