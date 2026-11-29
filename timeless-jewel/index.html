@@ -441,6 +441,15 @@ function statLabel(sid, ver){
   const jw = J[ver];
   const sc = (RAW.stats[sid] && RAW.stats[sid].scale) || 1;
   const pools = ['a1','a2','a3','s1','s2','s3','s4'].map(k=>jw.pools[k]).filter(Boolean);
+  let gLo = null, gHi = null;
+  for (const pool of pools) for (const row of pool){
+    const i0 = row.stats.findIndex(x=>x[0]===sid);
+    if (i0 < 0) continue;
+    const lo0 = row.stats[i0][1], hi0 = row.stats[i0][2];
+    gLo = (gLo === null) ? lo0 : Math.min(gLo, lo0);
+    gHi = (gHi === null) ? hi0 : Math.max(gHi, hi0);
+  }
+  const varying = (gLo !== null && gHi !== null && gLo !== gHi);
   let bestFixed = null, bestRaw = null;
   for (const pool of pools) for (const row of pool){
     const idx = row.stats.findIndex(x=>x[0]===sid);
@@ -455,10 +464,10 @@ function statLabel(sid, ver){
     const ph = '%' + (idx+1);
     const deRef = (t) => t.replace(/%\d/g,'#');
     let label = null;
-    /* 1) 스탯 수와 줄 수가 같으면 같은 위치의 줄 (데이터의 %1 중복 표기 대응) */
-    if (lines.length === row.stats.length && lines[idx]) label = deRef(lines[idx]);
-    /* 2) %N 자리표시자가 있는 줄 */
-    if (!label) for (const t of lines) if (t.includes(ph)){ label = t.replace(ph,'#'); break; }
+    /* 1) 이 스탯의 %N 자리표시자가 있는 줄 */
+    for (const t of lines) if (t.includes(ph)){ label = t.replace(ph,'#'); break; }
+    /* 2) 모든 줄이 자리표시자를 쓰는 행이면 같은 위치의 줄 (데이터의 %1 중복 표기 대응) */
+    if (!label && lines.length === row.stats.length && lines.every(t=>/%\d/.test(t)) && lines[idx]) label = deRef(lines[idx]);
     /* 3) 고정 수치가 한 번만 나오는 줄 */
     if (!label) for (const t of lines){
       const hits = t.match(numRe);
@@ -466,7 +475,7 @@ function statLabel(sid, ver){
     }
     const kor = (x) => /[가-힣]/.test(x) ? 1 : 0;
     if (label){
-      const score = kor(label)*1e9 + hi;
+      const score = kor(label)*1e9 + ((varying && label.indexOf('#') >= 0) ? 1e6 : 0) + hi;
       if (!bestFixed || score > bestFixed.score) bestFixed = {label, score};
     } else {
       const raw = deRef(lines[Math.min(idx, lines.length-1)] || lines[0]);
@@ -1282,16 +1291,19 @@ function effectTexts(res){
     const map = new Map();
     stats.forEach((s,i)=> map.set(i+1, s));
     for (const line of lines){
-      lit.push(cleanText(line).replace(/%(\d)/g, (m,i)=> {
+      const one = cleanText(line).replace(/%(\d)/g, (m,i)=> {
         const s = map.get(+i);
         return s ? fmt(s[0], s[1]) : m;
-      }));
+      });
+      for (const part of one.split('\n')) if (part.trim()) lit.push(part.trim());
     }
     return lit;
   };
   if (res.kind === 'skill'){
     const lines = res.row.lines && res.row.lines.length ? res.row.lines : [res.row.ko || res.row.en];
-    out.push((res.row.ko || res.row.en) + (lines.length ? ': ' + fill(lines, res.stats).join(', ') : ''));
+    const name = res.row.ko || res.row.en || '';
+    const body = fill(lines, res.stats).join(', ');
+    out.push((name && body.indexOf(name) !== 0) ? (name + ': ' + body) : body);
     if (res.extra) for (const e of res.extra) out.push(fill(e.lines||[], e.stats).join(', '));
   } else {
     for (const row of res.rows) out.push(fill(row.lines||[], row.stats).join(', '));
