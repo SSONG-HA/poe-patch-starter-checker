@@ -1564,6 +1564,13 @@ function mapBuild(){
   for (const n of NODES) P.set(n[0], [n[3], n[4]]);
   for (const s of SOCKETS) P.set(s.id, [s.x, s.y]);
 
+  let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+  for (const p of P.values()){
+    if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+    if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1];
+  }
+  MV.minX = minX; MV.maxX = maxX; MV.minY = minY; MV.maxY = maxY;
+
   /* 연결선 — 한 개의 path 로 */
   let d = '';
   for (let i = 0; i < m.links.length; i += 2){
