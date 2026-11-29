@@ -1795,30 +1795,34 @@ function mapWire(){
     mapApply();
   }, {passive:false});
 
+  /* 끌기는 window 에서 추적한다 — setPointerCapture 를 쓰면 소켓 클릭이 svg 로 잡혀 버린다 */
   svg.addEventListener('pointerdown', (ev)=>{
     if (ev.button !== 0) return;
     MV.drag = {x:ev.clientX, y:ev.clientY, tx:MV.tx, ty:MV.ty};
     MV.moved = false;
-    svg.setPointerCapture(ev.pointerId);
     svg.style.cursor = 'grabbing';
+    const mv = (e)=>{
+      if (!MV.drag) return;
+      const dx = e.clientX - MV.drag.x, dy = e.clientY - MV.drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) MV.moved = true;
+      if (MV.moved){ MV.tx = MV.drag.tx + dx; MV.ty = MV.drag.ty + dy; mapApply(); }
+    };
+    const up = ()=>{
+      window.removeEventListener('pointermove', mv);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      MV.drag = null;
+      svg.style.cursor = 'grab';
+      setTimeout(()=>{ MV.moved = false; }, 0);
+    };
+    window.addEventListener('pointermove', mv);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
   });
   svg.addEventListener('pointermove', (ev)=>{
-    if (MV.drag){
-      const dx = ev.clientX - MV.drag.x, dy = ev.clientY - MV.drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 4) MV.moved = true;
-      MV.tx = MV.drag.tx + dx; MV.ty = MV.drag.ty + dy;
-      mapApply();
-      return;
-    }
+    if (MV.drag) return;
     mapHover(ev);
   });
-  const end = (ev)=>{
-    if (MV.drag){ svg.style.cursor = 'grab'; }
-    MV.drag = null;
-    setTimeout(()=>{ MV.moved = false; }, 0);
-  };
-  svg.addEventListener('pointerup', end);
-  svg.addEventListener('pointercancel', end);
   svg.addEventListener('mouseleave', ()=>{
     if (MV.tip) MV.tip.style.display = 'none';
     mapLabelVis();
