@@ -323,28 +323,41 @@ def harvest_uniques(game: str, names: list[str]) -> dict[str, str]:
 _TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 
 
-def harvest_pages(game: str, names: list[str]) -> dict[str, str]:
+def harvest_pages(game: str, names: list[str], extra_pages: list[str] | None = None) -> dict[str, str]:
     """이름 하나씩 poedb 페이지를 열어 영문 제목과 한국어 제목을 짝짓는다(같은 문서임을 확인)."""
     base = "https://poedb.tw" if game == "poe1" else "https://poe2db.tw"
     out: dict[str, str] = {}
     for name in names:
-        slug = name.replace(" ", "_")
+        variants = [name.replace(" ", "_")]
+        plain = name.replace("'", "").replace(" ", "_")
+        if plain not in variants:
+            variants.append(plain)
+        for slug in variants:
+            try:
+                en_html = fetch(f"{base}/us/{slug}", retries=0)
+                kr_html = fetch(f"{base}/kr/{slug}", retries=0)
+            except RuntimeError:
+                continue
+            en_title = _TITLE_RE.search(en_html)
+            kr_title = _TITLE_RE.search(kr_html)
+            if not en_title or not kr_title:
+                continue
+            en_name = en_title.group(1).split(" - PoEDB")[0].strip()
+            ko_name = kr_title.group(1).split(" - PoEDB")[0].strip()
+            if en_name.casefold() != name.casefold():
+                continue
+            if not re.search(r"[\uac00-\ud7a3]", ko_name):
+                continue
+            out[name] = ko_name
+            break
+    # 추가 페이지(예: 제웅 부품이 모인 Wickerman)의 아이템 이름 링크도 짝짓는다.
+    for page in extra_pages or []:
         try:
-            en_html = fetch(f"{base}/us/{slug}", retries=0)
-            kr_html = fetch(f"{base}/kr/{slug}", retries=0)
+            en_html = fetch(f"{base}/us/{page}", retries=0)
+            kr_html = fetch(f"{base}/kr/{page}", retries=0)
         except RuntimeError:
             continue
-        en_title = _TITLE_RE.search(en_html)
-        kr_title = _TITLE_RE.search(kr_html)
-        if not en_title or not kr_title:
-            continue
-        en_name = en_title.group(1).split(" - PoEDB")[0].strip()
-        ko_name = kr_title.group(1).split(" - PoEDB")[0].strip()
-        if en_name.casefold() != name.casefold():
-            continue
-        if not re.search(r"[\uac00-\ud7a3]", ko_name):
-            continue
-        out[name] = ko_name
+        pair_links(en_html, kr_html, _BASE_LINK_RE, out)
     return out
 
 
@@ -355,6 +368,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--with-gems", action="store_true", help="스킬 젬 이름 표도 함께 받기")
     parser.add_argument("--uniques", help="고유 아이템 이름 JSON 목록 파일(옵션 줄 짝짓기)")
     parser.add_argument("--names-file", help="이름 JSON 목록 — poedb 페이지 제목끼리 대조해 한국어 이름을 얻기")
+    parser.add_argument("--pages", help="이름 링크를 함께 짝지을 추가 페이지(쉼표 구분)")
     args = parser.parse_args(argv)
 
     classes = (args.classes.split(",") if args.classes
@@ -389,7 +403,8 @@ def main(argv: list[str] | None = None) -> int:
             wanted = json.loads(Path(args.names_file).read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             wanted = []
-        for key, value in harvest_pages(args.game, list(wanted)).items():
+        for key, value in harvest_pages(args.game, list(wanted),
+                                        (args.pages.split(",") if args.pages else None)).items():
             gems.setdefault(key, value)
     payload = {
         "schema": 1,
