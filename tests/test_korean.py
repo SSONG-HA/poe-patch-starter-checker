@@ -113,3 +113,32 @@ def test_export_html_is_korean(tmp_path):
     text = guide.render_text(made)
     assert "[장비 세트]" in text
     assert "갑옷" in text
+
+
+def test_shape_handles_signed_ranges_and_decimal_comma():
+    # 범위 앞에 부호가 붙은 표기(`+(-15-15)%`)도 숫자 한 토큰으로 본다
+    key, numbers = korean.shape("+(-15-15)% to all Elemental Resistances")
+    assert key == "#%toallElementalResistances"
+    assert numbers == ["+(-15-15)"]
+    key, numbers = korean.shape("(27-30)% increased Attack Speed while a Rare or Unique Enemy is Nearby")
+    assert numbers == ["(27-30)"]
+    # 로캘 쉼표 소수는 마침표로 되돌려 넣는다
+    key, numbers = korean.shape("Inflicts Mana Burn every 0,96 Seconds")
+    assert numbers == ["0.96"]
+
+
+def test_verified_dictionary_fills_kor_patch_gaps():
+    # poedb/poe2db 페이지와 대조해 넣은 보충 표기
+    assert korean.translate("poe1", "Recovers 612 Mana over 7 Seconds") == "7초 동안 612 마나 회복"
+    assert korean.translate("poe1", "+48% lightning resistance") == "번개 저항 +48%"
+    assert korean.translate("poe1", "Grants Level 10 Enduring Cry Skill") == "10레벨 인내의 함성 부여"
+    assert korean.translate("poe1", "Maelstrom Staff") == "마엘스트롬 지팡이"
+    assert korean.translate("poe2", "Oisin's Oath") == "오이신의 서약"
+    assert korean.translate("poe2", "Verisium Cuffs") == "베리시움 수갑"
+    # 부호가 겹치지 않는다(`+%1` 자리에 `+40` 이 들어와도 `++40` 이 아니다)
+    assert korean.translate("poe2", "+10% to all Elemental Resistances per Socket filled") == (
+        "채운 홈 하나당 모든 원소 저항 +10%"
+    )
+    assert korean.translate("poe1", "+(-15-15)% to all Elemental Resistances") == (
+        "모든 원소 저항 +(-15-15)%"
+    )

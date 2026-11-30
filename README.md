@@ -1,4 +1,4 @@
-# PoE 패치노트 스타터 생존·버프 검증기 (PoE-Patch-Starter-Checker) v1.5.0
+# PoE 패치노트 스타터 생존·버프 검증기 (PoE-Patch-Starter-Checker) v1.5.1
 
 리그 시작일(Day 1)에는 `poe.ninja` 에 새 시즌 데이터가 없다. 이 도구는 **패치노트 원문만으로**
 
@@ -10,8 +10,9 @@
    올라운더·맵핑·보스·저자본 목적별 추천
 5. **스타터 최신화** — 프로그램을 다시 받지 않아도 원격 카탈로그에서 새 시즌 스타터와 PoB 코드를 받아
    내 라이브러리에 안전하게 병합 (직접 추가한 빌드는 보존)
-6. **게임 용어 전면 한국어화(v1.5.0)** — 전직·스킬 젬·아이템 베이스·고유 이름·옵션 줄·슬롯·상태
+6. **게임 용어 전면 한국어화(v1.5.1)** — 전직·스킬 젬·아이템 베이스·고유 이름·옵션 줄·슬롯·상태
    (`타락`)·방어도/에너지 보호막 같은 속성까지 게임 공식 한국어 표기로 표시
+   (v1.5.1 에서 잔여 영문 149줄·76가지를 poedb·poe2db 대조로 마저 옮겨 **36개 빌드 11,448줄 100%**)
 
 를 한 화면에서 보여준다. **PoE1 3.30(Covens of Umbra)과 PoE2 0.5(Runes of Aldur)를 게임 탭으로 나눠**
 각 게임의 패치노트를 그 게임의 스타터로만 검증한다.
@@ -98,7 +99,7 @@ v1.2.0 의 tkinter 화면을 **내장 로컬 HTTP 서버 + pywebview 전용 창*
      **PoB 코드 원클릭 복사**, **브라우저로 크게 보기**, pobb.in 원본 열기.
   4. **상향 탐지 & 내 스타터 관리** — 최소 상향률·유형·표시 개수 필터가 있는 버프 TOP 과 근거 문장,
      `pobb.in` 주소/PoB 코드 붙여넣기로 추가, 내 빌드 삭제.
-* 상단바: 앱 타이틀+v1.5.0, **PoE 1 / PoE 2 세그먼트 토글**, **공식 패치노트 드롭다운 + 새로고침 + 분석 실행**,
+* 상단바: 앱 타이틀+v1.5.1, **PoE 1 / PoE 2 세그먼트 토글**, **공식 패치노트 드롭다운 + 새로고침 + 분석 실행**,
   **스타터 최신화(원격 카탈로그 갱신 배지)**, 로컬 파일 열기, 결과 저장(Markdown/JSON/TXT).
 * 파일 열기·저장은 pywebview 네이티브 대화상자를 쓰고, 브라우저 폴백에서는 `<input type=file>` 과
   다운로드로 동작한다. PoB 코드 복사는 `navigator.clipboard` → `execCommand('copy')` →
@@ -200,7 +201,7 @@ GUI 의 **최신 패치노트** 드롭다운에서 `[PoE1] 3.30.0d Patch Notes (
   외부 리소스가 없어 오프라인에서도 열린다. CLI 는 `--export-guide <id> --out <path>`.
 * `names_kr.json` 에 없는 신규 젬·유니크는 **영문 그대로** 안전하게 표시한다(하드코딩 없음).
 
-### 게임 용어 한국어화 (v1.5.0)
+### 게임 용어 한국어화 (v1.5.0 → v1.5.1)
 
 화면·텍스트·HTML 어디에서든 **게임 공식 한국어 표기**를 앞세운다(영문은 작은 글씨·툴팁).
 
@@ -214,15 +215,20 @@ GUI 의 **최신 패치노트** 드롭다운에서 `[PoE1] 3.30.0d Patch Notes (
 | 슬롯 | `갑옷` · `허리띠 심연 소켓 1` · `무기 1(교체)` |
 | 패시브·키스톤 | `완고한 신봉자 할당`, `고통의 조율` … |
 
-사전은 두 층으로 빌드된다(앱에 JSON 으로 동봉, 외부 통신 없음).
+사전은 세 층으로 빌드된다(앱에 JSON 으로 동봉, 외부 통신 없음).
 
 1. `kor-patch v2.0.3`(SSONG-HA/kor-patch) 릴리스의 표시 문자열 사전 — `python tools/build_kr_data.py`
    → `poe_checker/data/kr_poe1.json`·`kr_poe2.json` (정확 일치 + 숫자 템플릿).
 2. poedb/poe2db 영문·한국어 페이지를 **줄 단위로 대조**해 모은 보충 사전 — `python tools/fetch_poedb_kr.py`
    → `kr_extra_poe1.json`·`kr_extra_poe2.json` (플라스크·장비·주얼 옵션 줄, 베이스 이름, 젬 이름, 고유 옵션).
+3. **v1.5.1 보충 사전** — 1·2 로도 남던 76가지를 poedb.tw/kr · poe2db.tw/kr 의 아이템·모드 페이지와
+   줄 단위로 대조해 채운 표기 `kr_verified_poe1.json`·`kr_verified_poe2.json`. 항목마다 `sources` 에
+   근거(페이지와 문장)를 적었고, 확인한 표기 조각을 조합한 줄은 `조합` 이라고 밝혀 두었다.
+   공식 페이지가 아직 새 문구를 반영하지 않은 줄은 최신 표기(예: `Nearby` → `6미터 내`)로 옮겼다.
 
 번역률은 실제 빌드 36종을 파싱·렌더링해 잰다: `python tools/verify_kr.py`
-(결과 `verification/v1.5.0-korean-verification.txt`). 사전에 없는 이름은 **영문 그대로** 두고 집계에 남긴다.
+(결과 `verification/v1.5.1-korean-verification.txt` — 11,448줄 **100%**). 사전에 없는 이름은 **영문 그대로**
+두고 집계에 남긴다.
 
 ## 8. 탭 3 — 이번 패치 추천 스타터 (v1.2.0 신규)
 
@@ -314,14 +320,17 @@ python -m pytest -q      # 204 tests
 
 * `tests/test_korean.py` — 게임 용어 한국어화(사전 일치·숫자 템플릿·속성 라벨·슬롯·매직 아이템 베이스·
   이름 대체·모르는 이름의 영문 폴백).
-* `verification/v1.5.0-korean-verification.txt`·`.json` — 내장 빌드 36종을 실제로 파싱·렌더링해 잰
-  한국어 표기율(현재 **98.70%**, 11,448줄 중 영문 잔여 149줄 ・ 76가지)과 잔여 목록.
+* `verification/v1.5.1-korean-verification.txt`·`.json` — 내장 빌드 36종을 실제로 파싱·렌더링해 잰
+  한국어 표기율(현재 **100.00%**, 11,448줄 중 영문 잔여 0줄). v1.5.0 실측(98.70%, 149줄・76가지)은
+  `verification/v1.5.0-korean-verification.txt`·`.json` 에 남아 있다.
+* `poe_checker/data/kr_verified_poe1.json`·`kr_verified_poe2.json` — kor-patch 사전에 없던 줄을
+  poedb.tw/kr · poe2db.tw/kr 페이지와 줄 단위로 대조해 채운 보충 사전(항목마다 `sources` 에 근거 URL·문장).
 * `tests/fixtures/patch_notes_synthetic_full.txt` — GGG 문체를 따른 합성 패치노트.
 * `tests/fixtures/patch_notes_330_new_gems.txt` — 실제 GGG 스레드(`view-thread/4013898`) 본문 픽스처.
 * `tests/fixtures/patch_notes_poe2_055h.txt` — 실제 PoE2 `0.5.5h Patch Notes` 본문 픽스처.
 * `tests/fixtures/news_rss_poe1.xml`, `forum_patch_notes_poe1.html`, `forum_patch_notes_poe2.html` —
   실제 응답을 3건으로 줄인 목록 픽스처(오프라인/CI 테스트).
-* `pyproject.toml`·`__version__` = **1.5.0**, `pytest -q` **204 tests** (37개는 새 웹 API 테스트, 11개는 한국어화 테스트), `sys.stdout=None` 스모크 통과.
+* `pyproject.toml`·`__version__` = **1.5.1**, `pytest -q` **206 tests** (37개는 새 웹 API 테스트, 13개는 한국어화 테스트), `sys.stdout=None` 스모크 통과.
 * 실제 네트워크 실행 결과는 `verification/v1.1.0-live-verification.txt`(와 `.json`)에 있다.
   * 2026-11-27 16:45 KST 기준 목록: **PoE1 59건 · PoE2 30건**, 실패한 출처 없음.
   * PoE1 최신 `3.30.0d Hotfix 3`: 항목 0개(핫픽스 문장) → ⚠ 경고와 함께 빌드 24개 전부 🟢.

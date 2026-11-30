@@ -3,8 +3,10 @@
 `data/kr_poe1.json` · `data/kr_poe2.json` 은 [tools/build_kr_data.py](../tools/build_kr_data.py) 가
 kor-patch(SSONG-HA/kor-patch v2.0.3)의 사전에서 만든 경량 번들이다.
 
-사전은 세 층으로 쓴다(kor-patch 의 `init.lua`·`shape.lua` 와 같은 규칙).
+사전은 네 층으로 쓴다(kor-patch 의 `init.lua`·`shape.lua` 와 같은 규칙).
 
+0. **검증 표기** — `kr_verified_{게임}.json`. poedb.tw/kr · poe2db.tw/kr 의 아이템·모드
+   페이지와 줄 단위로 대조해 확인한 표기. kor-patch 사전에 없는 줄을 메운다.
 1. **정확 일치** — `exact[문장]`. poedb/poe2db 에서 받은 표시 문자열 전체.
 2. **모드 템플릿** — 숫자를 `#` 로 바꾸고 공백을 지운 키로 찾은 뒤, `%1` 자리에 원래
    숫자를 되돌려 넣는다. (`+125 to maximum Life` → `생명력 최대치 +%1`)
@@ -31,7 +33,10 @@ _BUNDLE_FILES = {
 
 # shape.lua 의 NUM_TOKEN_RE 와 같은 규칙: 부호·괄호·범위·천 단위 쉼표를 한 토큰으로 본다.
 _DIGITS = r"(?:\d{1,3}(?:,\d{3})+|\d+)"
-_NUM_RE = re.compile(r"[+-]?\(?%s(?:\.\d+)?(?:-%s(?:\.\d+)?)?\)?" % (_DIGITS, _DIGITS))
+# 범위형(`(15-20)`)·부호가 붙은 범위(`+(-15-15)`)도 한 토큰으로 본다.
+_NUM_RE = re.compile(
+    r"[+-]?\(?[+-]?%s(?:\.\d+)?(?:-[+-]?%s(?:\.\d+)?)?\)?" % (_DIGITS, _DIGITS)
+)
 _PLACEHOLDER_RE = re.compile(r"%(\d+)")
 # 사전에 없는 아이템 속성 라벨(poedb 색인에 문자열이 없을 때만 쓴다)
 _BUILTIN_LABELS = {
@@ -68,6 +73,24 @@ def bundle(game: str) -> dict:
     extra: dict[str, str] = {}
     extra_bases: dict[str, str] = {}
     extra_gems: dict[str, str] = {}
+    verified: dict[str, str] = {}
+    verified_path = datafiles.DATA_DIR / f"kr_verified_{key}.json"
+    if verified_path.exists():
+        try:
+            vpayload = json.loads(verified_path.read_text(encoding="utf-8")) or {}
+        except json.JSONDecodeError:
+            vpayload = {}
+        verified = {k: v for k, v in (vpayload.get("templates") or {}).items() if k and v}
+        verified_bases = {k: v for k, v in (vpayload.get("bases") or {}).items()
+                          if k and v and has_hangul(v)}
+        # 손으로 확인한 표기는 kor-patch 표기보다 우선한다(최신 패치 문구반영).
+        for english, korean_text in (vpayload.get("exact") or {}).items():
+            if not english or not korean_text or not has_hangul(korean_text):
+                continue
+            exact[english] = korean_text
+            index[_loose(english)] = korean_text
+    else:
+        verified_bases = {}
     extra_path = datafiles.DATA_DIR / f"kr_extra_{key}.json"
     if extra_path.exists():
         try:
@@ -83,9 +106,10 @@ def bundle(game: str) -> dict:
                 continue
             exact.setdefault(english, korean)
             index.setdefault(_loose(english), korean)
-    data["bases"] = {**data.get("bases", {}), **extra_bases}
+    data["bases"] = {**data.get("bases", {}), **extra_bases, **verified_bases}
     data["exact"] = exact
     data["templates"] = templates
+    data["verified"] = verified
     data["_index"] = index
     data["extra"] = extra
     # 매직 아이템 이름("Seething Divine Life Flask of Alleviation")에서 베이스를 찾기 위한 색인
@@ -110,7 +134,8 @@ def shape(text: str) -> tuple[str, list[str]]:
     while i < n:
         match = _NUM_RE.match(s, i)
         if match and match.end() > i:
-            nums.append(match.group(0))
+            # 소수 쉼표("0,96")는 마침표로 돌려 넣는다(게임 표기는 마침표).
+            nums.append(re.sub(r"(?<=\d),(?=\d{2}$)", ".", match.group(0)))
             out.append("#")
             i = match.end()
             continue
@@ -126,7 +151,9 @@ def _fill(template: str, numbers: list[str]) -> str:
             return numbers[index - 1]
         return match.group(0)
 
-    return _PLACEHOLDER_RE.sub(repl, template)
+    out = _PLACEHOLDER_RE.sub(repl, template)
+    # `+%1` 처럼 사전 표기에 부호가 붙어 있는데 값이 이미 `+3`·`+(-15-15)` 로 오면 부호가 겹친다.
+    return re.sub(r"\+(?=[+-]\(?\d)", "", out)
 
 
 def _lookup_exact(game: str, text: str) -> str:
@@ -153,7 +180,7 @@ def _lookup_exact(game: str, text: str) -> str:
 def _lookup_template(game: str, text: str) -> str:
     data = bundle(game)
     key, numbers = shape(text)
-    for table_name in ("extra", "templates"):
+    for table_name in ("verified", "extra", "templates"):
         table = data.get(table_name) or {}
         if not table:
             continue

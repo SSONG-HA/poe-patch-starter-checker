@@ -64,3 +64,27 @@ python3 -m pytest -q   # 82 passed
 * PoE2 본문 픽스처: `tests/fixtures/patch_notes_poe2_055h.txt`
 * 게임 분리 테스트: `tests/test_games.py` (PoE2 XML 감지, 라이브러리 game 필터, 게임별 분석)
 * `sys.stdout=None` 스모크: `tests/test_cli.py` 의 `test_cli_survives_missing_stdout`
+
+## 6. 한국어화 실측 (v1.5.0 → v1.5.1)
+
+```bash
+python tools/verify_kr.py        # 결과: verification/v1.5.1-korean-verification.txt · .json
+```
+
+| 버전 | 표시 문자열 | 한국어 표기 | 영문 잔여 |
+| --- | --- | --- | --- |
+| v1.5.0 | 11,448줄 | 11,299줄 (98.70%) | 149줄 / 76가지 |
+| v1.5.1 | 11,448줄 | 11,448줄 (**100.00%**) | **0줄** |
+
+* v1.5.1 은 76가지를 `poe_checker/data/kr_verified_poe1.json`·`kr_verified_poe2.json` 에 넣었다.
+  각 항목의 `sources` 에 근거 페이지(poedb.tw/kr · poe2db.tw/kr)와 원문 문장을 적었다.
+* `shape()` 는 부호가 붙은 범위(`+(-15-15)%`)와 로캘 쉼표 소수(`0,96`)도 한 숫자 토큰으로 본다.
+  표기 템플릿의 `+%1` 자리에 `+40` 이 들어와도 `++40` 이 되지 않는다.
+* 사전에 없던 이름은 해당 게임 페이지에서 확인해 넣었다 — `Maelstrøm Staff`=`마엘스트롬 지팡이`,
+  `Verisium Cuffs`=`베리시움 수갑`, `Oisin's Oath`=`오이신의 서약`, 망령 `Powered Zealot`=`강화된 맹신자`,
+  Viscera `Greater/Lesser` = `상급/하급`(`poedb Lesser/Greater Eldritch Ember` 표기와 동일).
+* 빌드 작성자 메모(게임 문자열 아님)는 뜻을 살려 옮겼다 — `SEE NOTES FOR HOW TO CRAFT`=`제작법은 메모 참조`,
+  `Optional HH or Mageblood`=`선택: 헤드헌터 또는 마법사의 피`.
+* 육안 검증: 6개 빌드의 가이드 HTML을 Chromium(Playwright)으로 다시 열어 장비 표를 촬영했고,
+  v1.5.0 스크린샷에서 영문으로 남아 있던 `Hinders nearby Enemies …`, `Minions deal … against Abyssal
+  Monsters` 줄이 한국어로 바뀐 것을 확인했다(촬영본은 `downloads/poe-patch-starter-checker-v1.5.1-검증/`).

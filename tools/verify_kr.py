@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from poe_checker import guide, korean, library  # noqa: E402
+from poe_checker import __version__, guide, korean, library  # noqa: E402
 
 _ALPHA = re.compile(r"[A-Za-z]")
 
@@ -99,7 +99,7 @@ def scan(limit: int | None = None) -> tuple[Counter2, list[dict]]:
 def report_text(counter: Counter2, rows: list[dict]) -> str:
     out = []
     out.append("=" * 88)
-    out.append(" PoE 패치노트 스타터 검증기 v1.5.0 — 게임 용어 한국어화 실측")
+    out.append(f" PoE 패치노트 스타터 검증기 v{__version__} — 게임 용어 한국어화 실측")
     out.append("=" * 88)
     out.append(f"대상 빌드: {len(rows)}개 · 표시 문자열 {counter.total}줄")
     out.append(f"한국어 표기: {counter.korean}줄 ({counter.rate:.2f}%)")
@@ -128,8 +128,8 @@ def report_text(counter: Counter2, rows: list[dict]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--json", default=str(ROOT / "verification" / "v1.5.0-korean-verification.json"))
-    parser.add_argument("--text", default=str(ROOT / "verification" / "v1.5.0-korean-verification.txt"))
+    parser.add_argument("--json", default=str(ROOT / "verification" / "v1.5.1-korean-verification.json"))
+    parser.add_argument("--text", default=str(ROOT / "verification" / "v1.5.1-korean-verification.txt"))
     parser.add_argument("--limit", type=int, default=None, help="빌드 수 제한(빠른 확인용)")
     args = parser.parse_args(argv)
 
