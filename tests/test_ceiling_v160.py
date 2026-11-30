@@ -207,7 +207,7 @@ def test_trade_url_uses_korean_trade_site_and_league():
 def test_trade_url_for_poe2_uses_trade2_path():
     league = trade.League(datafiles.GAME_POE2, "Runes of Aldur", "알두르의 룬")
     url = trade.search_url(league, "태동하는 희망", unique=True)
-    assert url.startswith("https://poe.kakaogames.com/trade2/search/Runes%20of%20Aldur?q=")
+    assert url.startswith("https://poe.kakaogames.com/trade2/search/poe2/Runes%20of%20Aldur?q=")
 
 
 def test_trade_league_falls_back_offline(monkeypatch):

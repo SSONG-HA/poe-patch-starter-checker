@@ -26,7 +26,9 @@ _API = {
 }
 _SEARCH = {
     datafiles.GAME_POE1: "/trade/search/",
-    datafiles.GAME_POE2: "/trade2/search/",
+    # PoE2 거래소는 경로에 게임 구분(poe2)이 한 번 더 들어간다:
+    #   https://poe.kakaogames.com/trade2/search/poe2/<리그>
+    datafiles.GAME_POE2: "/trade2/search/poe2/",
 }
 # 앱이 다루는 시즌의 리그(3.30 Covens of Umbra · 0.5 Runes of Aldur).
 # 거래소 목록에 이 리그가 남아 있으면 그 리그를 쓰고, 목록에서 사라지면(새 리그 시작)
