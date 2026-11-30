@@ -1,0 +1,80 @@
+========================================================================================
+ PoE 패치노트 스타터 검증기 v1.5.0 — 게임 용어 한국어화 실측
+========================================================================================
+대상 빌드: 36개 · 표시 문자열 11448줄
+한국어 표기: 11299줄 (98.70%)
+영문 잔여: 149줄 / 서로 다른 문장 76개
+
+[번역률 낮은 빌드 10]
+   96.03%   121/126   회오리 보석병 (mwExile) (poe2)
+   96.55%   112/116   쌍수 타격 글래디에이터 (Ephemeral Edge) (poe1)
+   96.74%  1423/1471  루미너리 오라봇 (3.30) (poe1)
+   96.77%   150/155   낙뢰 무술가 몽크 (Spraahz) (poe2)
+   97.48%   116/119   독조 엘리멘탈리스트 (Doom Blast) (poe1)
+   97.84%   408/417   회오리바람 인퀴지터 (BalorMage) (poe1)
+   97.96%    96/98    정전기 타격 슬레이어 (3.30) (poe1)
+   98.21%   110/112   중독 신성한 유물 네크로맨서 (Bula) (poe1)
+   98.43%   251/255   무술가 몽크 레벨링 (Ghost Activity) (poe2)
+   98.46%   128/130   작열 광선 RF 치프틴 (내 캐릭터 · 11-24) (poe1)
+
+[영문 잔여 상위 60]
+    10× [item-mod] Regenerate 150 Energy Shield per second while a Rare or Unique Enemy is Nearby
+     6× [item-mod] Recovers 612 Mana over 7 Seconds
+     6× [gem] Spectre: Powered Zealot
+     5× [item-mod] +(-15-15)% to all Elemental Resistances
+     4× [item-mod] Nearby Enemies cannot deal Critical Strikes
+     4× [item-mod] +(-15-10)% to all Elemental Resistances
+     4× [item-mod] +40 to maximum Life for each Empty Red Socket on any Equipped Item
+     4× [item-mod] +18% to all Elemental Resistances for each Empty White Socket on any Equipped Item
+     4× [item-mod] Damage Penetrates Fire Resistance equal to your Overcapped Fire Resistance, up to a maximum of 200%
+     4× [item-mod] Energy Shield Recharge starts on use
+     4× [item-title] Hypnotic Touch
+     3× [item-mod] (15-20)% increased Cold Damage per 1% Cold Resistance above 75%
+     3× [item-mod] Nearby allies gain 18% increased Damage
+     3× [item-mod] Grants Level 10 Enduring Cry Skill
+     3× [item-mod] Elemental Resistances cannot be Penetrated
+     3× [item-mod] +(1-2)% to Critical Strike Chance against Enemies on Consecrated Ground during Effect
+     3× [item-mod] Grants Onslaught during effect
+     3× [gem] Spectre: Vaal Guard
+     2× [item-title] Greater Molten Core
+     2× [item-title] Greater Scholar's Leg
+     2× [item-mod] Minions have 12% increased Attack and Cast Speed
+     2× [item-mod] +3 to Level of all Raise Zombie Gems
+     2× [item-mod] 82% increased Damage with Poison if you have at least 300 Dexterity
+     2× [item-mod] 50% increased Herald of Ice Damage
+     2× [item-mod] 20% increased Main Hand Critical Strike Chance per
+     2× [item-mod] 40% increased Main Hand Critical Strike Chance per
+     2× [item-mod] +10% to Off Hand Critical Strike Multiplier per
+     2× [item-mod] +20% to Off Hand Critical Strike Multiplier per
+     2× [item-title] Two-Toned Boots (Armour/Evasion)
+     2× [item-mod] Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is Nearby
+     2× [gem] Oisin's Oath
+     2× [item-mod] This Flask cannot be Used but applies its Effect constantly
+     2× [item-mod] Adds 1 to 2 Cold damage to Attacks
+     1× [item-flag] Mirrored
+     1× [item-mod] Minions deal 39% increased Damage with Hits and Ailments against Abyssal Monsters
+     1× [item-mod] Hinders nearby Enemies with 32% reduced Movement Speed if used while not on Full Life
+     1× [item-title] Physical Staff
+     1× [item-mod] Socketed Gems are Supported by Level 1 Elemental Penetration
+     1× [item-mod] Socketed Gems are Supported by Level 15 Elemental Penetration
+     1× [item-mod] (10-15)% of physical damage as extra lightning damage
+     1× [item-mod] (15-20)% of lightning damage as extra cold damage
+     1× [item-title] Nerfed Rathpith Globe Volatile Orbd
+     1× [item-title] SEE NOTES FOR HOW TO CRAFT
+     1× [item-title] Optional HH or Mageblood
+     1× [item-mod] 46% increased Elemental Damage with Hits and Ailments for
+     1× [item-mod] Inflicts Mana Burn every 0,96 Seconds
+     1× [item-mod] 8 Second Cooldown when Deactivated
+     1× [item-title] Maelstrom Staff
+     1× [item-mod] +48% lightning resistance
+     1× [item-mod] Minions have 17% increased Attack and Cast Speed
+     1× [item-mod] 66% increased Physical Damage while affected by Herald of Purity
+     1× [item-mod] 37% increased Elemental Damage with Hits and Ailments for
+     1× [item-mod] 39% increased Elemental Damage with Hits and Ailments for
+     1× [item-mod] Right click to drink. Can only hold charges while in belt. Refills as you kill monsters.
+     1× [item-title] +2 Endurance Kaom's Sign
+     1× [item-mod] 10% increased Damage for each type of Abyss Jewel affecting you
+     1× [item-mod] (27-30)% increased Attack Speed while a Rare or Unique Enemy is Nearby
+     1× [item-title] Greater Hag's Stomach
+     1× [item-title] Greater Warden's Arm
+     1× [item-title] Lesser Galvanic Tentacle

@@ -33,8 +33,41 @@ def _time_label(moment: datetime) -> str:
 
 
 def _korean(game: str, section: str, name: str) -> str:
-    korean = datafiles.korean_name(game, section, name)
-    return f"{name}({korean})" if korean and korean != name else name
+    label = datafiles.korean_name(game, section, name)
+    if not label or label == name:
+        from . import korean as korean_mod
+
+        label = korean_mod.translate_name(game, name)
+    return f"{label}({name})" if label and label != name else name
+
+
+def _localize(text: str, verdict) -> str:
+    """판정 문구에 들어간 영문 고유명을 한국어로 바꾼다(텍스트·JSON·MD 리포트 공통)."""
+    profile = getattr(verdict, "profile", None)
+    if profile is None:
+        return text
+    from . import korean as korean_mod
+
+    pairs: dict[str, str] = {}
+    for hit in getattr(verdict, "hits", []):
+        section = korean_mod.section_for_kind(getattr(hit, "entity_kind", ""))
+        ko = datafiles.korean_name(profile.game, section, hit.entity_name) or \
+            korean_mod.translate_name(profile.game, hit.entity_name)
+        if ko and ko != hit.entity_name:
+            pairs[hit.entity_name] = ko
+    for name in list(profile.main_skill_names) + list(profile.support_names):
+        ko = datafiles.korean_name(profile.game, "gems", name) or korean_mod.translate_name(profile.game, name)
+        if ko and ko != name:
+            pairs[name] = ko
+    for name in list(profile.uniques) + list(profile.keystones):
+        ko = korean_mod.translate_name(profile.game, name)
+        if ko and ko != name:
+            pairs[name] = ko
+    out = text or ""
+    for english, korean_name in sorted(pairs.items(), key=lambda kv: -len(kv[0])):
+        if english in out:
+            out = out.replace(english, korean_name)
+    return out
 
 
 def _source_line(game: str, kind_label: str, origin: str, tree: str) -> str:
@@ -95,12 +128,12 @@ def render_text(result: AnalysisResult, *, show_details: bool = True) -> str:
         if profile.main_skill_names:
             mains = ", ".join(_korean(profile.game, "gems", n) for n in profile.main_skill_names[:2])
             out.append(f"   주력: {mains}")
-        out.append(f"   → {verdict.headline()}")
+        out.append(f"   → {_localize(verdict.headline(), verdict)}")
         if verdict.error:
             out.append(f"   ! {verdict.error}")
         if show_details:
             for hit, lines in verdict.matched_lines():
-                out.append(f"   · {hit.describe()}")
+                out.append(f"   · {_localize(hit.describe(), verdict)}")
                 for line in lines[:6]:
                     for wrapped in _wrap(line, indent="       "):
                         out.append(wrapped)
@@ -190,7 +223,7 @@ def render_json(result: AnalysisResult) -> str:
                 "origin": getattr(verdict, "origin", ""),
                 "verdict": verdict.verdict,
                 "label": verdict.label,
-                "headline": verdict.headline(),
+                "headline": _localize(verdict.headline(), verdict),
                 "class": profile.class_name,
                 "ascendancy": profile.ascendancy,
                 "level": profile.level,
@@ -258,7 +291,7 @@ def render_markdown(result: AnalysisResult) -> str:
         who = " ".join(
             str(x) for x in (profile.ascendancy or profile.class_name, profile.level or "") if x
         )
-        out.append(f"| {verdict.label} | {verdict.build_name} | {who} | {verdict.headline()} |")
+        out.append(f"| {verdict.label} | {verdict.build_name} | {who} | {_localize(verdict.headline(), verdict)} |")
     out.append("")
     for verdict in result.verdicts:
         out.append(f"### {verdict.label} {verdict.build_name}")

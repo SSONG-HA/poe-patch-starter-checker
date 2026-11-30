@@ -20,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable
 
-from . import APP_TITLE, __version__, datafiles, naming, pob
+from . import APP_TITLE, __version__, datafiles, korean as korean_mod, naming, pob
 
 # 보조 스킬(오라·저주·이동기 등) 판별 태그 — pob 와 같은 어휘를 쓴다.
 UTILITY_TAGS = frozenset(
@@ -43,12 +43,27 @@ _COLOR_RE = re.compile(r"\^(?:x[0-9A-Fa-f]{6}|.)")
 _AFFIX_TAG_RE = re.compile(r"\{[^}]*\}")
 _PLACEHOLDER_NAMES = {"new item", "new item (copy)", "new item (copy 2)"}
 _RULE_RE = re.compile(r"^[\s~=*_\-]{3,}$")
+# PoB 가 아이템 본문에 끼워 넣는 내부 키 — 화면에 보여 줄 게 아니라서 버린다.
 _META_PREFIXES = (
     "unique id:", "item level:", "levelreq:", "quality:", "sockets:", "implicits:",
     "radius:", "limited to:", "cluster jewel skill:", "cluster jewel node count:",
     "item class:", "stack size:", "catalyst:", "talisman tier:", "map tier:",
     "area level:", "prefix:", "suffix:", "enchant:", "requirements:", "level:",
     "gem level:", "corrupted:", "mirrored:",
+    # PoB 편집기 전용 표기(인게임 아이템 설명에 없는 줄)
+    "crafted:", "variant:", "selected variant:", "has alt variant", "requires class",
+    "league:", "prefix mod:", "suffix mod:", "mutex mod:", "mutated mod:",
+    "armourbasepercentile:", "evasionbasepercentile:", "energyshieldbasepercentile:",
+    "wardbasepercentile:", "catalystquality:", "has alt variant two:",
+    "searing exarch item", "eater of worlds item", "shaper item", "elder item",
+    "crusader item", "hunter item", "redeemer item", "warlord item", "synthesised item",
+    "fractured item", "split item", "aspect item",
+)
+
+# 값과 함께 표시하는 아이템 속성(방어도·에너지 보호막·퀄리티·홈 등)
+_PROPERTY_PREFIXES = (
+    "armour:", "evasion:", "energy shield:", "ward:", "quality:", "sockets:",
+    "spirit:", "bonded:", "rune:",
 )
 _FLAGS = {
     "corrupted", "mirrored", "split", "synthesised", "unscalable value", "foil unique",
@@ -148,12 +163,21 @@ def korean(game: str, section: str, name: str) -> str:
         hit = index.get(naming.norm(candidate))
         if hit:
             return hit
-    return ""
+    # poedb 색인에 없는 이름은 kor-patch 사전(v2.0.3)에서 찾는다.
+    return korean_mod.translate_name(game, name)
 
 
 def ko_label(game: str, section: str, name: str) -> str:
+    """한국어를 앞세우고 영문은 괄호에 둔다(모르는 이름은 영문 그대로)."""
     label = korean(game, section, name)
-    return f"{name} ({label})" if label and label != name else name
+    if label and label != name:
+        return f"{label} ({name})"
+    return name
+
+
+def ko_name(game: str, section: str, name: str) -> str:
+    """표시용 한글 이름(모르면 영문)."""
+    return korean(game, section, name) or name
 
 
 # ---------------------------------------------------------------------------
@@ -254,6 +278,7 @@ class SkillLink:
             "title": self.title,
             "label": self.label,
             "slot": self.slot,
+            "slot_ko": korean_mod.slot_label(self.slot),
             "source": self.source,
             "enabled": self.enabled,
             "main": self.is_main,
@@ -295,6 +320,13 @@ class ItemInfo:
     kind: str = "normal"
     korean: str = ""
     item_id: str = ""
+    name_ko: str = ""
+    base_ko: str = ""
+    mods_ko: list[str] = field(default_factory=list)
+    implicits_ko: list[str] = field(default_factory=list)
+    flags_ko: list[str] = field(default_factory=list)
+    properties: list[str] = field(default_factory=list)
+    properties_ko: list[str] = field(default_factory=list)
 
     @property
     def display_name(self) -> str:
@@ -304,6 +336,11 @@ class ItemInfo:
 
     @property
     def label(self) -> str:
+        return " ".join(x for x in (self.title, f"({self.subtitle})" if self.subtitle else "") if x)
+
+    @property
+    def label_en(self) -> str:
+        """영문 원문 표기(메모·검색용)."""
         bits = [self.display_name]
         if self.korean and self.korean != self.display_name:
             bits.append(f"({self.korean})")
@@ -322,8 +359,8 @@ class ItemInfo:
             "jewel": "주얼",
         }.get(self.kind, self.kind)
 
-    @property
-    def key_mods(self) -> list[str]:
+    def _picked_mods(self, limit_unique: int = 2, limit_other: int = 4) -> list[tuple[str, str]]:
+        """점수가 높은 옵션을 (영문, 한국어) 쌍으로 고른다. 점수 계산은 영문 원문으로 한다."""
         if not self.mods:
             return []
         scored: list[tuple[int, int, str]] = []
@@ -338,21 +375,97 @@ class ItemInfo:
         scored.sort()
         picked = [mod for _, _, mod in scored]
         if self.kind == "unique" or self.kind == "relic":
-            return picked[:2] or self.mods[:2]
-        return picked[:4] or self.mods[:4]
+            chosen = picked[:limit_unique] or self.mods[:limit_unique]
+        else:
+            chosen = picked[:limit_other] or self.mods[:limit_other]
+        return [(mod, self.ko_mod(mod)) for mod in chosen]
+
+    def ko_mod(self, mod: str) -> str:
+        """옵션 한 줄의 한국어 표기(모르면 빈 문자열)."""
+        index = self.mods.index(mod) if mod in self.mods else -1
+        if 0 <= index < len(self.mods_ko) and self.mods_ko[index]:
+            return self.mods_ko[index]
+        return ""
+
+    @property
+    def all_mods(self) -> list[str]:
+        """표시용 전체 옵션(한국어 우선, 모르는 줄은 영문)."""
+        out = []
+        for index, mod in enumerate(self.mods):
+            ko = self.mods_ko[index] if index < len(self.mods_ko) else ""
+            out.append(ko or mod)
+        return out
+
+    @property
+    def key_mods(self) -> list[str]:
+        """카드에 보여 줄 핵심 옵션(한국어 우선)."""
+        return [ko or mod for mod, ko in self._picked_mods()]
+
+    @property
+    def key_mods_ko(self) -> list[str]:
+        return [ko for _, ko in self._picked_mods()]
+
+    @property
+    def key_mods_en(self) -> list[str]:
+        return [mod for mod, _ in self._picked_mods()]
+
+    @property
+    def title(self) -> str:
+        """카드 제목 — 한국어 우선. 이름을 모르면 영문 그대로."""
+        if self.name_ko:
+            return self.name_ko
+        if self.kind in ("unique", "relic"):
+            # 이름을 모르는 고유 아이템은 베이스로 대신하지 않는다(고유 이름이 정체성).
+            return self.display_name
+        return self.base_ko or self.display_name
+
+    @property
+    def subtitle(self) -> str:
+        """제목 아래 베이스 표기(한국어). 제목과 같거나 보여 줄 게 없으면 빈 문자열."""
+        if self.kind not in ("unique", "relic"):
+            return ""
+        base = self.base_ko or self.base
+        return "" if base == self.title else base
+
+    @property
+    def properties_ko_display(self) -> list[str]:
+        out = []
+        for index, line in enumerate(self.properties):
+            ko = self.properties_ko[index] if index < len(self.properties_ko) else ""
+            out.append(ko or line)
+        return out
+
+    @property
+    def flags_ko_display(self) -> list[str]:
+        out = []
+        for index, flag in enumerate(self.flags):
+            ko = self.flags_ko[index] if index < len(self.flags_ko) else ""
+            out.append(ko or flag)
+        return out
 
     def to_dict(self) -> dict:
         return {
             "slot": self.slot,
+            "slot_ko": korean_mod.slot_label(self.slot),
             "rarity": self.rarity,
             "name": self.name,
+            "name_ko": self.name_ko,
             "base": self.base,
-            "korean": self.korean,
+            "base_ko": self.base_ko,
+            "korean": self.name_ko or self.base_ko,
+            "title": self.title,
+            "subtitle": self.subtitle,
             "kind": self.kind,
             "kind_label": self.kind_label,
             "flags": self.flags,
+            "flags_ko": self.flags_ko_display,
             "key_mods": self.key_mods,
+            "key_mods_ko": self.key_mods_ko,
+            "key_mods_en": self.key_mods_en,
             "mods": self.mods,
+            "mods_ko": self.mods_ko,
+            "properties": self.properties,
+            "properties_ko": self.properties_ko_display,
         }
 
 
@@ -386,6 +499,7 @@ class SpecInfo:
     nodes: int = 0
     keystones: list[str] = field(default_factory=list)
     set_ids: list[str] = field(default_factory=list)
+    keystones_ko: list[str] = field(default_factory=list)
 
     @property
     def name(self) -> str:
@@ -399,6 +513,7 @@ class SpecInfo:
             "tree_version": self.tree_version,
             "nodes": self.nodes,
             "keystones": self.keystones,
+            "keystones_ko": self.keystones_ko,
             "set_ids": self.set_ids,
         }
 
@@ -436,6 +551,7 @@ class PatchHitInfo:
     direction: str
     summary: str
     lines: list[str] = field(default_factory=list)
+    english_name: str = ""
 
 
 @dataclass
@@ -510,12 +626,24 @@ class Guide:
     @property
     def ascendancy_label(self) -> str:
         ko = korean(self.game, "ascendancies", self.ascendancy)
-        return f"{self.ascendancy} ({ko})" if ko and ko != self.ascendancy else self.ascendancy
+        return f"{ko} ({self.ascendancy})" if ko and ko != self.ascendancy else self.ascendancy
 
     @property
     def class_label(self) -> str:
         ko = korean(self.game, "ascendancies", self.class_name)
-        return f"{self.class_name} ({ko})" if ko and ko != self.class_name else self.class_name
+        return f"{ko} ({self.class_name})" if ko and ko != self.class_name else self.class_name
+
+    @property
+    def ascendancy_ko(self) -> str:
+        return korean(self.game, "ascendancies", self.ascendancy)
+
+    @property
+    def class_ko(self) -> str:
+        return korean(self.game, "ascendancies", self.class_name)
+
+    @property
+    def keystones_ko(self) -> list[str]:
+        return [ko_name(self.game, "keystones", key) for key in self.keystones]
 
     @property
     def has_code(self) -> bool:
@@ -541,13 +669,17 @@ class Guide:
             "origin": self.origin,
             "note": self.note,
             "class": self.class_name,
+            "class_ko": self.class_ko,
             "ascendancy": self.ascendancy,
+            "ascendancy_ko": self.ascendancy_ko,
+            "headline": self.headline(),
             "level": self.level,
             "tree_version": self.tree_version,
             "source": self.source_url,
             "has_pob_code": self.has_code,
             "pob_code_length": len(self.code),
             "keystones": self.keystones,
+            "keystones_ko": self.keystones_ko,
             "skill_sets": [s.to_dict() for s in self.skill_sets],
             "item_sets": [s.to_dict() for s in self.item_sets],
             "specs": [s.to_dict() for s in self.specs],
@@ -714,11 +846,15 @@ def parse_item_text(text: str, *, slot: str = "", item_id: str = "",
     implicit_count = 0
     mods_raw: list[str] = []
     flags: list[str] = []
+    properties: list[str] = []
     for line in lines[index:]:
         low = line.lower()
         if low.startswith("implicits:"):
             value = line.split(":", 1)[1].strip()
             implicit_count = int(value) if value.isdigit() else 0
+            continue
+        if low.startswith(_PROPERTY_PREFIXES):
+            properties.append(line)
             continue
         if _is_meta(line):
             continue
@@ -729,7 +865,17 @@ def parse_item_text(text: str, *, slot: str = "", item_id: str = "",
     implicits = mods_raw[:implicit_count] if implicit_count else []
     mods = mods_raw[implicit_count:] if implicit_count else mods_raw
     kind = _classify(rarity, name, base)
-    section = "uniques" if kind in ("unique", "relic") else "uniques"
+    if not base:
+        # 매직 아이템("Seething Divine Life Flask of Alleviation")은 베이스가 따로 없으므로
+        # 이름 안에서 알려진 베이스를 찾아 한국어 베이스로 보여 준다.
+        found_en, found_ko = korean_mod.find_base(game, name)
+        if found_en:
+            base = found_en
+    name_ko = ""
+    if kind in ("unique", "relic"):
+        # 고유 아이템은 사전에 넣은 이름 표를 먼저 본다(변형 접두어·별명 대응).
+        name_ko = korean(game, "uniques", name) or korean_mod.translate_name(game, name)
+    base_ko = korean_mod.translate(game, base) if base else ""
     return ItemInfo(
         slot=slot,
         rarity=rarity,
@@ -739,8 +885,15 @@ def parse_item_text(text: str, *, slot: str = "", item_id: str = "",
         implicits=implicits,
         flags=flags,
         kind=kind,
-        korean=korean(game, section, name) if kind in ("unique", "relic") else "",
+        korean=name_ko,
         item_id=item_id,
+        name_ko=name_ko,
+        base_ko=base_ko,
+        mods_ko=[korean_mod.translate(game, line) for line in mods],
+        implicits_ko=[korean_mod.translate(game, line) for line in implicits],
+        flags_ko=[korean_mod.translate(game, flag) for flag in flags],
+        properties=properties,
+        properties_ko=[korean_mod.translate(game, line) for line in properties],
     )
 
 
@@ -824,6 +977,8 @@ def _parse_specs(root: Any, game: str) -> list[SpecInfo]:
                 set_ids=ids,
             )
         )
+    for spec in specs:
+        spec.keystones_ko = [ko_name(game, "keystones", key) for key in spec.keystones]
     return specs
 
 
@@ -858,7 +1013,7 @@ def notes_text(blocks: list[tuple[str, str]]) -> str:
     return "\n\n".join(out)
 
 
-def _patch_impact(entry: Any, result: Any) -> PatchImpact | None:
+def _patch_impact(entry: Any, result: Any, game: str = datafiles.GAME_POE1) -> PatchImpact | None:
     if result is None:
         return None
     verdict = None
@@ -870,13 +1025,19 @@ def _patch_impact(entry: Any, result: Any) -> PatchImpact | None:
         return None
     hits: list[PatchHitInfo] = []
     for hit, lines in verdict.matched_lines():
+        ko = korean(game, korean_mod.section_for_kind(getattr(hit, "entity_kind", "")),
+                    hit.entity_name) or hit.entity_name
+        summary = hit.describe()
+        if ko and ko != hit.entity_name:
+            summary = summary.replace(hit.entity_name, ko)
         hits.append(
             PatchHitInfo(
                 kind_label=hit.kind_label,
-                name=hit.entity_name,
+                name=ko,
                 direction=hit.direction,
-                summary=hit.describe(),
+                summary=summary,
                 lines=list(lines)[:6],
+                english_name=hit.entity_name,
             )
         )
     advice: list[str] = []
@@ -900,10 +1061,16 @@ def _patch_impact(entry: Any, result: Any) -> PatchImpact | None:
             "겹치는 변경이 없습니다."
         )
     title = getattr(getattr(result, "notes", None), "title", "") or ""
+    headline = verdict.headline()
+    if hits:
+        for hit in hits:
+            english = getattr(hit, "english_name", "") or ""
+            if english:
+                headline = headline.replace(english, hit.name)
     return PatchImpact(
         verdict=verdict.verdict,
         label=verdict.label,
-        headline=verdict.headline(),
+        headline=headline,
         source=getattr(result, "source_label", "") or title,
         error=verdict.error,
         hits=hits,
@@ -997,7 +1164,7 @@ def build_guide(entry: Any, *, result: Any = None, xml: str | None = None,
         keystones=profile.keystones,
         notes=notes_text(blocks),
         notes_blocks=blocks,
-        patch=_patch_impact(entry, result),
+        patch=_patch_impact(entry, result, game),
         fit=_fit_for(entry, profile),
         stats=dict(profile.stats),
     )
@@ -1023,9 +1190,9 @@ def _stars(value: int) -> str:
 
 
 def _gem_line(gem: GemInfo, *, bullet: str = "    ") -> str:
-    bits = [f"{bullet}{gem.name}"]
+    bits = [f"{bullet}{gem.korean or gem.name}"]
     if gem.korean and gem.korean != gem.name:
-        bits.append(f"({gem.korean})")
+        bits.append(f"({gem.name})")
     if gem.level_label:
         bits.append(gem.level_label)
     if gem.count > 1:
@@ -1128,7 +1295,7 @@ def render_text(guide: Guide, *, limit_sets: int | None = None) -> str:
         if not skill_set.links:
             out.append("      (링크 없음 — 메모나 다른 세트를 참고)")
         for link in skill_set.links:
-            slot = f"[{link.slot}] " if link.slot else ""
+            slot = f"[{korean_mod.slot_label(link.slot)}] " if link.slot else ""
             out.append(f"      · {link.kind_label} {slot}{link.title}")
             for gem in link.gems:
                 out.append(_gem_line(gem, bullet="          "))
@@ -1146,9 +1313,13 @@ def render_text(guide: Guide, *, limit_sets: int | None = None) -> str:
         mark = "  ← 사용 중(active)" if item_set.active else ""
         out.append(f"   {number}. {item_set.name}{mark}")
         for item in item_set.items:
-            flags = f" [{', '.join(item.flags)}]" if item.flags else ""
-            base = f" — {item.base}" if item.base and item.base != item.display_name else ""
-            out.append(f"      {item.slot:22} {item.label}{base} ({item.kind_label}){flags}")
+            flags = f" [{', '.join(item.flags_ko_display)}]" if item.flags else ""
+            base = f" — {item.subtitle}" if item.subtitle else ""
+            props = f" · {', '.join(item.properties_ko_display)}" if item.properties else ""
+            out.append(
+                f"      {korean_mod.slot_label(item.slot) or item.slot:22} "
+                f"{item.label}{base} ({item.kind_label}){flags}{props}"
+            )
             for mod in item.key_mods[:3]:
                 out.append(f"          - {mod}")
     if limit_sets is not None and len(guide.item_sets) > limit_sets:
@@ -1354,7 +1525,8 @@ def _patch_html(patch: PatchImpact | None) -> str:
 def _gems_html(link: SkillLink) -> str:
     chips = []
     for gem in link.gems:
-        ko = f" ({gem.korean})" if gem.korean and gem.korean != gem.name else ""
+        label = gem.korean or gem.name
+        settle = f' title="{_e(gem.name)}"' if gem.korean and gem.korean != gem.name else ""
         lv = f'<span class="lv">{_e(gem.level_label)}</span>' if gem.level_label else ""
         extra = []
         if gem.count > 1:
@@ -1365,7 +1537,7 @@ def _gems_html(link: SkillLink) -> str:
             extra.append("비활성")
         tail = f'<span class="lv">{_e(" ".join(extra))}</span>' if extra else ""
         css = "gem support" if gem.support else "gem"
-        chips.append(f'<span class="{css}">{_e(gem.name)}{_e(ko)}{lv}{tail}</span>')
+        chips.append(f'<span class="{css}"{settle}>{_e(label)}{lv}{tail}</span>')
     return '<div class="gemlist">' + "".join(chips) + "</div>"
 
 
@@ -1384,7 +1556,7 @@ def _skills_html(guide: Guide) -> str:
             f'<span class="set-meta">{" · ".join(meta)}</span></summary>'
         )
         for link in skill_set.links:
-            slot = f'<span class="chip">{_e(link.slot)}</span>' if link.slot else ""
+            slot = f'<span class="chip">{_e(korean_mod.slot_label(link.slot))}</span>' if link.slot else ""
             badge = "메인 링크" if link.is_main else link.kind_label
             out.append(
                 f'<div class="link"><div class="head">{slot}'
@@ -1415,16 +1587,17 @@ def _items_html(guide: Guide) -> str:
             '<th style="width:96px">분류</th><th>핵심 옵션</th></tr></thead><tbody>'
         )
         for item in item_set.items:
-            base = f'<div style="color:#93a4b8;font-size:12.5px">{_e(item.base)}</div>' \
-                if item.base and item.base != item.display_name else ""
-            flags = "".join(f'<span class="chip">{_e(flag)}</span> ' for flag in item.flags)
+            subtitle = f'<div style="color:#93a4b8;font-size:12.5px">{_e(item.subtitle)}</div>' \
+                if item.subtitle else ""
+            flags = "".join(f'<span class="chip">{_e(flag)}</span> ' for flag in item.flags_ko_display)
+            props = "".join(f'<span class="chip">{_e(line)}</span> ' for line in item.properties_ko_display)
             mods = "".join(f"<li>{_e(mod)}</li>" for mod in item.key_mods)
             mods_html = f'<ul class="mods">{mods}</ul>' if mods else ""
+            settle = f' title="{_e(item.display_name)}"' if item.korean else ""
             out.append(
-                f'<tr><td class="slot">{_e(item.slot)}</td>'
-                f'<td><strong>{_e(item.display_name)}</strong>'
-                + (f' <span style="color:#9fd0ff">({_e(item.korean)})</span>' if item.korean and item.korean != item.display_name else "")
-                + f"{base}{flags}</td>"
+                f'<tr><td class="slot">{_e(korean_mod.slot_label(item.slot))}</td>'
+                f'<td><strong{settle}>{_e(item.title)}</strong>'
+                f"{subtitle}{flags}{props}</td>"
                 f'<td><span class="rarity {_e(item.kind)}">{_e(item.kind_label)}</span></td>'
                 f"<td>{mods_html}</td></tr>"
             )

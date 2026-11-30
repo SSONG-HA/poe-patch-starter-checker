@@ -1,0 +1,643 @@
+{
+  "tool": "PoE-Patch-Starter-Checker",
+  "version": "1.4.0",
+  "builds": [
+    {
+      "id": "rf-chieftain-current",
+      "name": "작열 광선 RF 치프틴 (내 캐릭터 · 최신)",
+      "game": "poe1",
+      "total": 133,
+      "korean": 131
+    },
+    {
+      "id": "rf-chieftain-330",
+      "name": "작열 광선 RF 치프틴 (내 캐릭터 · 11-24)",
+      "game": "poe1",
+      "total": 130,
+      "korean": 128
+    },
+    {
+      "id": "rf-chieftain-pohx",
+      "name": "RF 치프틴 (Pohx SRI)",
+      "game": "poe1",
+      "total": 396,
+      "korean": 392
+    },
+    {
+      "id": "poison-holy-relic-necro",
+      "name": "중독 신성한 유물 네크로맨서 (Bula)",
+      "game": "poe1",
+      "total": 112,
+      "korean": 110
+    },
+    {
+      "id": "dominating-blow-guardian",
+      "name": "지배의 일격 가디언 (ArminYou)",
+      "game": "poe1",
+      "total": 728,
+      "korean": 720
+    },
+    {
+      "id": "tornado-inquisitor",
+      "name": "회오리바람 인퀴지터 (BalorMage)",
+      "game": "poe1",
+      "total": 417,
+      "korean": 408
+    },
+    {
+      "id": "eviscerate-elementalist",
+      "name": "절개 점화 엘리멘탈리스트 (Desmo Saze)",
+      "game": "poe1",
+      "total": 893,
+      "korean": 884
+    },
+    {
+      "id": "static-strike-guardian",
+      "name": "정전기 타격 가디언 (Alohaa)",
+      "game": "poe1",
+      "total": 400,
+      "korean": 397
+    },
+    {
+      "id": "poison-concoction-pathfinder",
+      "name": "독성 혼합물 패스파인더 (DapperDD)",
+      "game": "poe1",
+      "total": 81,
+      "korean": 81
+    },
+    {
+      "id": "bladefall-impaling-pathfinder",
+      "name": "칼날 낙하 관통 패스파인더 (DapperDD 교체)",
+      "game": "poe1",
+      "total": 204,
+      "korean": 202
+    },
+    {
+      "id": "cold-dot-spellslinger-elementalist",
+      "name": "냉기 도트 스펠슬링어 엘리멘탈리스트 (Jungroan)",
+      "game": "poe1",
+      "total": 335,
+      "korean": 332
+    },
+    {
+      "id": "stormburst-totem-hierophant",
+      "name": "폭풍 파열 토템 히에로판트 (aer0)",
+      "game": "poe1",
+      "total": 700,
+      "korean": 699
+    },
+    {
+      "id": "incinerate-venting-elementalist",
+      "name": "소각 분출 엘리멘탈리스트 (smokie_777)",
+      "game": "poe1",
+      "total": 290,
+      "korean": 290
+    },
+    {
+      "id": "animate-weapon-ranged-necromancer",
+      "name": "무기 소환 원거리 네크로맨서 (3.30)",
+      "game": "poe1",
+      "total": 166,
+      "korean": 164
+    },
+    {
+      "id": "generals-cry-lacerate-champion",
+      "name": "장군의 함성 절단 챔피언 (3.30)",
+      "game": "poe1",
+      "total": 104,
+      "korean": 103
+    },
+    {
+      "id": "static-strike-slayer",
+      "name": "정전기 타격 슬레이어 (3.30)",
+      "game": "poe1",
+      "total": 98,
+      "korean": 96
+    },
+    {
+      "id": "smite-armor-stacker-luminary",
+      "name": "강타 방어구 중첩 루미너리 (3.30)",
+      "game": "poe1",
+      "total": 297,
+      "korean": 296
+    },
+    {
+      "id": "arc-crab-totems-reliquarian",
+      "name": "연쇄 번개 게 토템 렐리퀘리안 (3.30)",
+      "game": "poe1",
+      "total": 116,
+      "korean": 116
+    },
+    {
+      "id": "explosive-arrow-ballista-hierophant",
+      "name": "폭발 화살 발리스타 히에로판트 (3.30)",
+      "game": "poe1",
+      "total": 225,
+      "korean": 225
+    },
+    {
+      "id": "boneshatter-juggernaut",
+      "name": "뼈 분쇄 저거너트 (Zizaran)",
+      "game": "poe1",
+      "total": 338,
+      "korean": 334
+    },
+    {
+      "id": "luminary-merc-aurabit",
+      "name": "루미너리 오라봇 (3.30)",
+      "game": "poe1",
+      "total": 1471,
+      "korean": 1423
+    },
+    {
+      "id": "coc-forbidden-rite-assassin",
+      "name": "CoC 금단의 의식 어쌔신 (MrJim 저예산)",
+      "game": "poe1",
+      "total": 100,
+      "korean": 100
+    },
+    {
+      "id": "impending-doom-elementalist",
+      "name": "독조 엘리멘탈리스트 (Doom Blast)",
+      "game": "poe1",
+      "total": 119,
+      "korean": 116
+    },
+    {
+      "id": "dual-strike-gladiator",
+      "name": "쌍수 타격 글래디에이터 (Ephemeral Edge)",
+      "game": "poe1",
+      "total": 116,
+      "korean": 112
+    },
+    {
+      "id": "poe2-spark-stormweaver",
+      "name": "전기불꽃 스톰위버 (animeprincess)",
+      "game": "poe2",
+      "total": 145,
+      "korean": 144
+    },
+    {
+      "id": "poe2-permafrost-witchhunter",
+      "name": "영구 동토 탄환 위치헌터 (Chem)",
+      "game": "poe2",
+      "total": 388,
+      "korean": 388
+    },
+    {
+      "id": "poe2-explosive-grenade-witchhunter",
+      "name": "폭발 수류탄 위치헌터 (0.5)",
+      "game": "poe2",
+      "total": 128,
+      "korean": 127
+    },
+    {
+      "id": "poe2-martial-artist-monk",
+      "name": "무술가 몽크 레벨링 (Ghost Activity)",
+      "game": "poe2",
+      "total": 255,
+      "korean": 251
+    },
+    {
+      "id": "poe2-falling-thunder-monk",
+      "name": "낙뢰 무술가 몽크 (Spraahz)",
+      "game": "poe2",
+      "total": 155,
+      "korean": 150
+    },
+    {
+      "id": "poe2-ice-strike-amazon",
+      "name": "얼음 타격 아마존 (Taaki)",
+      "game": "poe2",
+      "total": 218,
+      "korean": 216
+    },
+    {
+      "id": "poe2-chaos-flicker-chayula",
+      "name": "혼돈 섬광 아콜라이트 (0.5)",
+      "game": "poe2",
+      "total": 189,
+      "korean": 187
+    },
+    {
+      "id": "poe2-pathfinder-spark",
+      "name": "전기불꽃 패스파인더 (0.5)",
+      "game": "poe2",
+      "total": 133,
+      "korean": 131
+    },
+    {
+      "id": "poe2-twister-gemling",
+      "name": "회오리 보석병 (snoobae85)",
+      "game": "poe2",
+      "total": 154,
+      "korean": 153
+    },
+    {
+      "id": "poe2-gemling-twister",
+      "name": "회오리 보석병 (mwExile)",
+      "game": "poe2",
+      "total": 126,
+      "korean": 121
+    },
+    {
+      "id": "poe2-minion-infernalist",
+      "name": "소환수 인퍼널리스트 (Thyworm SSF)",
+      "game": "poe2",
+      "total": 1501,
+      "korean": 1486
+    },
+    {
+      "id": "poe2-lightning-spear-tactician",
+      "name": "번개 창 택티션 (Snap)",
+      "game": "poe2",
+      "total": 87,
+      "korean": 86
+    }
+  ],
+  "total": 11448,
+  "korean": 11299,
+  "rate": 98.698,
+  "residual": [
+    {
+      "where": "item-mod",
+      "text": "Regenerate 150 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+      "count": 10
+    },
+    {
+      "where": "item-mod",
+      "text": "Recovers 612 Mana over 7 Seconds",
+      "count": 6
+    },
+    {
+      "where": "gem",
+      "text": "Spectre: Powered Zealot",
+      "count": 6
+    },
+    {
+      "where": "item-mod",
+      "text": "+(-15-15)% to all Elemental Resistances",
+      "count": 5
+    },
+    {
+      "where": "item-mod",
+      "text": "Nearby Enemies cannot deal Critical Strikes",
+      "count": 4
+    },
+    {
+      "where": "item-mod",
+      "text": "+(-15-10)% to all Elemental Resistances",
+      "count": 4
+    },
+    {
+      "where": "item-mod",
+      "text": "+40 to maximum Life for each Empty Red Socket on any Equipped Item",
+      "count": 4
+    },
+    {
+      "where": "item-mod",
+      "text": "+18% to all Elemental Resistances for each Empty White Socket on any Equipped Item",
+      "count": 4
+    },
+    {
+      "where": "item-mod",
+      "text": "Damage Penetrates Fire Resistance equal to your Overcapped Fire Resistance, up to a maximum of 200%",
+      "count": 4
+    },
+    {
+      "where": "item-mod",
+      "text": "Energy Shield Recharge starts on use",
+      "count": 4
+    },
+    {
+      "where": "item-title",
+      "text": "Hypnotic Touch",
+      "count": 4
+    },
+    {
+      "where": "item-mod",
+      "text": "(15-20)% increased Cold Damage per 1% Cold Resistance above 75%",
+      "count": 3
+    },
+    {
+      "where": "item-mod",
+      "text": "Nearby allies gain 18% increased Damage",
+      "count": 3
+    },
+    {
+      "where": "item-mod",
+      "text": "Grants Level 10 Enduring Cry Skill",
+      "count": 3
+    },
+    {
+      "where": "item-mod",
+      "text": "Elemental Resistances cannot be Penetrated",
+      "count": 3
+    },
+    {
+      "where": "item-mod",
+      "text": "+(1-2)% to Critical Strike Chance against Enemies on Consecrated Ground during Effect",
+      "count": 3
+    },
+    {
+      "where": "item-mod",
+      "text": "Grants Onslaught during effect",
+      "count": 3
+    },
+    {
+      "where": "gem",
+      "text": "Spectre: Vaal Guard",
+      "count": 3
+    },
+    {
+      "where": "item-title",
+      "text": "Greater Molten Core",
+      "count": 2
+    },
+    {
+      "where": "item-title",
+      "text": "Greater Scholar's Leg",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Minions have 12% increased Attack and Cast Speed",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "+3 to Level of all Raise Zombie Gems",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "82% increased Damage with Poison if you have at least 300 Dexterity",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "50% increased Herald of Ice Damage",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "20% increased Main Hand Critical Strike Chance per",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "40% increased Main Hand Critical Strike Chance per",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "+10% to Off Hand Critical Strike Multiplier per",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "+20% to Off Hand Critical Strike Multiplier per",
+      "count": 2
+    },
+    {
+      "where": "item-title",
+      "text": "Two-Toned Boots (Armour/Evasion)",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+      "count": 2
+    },
+    {
+      "where": "gem",
+      "text": "Oisin's Oath",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "This Flask cannot be Used but applies its Effect constantly",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Adds 1 to 2 Cold damage to Attacks",
+      "count": 2
+    },
+    {
+      "where": "item-flag",
+      "text": "Mirrored",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Minions deal 39% increased Damage with Hits and Ailments against Abyssal Monsters",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Hinders nearby Enemies with 32% reduced Movement Speed if used while not on Full Life",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Physical Staff",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Socketed Gems are Supported by Level 1 Elemental Penetration",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Socketed Gems are Supported by Level 15 Elemental Penetration",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "(10-15)% of physical damage as extra lightning damage",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "(15-20)% of lightning damage as extra cold damage",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Nerfed Rathpith Globe Volatile Orbd",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "SEE NOTES FOR HOW TO CRAFT",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Optional HH or Mageblood",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "46% increased Elemental Damage with Hits and Ailments for",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Inflicts Mana Burn every 0,96 Seconds",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "8 Second Cooldown when Deactivated",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Maelstrom Staff",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "+48% lightning resistance",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Minions have 17% increased Attack and Cast Speed",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "66% increased Physical Damage while affected by Herald of Purity",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "37% increased Elemental Damage with Hits and Ailments for",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "39% increased Elemental Damage with Hits and Ailments for",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Right click to drink. Can only hold charges while in belt. Refills as you kill monsters.",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "+2 Endurance Kaom's Sign",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "10% increased Damage for each type of Abyss Jewel affecting you",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "(27-30)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Greater Hag's Stomach",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Greater Warden's Arm",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Lesser Galvanic Tentacle",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "The Writhing Jar",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "2 Enemy Writhing Worms escape the Flask when used",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Greater Ancestor's Club",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Possessed by Spirit Of The Boar for 16 seconds on use",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "10% Chance to gain a Power Charge on Critical Hit",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "20% more Global Evasion Rating and Energy Shield",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Effect is not removed when Unreserved Life is Filled",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "+3 to level of all attack skills",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Possessed by Spirit Of The Serpent for 17 seconds on use",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Defend with 200% of Armour during effect",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "+56 to maximum Life per Socket filled",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "+10% to all Elemental Resistances per Socket filled",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Lose 5% Life per second while you have no Runic Ward during Effect",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Bifurcates Critical Hits",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Enemies in your Presence Resist Elemental Damage based on their Lowest Resistance",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Life Recovery from Flasks also applies to Energy Shield",
+      "count": 1
+    }
+  ]
+}

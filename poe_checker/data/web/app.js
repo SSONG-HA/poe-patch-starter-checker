@@ -578,7 +578,7 @@
       .map(
         (b, i) => `<div class="compact-row" data-action="open-buff" data-index="${i}">
           <span class="c-num" style="color:var(--muted-2)">${String(i + 1).padStart(2, '0')}</span>
-          <span class="c-name">${esc(b.name)}${b.korean ? ` <span class="muted" style="font-size:10px">${esc(b.korean)}</span>` : ''}</span>
+          <span class="c-name">${esc(b.korean || b.name)}${b.korean && b.korean !== b.name ? ` <span class="muted" style="font-size:10px">${esc(b.name)}</span>` : ''}</span>
           <span class="c-sub">${esc(b.kind)}</span>
           <span class="c-num" style="color:var(--green)">${b.qualitative ? '정성' : `${b.score > 0 ? '+' : ''}${b.score.toFixed(1)}%`}</span>
         </div>`
@@ -682,7 +682,7 @@
           <div class="tag-row">
             ${rows
               .map(
-                (t) => `<span class="tag ${t.affected || ''}">${esc(t.name)}${t.korean ? `<span class="ko">${esc(t.korean)}</span>` : ''}
+                (t) => `<span class="tag ${t.affected || ''}">${esc(t.korean || t.name)}${t.korean && t.korean !== t.name ? `<span class="ko">${esc(t.name)}</span>` : ''}
                   ${t.affected ? `<b style="font-size:9px">${t.affected === 'nerf' ? '너프' : t.affected === 'buff' ? '상향' : '조정'}</b>` : ''}</span>`
               )
               .join('')}
@@ -696,7 +696,7 @@
         (h) => `<div class="hit">
           <div class="hit-head">
             <span class="hit-kind">${esc(h.kind)}</span>
-            <span class="hit-name">${esc(h.name)}${h.korean ? `<span class="ko"> ${esc(h.korean)}</span>` : ''}${h.alias ? `<span class="ko"> (${esc(h.alias)})</span>` : ''}</span>
+            <span class="hit-name">${esc(h.korean || h.name)}${h.korean && h.korean !== h.name ? `<span class="ko"> ${esc(h.name)}</span>` : ''}${h.alias ? `<span class="ko"> (${esc(h.alias)})</span>` : ''}</span>
             <span class="pill ${h.direction === 'buff' ? 'green' : h.direction === 'nerf' ? 'red' : 'yellow'}">${esc(h.direction_label)}${h.score ? ` ${h.score > 0 ? '+' : ''}${h.score.toFixed(1)}%` : ''}</span>
             ${h.core ? '<span class="mini">핵심</span>' : ''}
           </div>
@@ -713,7 +713,7 @@
               ${verdictPill(v.verdict)}
               <span class="insp-title">${esc(v.name)}</span>
             </div>
-            <div class="insp-sub">${esc([v.ascendancy || v.class, v.level ? `${v.level}레벨` : '', v.tree ? `트리 ${v.tree}` : ''].filter(Boolean).join(' · '))}</div>
+            <div class="insp-sub">${esc([v.ascendancy_ko || v.ascendancy || v.class_ko || v.class, v.level ? `${v.level}레벨` : '', v.tree ? `트리 ${v.tree}` : ''].filter(Boolean).join(' · '))}</div>
           </div>
           <div class="insp-actions">
             <button class="btn small" data-action="open-guide" data-id="${esc(v.id)}">${icon('i-book', 14)} PoB 가이드</button>
@@ -781,7 +781,7 @@
           <span class="dot ${verdicts.get(b.id) || ''}"></span>
           <div class="row-main">
             <div class="row-title">${esc(b.name)}${b.mine ? ' <span class="pill gold" style="height:17px;font-size:9px">내 빌드</span>' : ''}</div>
-            <div class="row-sub">${esc([b.class, b.level ? `${b.level}레벨` : '', b.kind].filter(Boolean).join(' · '))}${b.error ? ' · ⚠ 읽기 오류' : ''}</div>
+            <div class="row-sub">${esc([b.class_ko || b.class, b.level ? `${b.level}레벨` : '', b.kind].filter(Boolean).join(' · '))}${b.error ? ' · ⚠ 읽기 오류' : ''}</div>
           </div>
           <div class="row-side"><div class="sc">${esc(b.tree || '')}</div></div>
         </div>`
@@ -839,12 +839,13 @@
 
   function gemChip(gem) {
     const color = gem.color || 'white';
-    const ko = gem.korean && gem.korean !== gem.name ? `<span class="ko">${esc(gem.korean)}</span>` : '';
+    const label = gem.korean || gem.name;
+    const en = gem.korean && gem.korean !== gem.name ? `<span class="ko">${esc(gem.name)}</span>` : '';
     const lv = gem.level_label ? `<span class="lv">${esc(gem.level_label)}</span>` : '';
     const count = Number(gem.count) > 1 ? `<span class="lv">×${gem.count}</span>` : '';
     const corr = gem.corrupted ? '<span class="corr">타락</span>' : '';
-    return `<span class="gem ${gem.support ? '' : 'active-gem'} ${gem.enabled ? '' : 'off'}" title="${esc(gem.name)}${gem.korean ? ` (${esc(gem.korean)})` : ''}">
-      <span class="socket ${color}"></span><span>${esc(gem.name)}</span>${ko}${lv}${count}${corr}
+    return `<span class="gem ${gem.support ? '' : 'active-gem'} ${gem.enabled ? '' : 'off'}" title="${esc(gem.name)}">
+      <span class="socket ${color}"></span><span>${esc(label)}</span>${en}${lv}${count}${corr}
     </span>`;
   }
 
@@ -877,7 +878,7 @@
         const rows = (set.links || [])
           .map(
             (link) => `<div class="link-row ${link.main ? 'main' : ''}">
-              <div style="width:74px;flex:0 0 74px;font-size:10.5px;color:var(--muted-2)">${esc(link.slot || (link.main ? '메인 링크' : '보조 링크'))}</div>
+              <div style="width:74px;flex:0 0 74px;font-size:10.5px;color:var(--muted-2)">${esc(link.slot_ko || link.slot || (link.main ? '메인 링크' : '보조 링크'))}</div>
               <div class="link-gems">${(link.gems || []).map(gemChip).join('')}</div>
               <div class="link-side">${link.main ? '메인' : ''}${link.enabled === false ? '비활성' : ''}</div>
             </div>`
@@ -901,14 +902,18 @@
 
     const slots = ((itemSet && itemSet.items) || [])
       .map((it) => {
-        const flags = (it.flags || []).map((f) => `<span>${esc(f)}</span>`).join('');
+        const flags = (it.flags_ko || it.flags || []).map((f) => `<span>${esc(f)}</span>`).join('');
+        const props = (it.properties_ko || []).map((p) => `<span>${esc(p)}</span>`).join('');
         const mods = (it.key_mods || []).slice(0, 4);
-        const displayName = it.name && !/^new item/i.test(it.name) ? it.name : (it.base || it.name);
-        const nameKo = it.korean && it.korean !== displayName ? `<span class="ko">${esc(it.korean)}</span>` : '';
+        const title = it.title || (it.name && !/^new item/i.test(it.name) ? it.name : (it.base || it.name));
+        const subtitle = it.subtitle || '';
+        const slotName = it.slot_ko || SLOT_KO[it.slot] || it.slot;
+        const en = it.korean && it.name && it.korean !== it.name ? ` title="${esc(it.name)}"` : '';
         return `<div class="slot ${it.kind}">
-          <div class="s-slot">${esc(SLOT_KO[it.slot] || it.slot)}</div>
-          <div class="s-name">${esc(displayName)} ${nameKo}</div>
-          ${it.base && it.base !== displayName ? `<div class="s-base">${esc(it.base)}</div>` : ''}
+          <div class="s-slot">${esc(slotName)}</div>
+          <div class="s-name"${en}>${esc(title)}</div>
+          ${subtitle ? `<div class="s-base">${esc(subtitle)}</div>` : ''}
+          ${props ? `<div class="slot-flags">${props}</div>` : ''}
           ${mods.length ? `<ul class="s-mods">${mods.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
           ${flags ? `<div class="slot-flags">${flags}</div>` : ''}
         </div>`;
@@ -919,7 +924,7 @@
       .map(
         (sp) => `<div class="meta-box"><div class="k">${esc(sp.name)}${sp.tree_version ? ` · ${esc(sp.tree_version)}` : ''}</div>
           <div class="v">${sp.nodes ? `${num(sp.nodes)} 노드` : '–'}</div>
-          ${(sp.keystones || []).length ? `<div class="tag-row" style="margin-top:5px">${sp.keystones
+          ${(sp.keystones_ko || sp.keystones || []).length ? `<div class="tag-row" style="margin-top:5px">${(sp.keystones_ko || sp.keystones)
             .map((k) => `<span class="tag">${esc(k)}</span>`)
             .join('')}</div>` : ''}</div>`
       )
@@ -984,12 +989,12 @@
         <div class="section">
           <div class="section-title">전직 · 스펙 · 키스톤</div>
           <div class="meta-grid">
-            <div class="meta-box"><div class="k">클래스</div><div class="v">${esc(g.class || '–')}</div></div>
-            <div class="meta-box"><div class="k">전직</div><div class="v">${esc(g.ascendancy || '–')}</div></div>
+            <div class="meta-box"><div class="k">클래스</div><div class="v">${esc(g.class_ko || g.class || '–')}</div></div>
+            <div class="meta-box"><div class="k">전직</div><div class="v">${esc(g.ascendancy_ko || g.ascendancy || '–')}</div></div>
             <div class="meta-box"><div class="k">레벨</div><div class="v num">${g.level || '–'}</div></div>
             ${specHtml}
           </div>
-          ${(g.keystones || []).length ? `<div class="tag-row" style="margin-top:8px">${g.keystones
+          ${(g.keystones_ko || g.keystones || []).length ? `<div class="tag-row" style="margin-top:8px">${(g.keystones_ko || g.keystones)
             .map((k) => `<span class="tag">${esc(k)}</span>`)
             .join('')}</div>` : ''}
         </div>
@@ -1036,7 +1041,7 @@
           (b, i) => `<div class="buff-row ${S.buffs.selected === i ? 'active' : ''}" data-action="buff-select" data-index="${i}">
             <span class="buff-rank">${String(i + 1).padStart(2, '0')}</span>
             <div class="buff-main">
-              <div class="buff-name">${esc(b.name)}${b.korean ? `<span class="ko"> ${esc(b.korean)}</span>` : ''}</div>
+              <div class="buff-name">${esc(b.korean || b.name)}${b.korean && b.korean !== b.name ? `<span class="ko"> ${esc(b.name)}</span>` : ''}</div>
               <div class="buff-sub">${esc(b.kind)}${b.occurrences > 1 ? ` · ${b.occurrences}건` : ''}${b.seeds.length ? ` · ${esc(b.seeds.slice(0, 2).join(', '))}` : ''}</div>
             </div>
             <span class="buff-score ${b.mixed ? 'mixed' : ''} ${b.qualitative ? 'qual' : ''}">${b.qualitative ? '정성' : `${b.score > 0 ? '+' : ''}${b.score.toFixed(1)}%`}</span>
@@ -1062,9 +1067,9 @@
           <div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
               <span class="pill green">${esc(b.direction_label)}</span>
-              <span class="insp-title">${esc(b.name)}</span>
+              <span class="insp-title">${esc(b.korean || b.name)}</span>
             </div>
-            <div class="insp-sub">${esc(b.kind)}${b.korean ? ` · ${esc(b.korean)}` : ''}${b.mixed ? ' · 혼합 조정' : ''}</div>
+            <div class="insp-sub">${esc(b.kind)}${b.korean && b.korean !== b.name ? ` · ${esc(b.korean)}` : ''}${b.mixed ? ' · 혼합 조정' : ''}</div>
           </div>
           <div class="insp-actions">
             <button class="btn small" data-action="open-source" data-url="${esc(b.poedb)}">poedb ${icon('i-external', 13)}</button>
@@ -1103,7 +1108,7 @@
       .map(
         (b) => `<div class="custom-item">
           <div class="ci-name" title="${esc(b.name)}">${esc(b.name)}</div>
-          <div class="ci-meta">${esc([b.class, b.level ? `${b.level}레벨` : ''].filter(Boolean).join(' · ') || b.kind)}</div>
+          <div class="ci-meta">${esc([b.class_ko || b.class, b.level ? `${b.level}레벨` : ''].filter(Boolean).join(' · ') || b.kind)}</div>
           <button class="btn small ghost" data-action="open-guide" data-id="${esc(b.id)}">가이드</button>
           <button class="btn small danger" data-action="remove-build" data-id="${esc(b.id)}" data-name="${esc(b.name)}" title="삭제">${icon('i-trash', 13)}</button>
         </div>`

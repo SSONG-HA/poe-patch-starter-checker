@@ -191,7 +191,10 @@ def test_item_kinds_rare_mods_flasks_and_jewels(tmp_path):
     assert "unique" in kinds
     rare = next(item for item in items if item.kind == "rare")
     assert rare.key_mods
-    assert any("Life" in mod or "Resist" in mod for mod in rare.key_mods)
+    # 카드에 보여 주는 옵션은 한국어 우선(번역이 없는 줄만 영문으로 남는다).
+    assert any("생명력" in mod or "저항" in mod or "Life" in mod or "Resist" in mod
+               for mod in rare.key_mods)
+    assert rare.key_mods_en == rare.key_mods or all(rare.key_mods_ko)
 
 
 # ---------------------------------------------------------------------------

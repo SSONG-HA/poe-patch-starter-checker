@@ -29,6 +29,7 @@ from . import (
     catalog,
     datafiles,
     guide as guide_mod,
+    korean,
     library as library_mod,
     live_sync,
     news,
@@ -82,7 +83,14 @@ def _korean(game: str, section: str, name: str) -> str:
     try:
         label = datafiles.korean_name(game, section, name)
     except Exception:  # pragma: no cover - 데이터 누락 방어
-        return ""
+        label = ""
+    if label and label != name:
+        return label
+    # poedb 색인에 없으면 kor-patch 사전에서 찾는다(직업·전직·젬·키스톤·유니크).
+    try:
+        label = korean.translate_name(game, name)
+    except Exception:  # pragma: no cover
+        label = ""
     return label if label and label != name else ""
 
 
@@ -129,6 +137,58 @@ def _hit_score(hit) -> float:
         worst = hit.entry.signal.worst_delta
         return float(worst.benefit_pct) if worst else 0.0
     return float(hit.entry.signal.score or 0.0)
+
+
+def _tag_section(entity_kind: str) -> str:
+    return {
+        "main_skill": "gems",
+        "secondary_skill": "gems",
+        "support": "gems",
+        "unique": "uniques",
+        "ascendancy": "ascendancies",
+        "keystone": "keystones",
+    }.get(entity_kind, "gems")
+
+
+def _name_pairs(verdict) -> list[tuple[str, str]]:
+    """판정 문구(영문 이름이 섞인 문장)를 한국어로 바꿀 (영문, 한국어) 목록."""
+    profile = verdict.profile
+    game = profile.game
+    names: dict[str, str] = {}
+    for hit in verdict.hits:
+        ko = _korean(game, _tag_section(hit.entity_kind), hit.entity_name)
+        if ko:
+            names[hit.entity_name] = ko
+        if hit.alias:
+            ko_alias = _korean(game, "gems", hit.alias) or _korean(game, "uniques", hit.alias)
+            if ko_alias:
+                names[hit.alias] = ko_alias
+    for gem_name in profile.main_skill_names + profile.support_names:
+        ko = _korean(game, "gems", gem_name)
+        if ko:
+            names[gem_name] = ko
+    for unique in profile.uniques:
+        ko = _korean(game, "uniques", unique)
+        if ko:
+            names[unique] = ko
+    for key in profile.keystones:
+        ko = _korean(game, "keystones", key)
+        if ko:
+            names[key] = ko
+    if profile.ascendancy:
+        ko = _korean(game, "ascendancies", profile.ascendancy)
+        if ko:
+            names[profile.ascendancy] = ko
+    return sorted(names.items(), key=lambda pair: -len(pair[0]))
+
+
+def _localize(text: str, pairs: list[tuple[str, str]]) -> str:
+    """이미 만들어진 안내 문장 안의 영문 고유명만 한국어로 바꾼다."""
+    out = text or ""
+    for english, korean in pairs:
+        if english and english in out:
+            out = out.replace(english, korean)
+    return out
 
 
 def _hit_payload(hit, game: str = datafiles.GAME_POE1) -> dict:
@@ -217,17 +277,20 @@ def _source_label(verdict) -> str:
 
 def verdict_payload(verdict) -> dict:
     profile = verdict.profile
+    pairs = _name_pairs(verdict)
     return {
         "id": verdict.build_id,
         "name": verdict.build_name,
         "verdict": verdict.verdict,
         "label": verdict.label,
-        "headline": verdict.headline(),
+        "headline": _localize(verdict.headline(), pairs),
         "kind": verdict.kind_label,
         "origin": verdict.origin,
         "source_label": _source_label(verdict),
         "class": profile.class_name,
+        "class_ko": _korean(profile.game, "ascendancies", profile.class_name),
         "ascendancy": profile.ascendancy,
+        "ascendancy_ko": _korean(profile.game, "ascendancies", profile.ascendancy),
         "level": profile.level,
         "tree": profile.tree_version,
         "game": profile.game,
@@ -241,7 +304,11 @@ def verdict_payload(verdict) -> dict:
             "armour": _rounded(profile.stats.get("Armour", 0.0)),
         },
         "tags": _verdict_tags(verdict),
-        "hits": [_hit_payload(hit, profile.game) for hit in verdict.hits],
+        "hits": [
+            {**_hit_payload(hit, profile.game),
+             "describe": _localize(hit.describe(), pairs)}
+            for hit in verdict.hits
+        ],
         "nerfs": len(verdict.nerf_hits),
         "buffs": len(verdict.buff_hits),
         "custom": False,
@@ -270,7 +337,11 @@ def buff_payload(cand) -> dict:
         "evidence": cand.evidence(limit=6),
         "lines": cand.entry.display_lines(limit=12),
         "mixed": cand.entry.direction == "mixed",
-        "describe": cand.describe(),
+        "describe": _localize(cand.describe(), [
+            pair for pair in (
+                (cand.name, _korean(game, "gems", cand.name) or _korean(game, "uniques", cand.name)),
+            ) if pair[1]
+        ]),
     }
 
 
@@ -458,6 +529,13 @@ class AppState:
             row["note"] = entry.note if entry else ""
             row["source"] = entry.source if entry else ""
             row["has_code"] = bool(entry and entry.code)
+            game = datafiles.normalize_game(row.get("game_key") or target)
+            row["class_ko"] = korean.translate_name(game, row.get("class") or "")
+            row["main_ko"] = ", ".join(
+                korean.translate_name(game, name)
+                for name in (row.get("main") or "").split(", ")
+                if name
+            )
             rows.append(row)
         builtin = 0
         bundled = self.library._read_bundled() if hasattr(self.library, "_read_bundled") else None
