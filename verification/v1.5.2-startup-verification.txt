@@ -1,0 +1,48 @@
+# PoE-Patch-Starter-Checker v1.5.2 — 실행 직후 응답 없음 수정 검증
+
+제보: `v1.5.1.exe` 실행 → 창은 뜨는데 바로 "응답 없음".
+측정 환경: Linux/Python 3.12 (같은 코드·같은 데이터), Windows 창은 이 환경에서 띄울 수 없어
+`--smoke`(서버·데이터)와 CI(`--smoke-gui`, 전용 창)로 나눠 확인했다.
+
+## 1. 첫 화면이 하던 일 — 원인과 수치
+
+| 구간 | v1.5.1 | v1.5.2 | 근거 |
+| --- | --- | --- | --- |
+| `/api/builds?game=poe1` 첫 호출(빌드 24종 파싱) | **1.76s** | **0.235s** | 같은 트리·같은 머신, 요청 후 사전 준비 없음 |
+| 같은 호출 재요청 | 1.76s | 0.0014s | 빌드 프로필 캐시 유지 |
+| 젬 태그 조회(561 젬 × 561 활성 젬) | 0.96s (순회·정규화 43만 회) | 0.0023s (색인 O(1)) | 옛/새 구현 결과 동일 확인 |
+| 첫 화면의 `/api/news` — 네트워크가 30초 멈춘 경우 | **30.35s** (그동안 AppState.lock 점유) | **2.01s** (그 뒤 백그라운드) | `news.fetch_news` 를 30초 지연으로 바꿔 실측 |
+| 전체 스모크(AppState + 사전 준비 + 서버 + 6개 API + 가이드 1건) | — | **0.73s** | `--smoke` 출력 |
+
+프로파일(v1.5.1 코드, cProfile): `/api/builds` 2.861s 중 `naming.norm` 2.460s
+(434,848회 호출 — `pob._gem_tags` 가 젬마다 활성 젬 전체를 훑던 O(N×M)).
+
+## 2. 수정 내용
+
+* `pob._gem_tags` → `_gem_tag_map`(정규화 이름 색인, `lru_cache`) O(1) 조회.
+* `naming.norm` 에 `lru_cache(16384)`.
+* `AppState.warm_up_async()` — 창을 띄우기 전에 사전·빌드 36종을 백그라운드에서 미리 파싱.
+* `AppState.news()` — 디스크 캐시(`news-cache.json`) + 백그라운드 갱신. 부팅은 최대 2초 대기,
+  「새로고침」을 누른 경우에만 최대 25초 대기. 갱신 실패는 화면에 오류 문구로만 남기고 앱은 뜬다.
+* `gui._run_native_window()` — 창을 띄운 뒤 30초 안에 대시보드 요청이 없으면 스레드 스택을
+  로그에 덤프하고 브라우저로 전환(`native_failed_at` 기억 → 다음 실행은 브라우저부터).
+* WebView2 프로필 `private_mode=True`(실행마다 새 임시 폴더), js_api 노출 객체에서
+  무거운 참조를 `_state`·`_window` 로 숨김.
+* `main.py --browser / --window / --smoke / --smoke-gui`, 시작 로그
+  `%APPDATA%\PoE-Patch-Starter-Checker\logs\startup.log`.
+
+## 3. 회귀·정합성
+
+* `pytest`: **222 passed** (`tests/test_startup.py` 16개 신규).
+* `tools/verify_kr.py`: **100.00%** — 36개 빌드 표시 문자열 11,448줄 / 한국어 11,448줄, 영문 잔여 0.
+  (`verification/v1.5.2-korean-verification.txt` · `.json`)
+* 테스트 격리: `POE_CHECKER_HOME` 을 임시 폴더로 잡아 테스트가 실제 사용자 폴더
+  (`%APPDATA%\PoE-Patch-Starter-Checker`)를 건드리지 않는다.
+
+## 4. Windows CI 스모크
+
+* `--smoke` (필수 단계): exe 안에서 AppState·서버·API·가이드가 살아 있는지 확인하고
+  `%APPDATA%\PoE-Patch-Starter-Checker\logs\smoke.json` 에 수치를 남긴다.
+* `--smoke-gui` (정보 단계, `continue-on-error`): 전용 창을 실제로 띄워 대시보드가 뜨면 1초 뒤
+  스스로 닫고 `smoke-gui.json` 을 남긴다. 러너 세션에 WebView2 창이 뜨지 않는 환경일 수 있어
+  릴리스는 막지 않되, `startup.log` 를 아티팩트로 남겨 실제 결과를 확인할 수 있게 했다.

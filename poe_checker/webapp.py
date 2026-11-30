@@ -37,6 +37,7 @@ from . import (
     pob,
     recommend,
     report,
+    startup,
 )
 
 WEB_DIR = datafiles.DATA_DIR / "web"
@@ -50,6 +51,10 @@ STATIC_FILES = {
 }
 MAX_BODY = 32 * 1024 * 1024
 NEWS_TTL = 600.0
+# 부팅 화면은 패치노트 목록을 네트워크에서 기다리지 않는다(디스크 캐시·백그라운드 갱신).
+# 사용자가 직접 '새로고침'을 누른 경우에만 조금 더 기다린다.
+NEWS_WAIT_BOOT = 2.0
+NEWS_WAIT_REFRESH = 25.0
 
 # 스킬 젬 소켓 도트 색
 _SOCKET_COLORS = {"strength": "red", "dexterity": "green", "intelligence": "blue"}
@@ -451,6 +456,14 @@ class AppState:
             "live": {},
         }
         self.lock = threading.RLock()
+        # 패치노트는 백그라운드에서 받아 두고, 화면은 있는 것부터 그린다.
+        self.news_event = threading.Event()
+        self.news_loading = False
+        self.news_cache_file = startup.user_dir() / "news-cache.json"
+        # 창이 대시보드를 실제로 받아갔는지(시작 감시용)
+        self.page_event = threading.Event()
+        self.warm_event = threading.Event()
+        self.warm_error = ""
 
     # -- 공통 -------------------------------------------------------------
     def set_game(self, game: str) -> str:
@@ -589,22 +602,44 @@ class AppState:
         return {"id": build_id, "name": name, "removed": True}
 
     # -- 패치노트 ----------------------------------------------------------
-    def news(self, *, game: str | None = None, refresh: bool = False) -> dict:
+    def news(self, *, game: str | None = None, refresh: bool = False,
+             wait: float | None = None) -> dict:
+        """패치노트 목록. 네트워크는 백그라운드에서 받고 화면은 바로 답한다.
+
+        예전에는 창이 뜬 직후의 첫 요청이 `pathofexile.com` 응답을 그대로
+        기다렸다(출처 3곳 × 20초, 회사망·Cloudflare 지연이면 더 길다).
+        """
         target = datafiles.normalize_game(game) if game else self.game
+        if wait is None:
+            wait = NEWS_WAIT_REFRESH if refresh else NEWS_WAIT_BOOT
+        self.refresh_news(force=refresh)
+        if wait > 0:
+            self.news_event.wait(wait)
+        with self.lock:
+            feed = self.feed
+            error = self.feed_error
+            loading = self.news_loading
+        if feed is None:
+            feed = self._read_news_cache()
+            if feed is not None:
+                with self.lock:
+                    self.feed = feed
+                    self.feed_at = time.time()
+        if feed is None:
+            if refresh and error:
+                raise ApiError(f"패치노트 목록을 가져오지 못했습니다: {error}", status=502)
+            return {
+                "game": target,
+                "refs": [],
+                "counts": {news.GAME_POE1: 0, news.GAME_POE2: 0},
+                "errors": [error] if error else [],
+                "error": error,
+                "loading": loading,
+                "stale": True,
+            }
+        refs = feed.filtered(game=target)
         with self.lock:
             stale = (time.time() - self.feed_at) > NEWS_TTL
-            if refresh or self.feed is None or stale:
-                try:
-                    self.feed = news.fetch_news()
-                    self.feed_error = ""
-                except Exception as exc:  # noqa: BLE001
-                    self.feed_error = str(exc)
-                    if self.feed is None:
-                        raise ApiError(f"패치노트 목록을 가져오지 못했습니다: {exc}", status=502) from exc
-                self.feed_at = time.time()
-            feed = self.feed
-        assert feed is not None
-        refs = feed.filtered(game=target)
         return {
             "game": target,
             "refs": [
@@ -623,7 +658,125 @@ class AppState:
             "counts": feed.counts(),
             "errors": list(feed.errors),
             "error": self.feed_error,
+            "loading": loading,
+            "stale": stale,
         }
+
+    def refresh_news(self, *, force: bool = False) -> bool:
+        """패치노트 갱신을 백그라운드 스레드로 시작한다(이미 돌고 있으면 무시)."""
+        with self.lock:
+            if self.news_loading:
+                return False
+            fresh = self.feed is not None and (time.time() - self.feed_at) <= NEWS_TTL
+            if fresh and not force:
+                return False
+            if self.feed is None:
+                cached = self._read_news_cache()
+                if cached is not None:
+                    self.feed = cached
+                    self.feed_at = time.time()
+            self.news_loading = True
+            self.news_event.clear()
+        thread = threading.Thread(target=self._news_worker, name="poe-news", daemon=True)
+        thread.start()
+        return True
+
+    def _news_worker(self) -> None:
+        try:
+            feed = news.fetch_news()
+        except Exception as exc:  # noqa: BLE001 - 목록이 없어도 앱은 뜬다
+            with self.lock:
+                self.feed_error = str(exc)
+        else:
+            with self.lock:
+                self.feed = feed
+                self.feed_at = time.time()
+                self.feed_error = ""
+            self._write_news_cache(feed)
+        finally:
+            with self.lock:
+                self.news_loading = False
+            self.news_event.set()
+
+    def _read_news_cache(self) -> news.NewsFeed | None:
+        try:
+            payload = json.loads(self.news_cache_file.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None
+        rows = []
+        for item in (payload.get("refs") or [])[:400]:
+            if not isinstance(item, dict) or not item.get("title"):
+                continue
+            rows.append(news.PatchNoteRef(
+                title=str(item.get("title", "")),
+                url=str(item.get("url", "")),
+                game=str(item.get("game", datafiles.GAME_POE1)),
+                date=str(item.get("date", "")),
+                date_text=str(item.get("date_text", "")),
+                source=str(item.get("source", "")),
+                is_patch=bool(item.get("is_patch", True)),
+            ))
+        if not rows:
+            return None
+        return news.NewsFeed(refs=rows, errors=list(payload.get("errors") or []))
+
+    def _write_news_cache(self, feed: news.NewsFeed) -> None:
+        payload = {
+            "saved_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "refs": [
+                {
+                    "title": ref.title,
+                    "url": ref.url,
+                    "game": ref.game,
+                    "date": ref.date,
+                    "date_text": ref.date_text,
+                    "source": ref.source,
+                    "is_patch": ref.is_patch,
+                }
+                for ref in feed.refs[:400]
+            ],
+            "errors": list(feed.errors),
+        }
+        try:
+            self.news_cache_file.parent.mkdir(parents=True, exist_ok=True)
+            tmp = self.news_cache_file.with_suffix(".json.tmp")
+            tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(self.news_cache_file)
+        except OSError:
+            pass
+
+    # -- 시작 준비 ---------------------------------------------------------
+    def note_page_served(self) -> None:
+        """브라우저/전용 창이 대시보드를 실제로 받아갔다."""
+        if not self.page_event.is_set():
+            self.page_event.set()
+            startup.LOG.write("대시보드 페이지 전송", builds=len(self.library.builds))
+
+    def warm_up(self) -> None:
+        """첫 화면이 기다릴 일을 미리 데워 둔다(백그라운드 스레드)."""
+        try:
+            started = time.monotonic()
+            korean.bundle(datafiles.GAME_POE1)
+            korean.bundle(datafiles.GAME_POE2)
+            for build in self.library.builds:
+                try:
+                    self.library.profile(build)
+                except Exception:  # noqa: BLE001 - 깨진 빌드는 화면에서 오류로 보인다
+                    continue
+            startup.LOG.write("사전 준비 완료", seconds=f"{time.monotonic() - started:.2f}",
+                              builds=len(self.library.builds))
+        except Exception as exc:  # noqa: BLE001
+            self.warm_error = str(exc)
+            startup.LOG.exception("사전 준비 실패", exc)
+        finally:
+            self.warm_event.set()
+
+    def warm_up_async(self) -> threading.Thread:
+        thread = threading.Thread(target=self.warm_up, name="poe-warm", daemon=True)
+        thread.start()
+        # 패치노트도 미리 받아 두면 첫 화면이 바로 채워진다.
+        self.refresh_news(force=False)
+        return thread
 
     def load_patch_text(self, url: str) -> dict:
         url = (url or "").strip()
@@ -1052,6 +1205,10 @@ class Handler(BaseHTTPRequestHandler):
         if name == "index.html":
             body = body.replace(_TOKEN_PLACEHOLDER.encode(), self.token.encode())
             body = body.replace(_VERSION_PLACEHOLDER.encode(), __version__.encode())
+            try:
+                self.state_obj.note_page_served()
+            except Exception:  # pragma: no cover - 진단용 신호는 실패해도 무시
+                pass
         self._send(200, body, STATIC_FILES[name])
 
     # -- POST ------------------------------------------------------------

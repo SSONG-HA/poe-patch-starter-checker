@@ -7,6 +7,8 @@ pobb.in 코드는 `base64url(zlib(xml))` 이다. 이 모듈은
 """
 from __future__ import annotations
 
+from functools import lru_cache
+
 import base64
 import re
 import urllib.error
@@ -192,11 +194,24 @@ def resolve_source(source: str) -> str:
 # XML 해석
 # ---------------------------------------------------------------------------
 
-def _gem_tags(name: str, game: str = datafiles.GAME_POE1) -> tuple[str, ...]:
+@lru_cache(maxsize=4)
+def _gem_tag_map(game: str) -> dict:
+    """정규화 이름 → 태그. 젬마다 전체 목록을 훑던 O(N×M) 순회를 O(1) 조회로 바꾼다.
+
+    창이 뜬 직후 빌드 24~36종을 한꺼번에 파싱할 때 이 순회가 초기 화면을
+    수 초 동안 붙잡고 있었다(젬 568개 × 활성 젬 765개 = 43만 회 비교).
+    """
+    table: dict[str, tuple[str, ...]] = {}
     for key, tags in datafiles.active_gems(game).items():
-        if naming.norm(key) == naming.norm(name):
-            return tuple(tags)
-    return ()
+        table.setdefault(naming.norm(key), tuple(tags))
+    return table
+
+
+def _gem_tags(name: str, game: str = datafiles.GAME_POE1) -> tuple[str, ...]:
+    key = naming.norm(name)
+    if not key:
+        return ()
+    return _gem_tag_map(datafiles.normalize_game(game)).get(key, ())
 
 
 def _is_support_gem(name: str, gem_id: str = "") -> bool:

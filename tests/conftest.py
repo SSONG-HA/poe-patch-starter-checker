@@ -15,6 +15,15 @@ from poe_checker import pob  # noqa: E402
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
+@pytest.fixture(autouse=True)
+def isolate_user_data(tmp_path, monkeypatch):
+    """테스트가 실제 사용자 폴더(APPDATA 아래 앱 폴더)를 건드리지 않게 한다."""
+    home = tmp_path / "home"
+    home.mkdir(parents=True, exist_ok=True)
+    monkeypatch.setenv("POE_CHECKER_HOME", str(home))
+    return home
+
+
 def make_pob_xml(
     *,
     class_name: str = "Marauder",

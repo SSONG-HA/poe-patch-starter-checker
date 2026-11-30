@@ -286,6 +286,7 @@
   }
 
   // ------------------------------------------------------------------ notes
+  let notesRetry = 0;
   async function loadNotes(refresh = false) {
     const sel = $('#patch-select');
     sel.disabled = true;
@@ -293,7 +294,15 @@
       const data = await api(`/api/news?game=${encodeURIComponent(S.game)}&refresh=${refresh ? 1 : 0}`);
       S.notes = data.refs || [];
       S.notesError = data.error || '';
-      if (!S.notes.length) {
+      if (!S.notes.length && data.loading && !refresh) {
+        // 서버가 뒤에서 목록을 받아오는 중 — 화면은 먼저 뜨고 잠시 뒤 다시 확인한다.
+        sel.innerHTML = '<option value="">패치노트 목록을 받아오는 중…</option>';
+        ticker('패치노트 목록을 받아오는 중입니다. 화면은 그대로 쓰실 수 있어요.', { warn: false });
+        if (notesRetry < 3) {
+          notesRetry += 1;
+          setTimeout(() => loadNotes(false), 2500 * notesRetry);
+        }
+      } else if (!S.notes.length) {
         sel.innerHTML = '<option value="">패치노트를 찾지 못했습니다</option>';
         ticker(
           S.notesError

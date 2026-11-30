@@ -22,8 +22,13 @@ _STRIP_PREFIXES = ("foulborn ", "nerfed ")
 _TIER_RE = re.compile(r"\s+(i|ii|iii|iv|v)$")
 
 
+@lru_cache(maxsize=16384)
 def norm(text: str) -> str:
-    """비교용 정규화: 소문자, 아포스트로피 통일, 구두점 제거, 공백 축약."""
+    """비교용 정규화: 소문자, 아포스트로피 통일, 구두점 제거, 공백 축약.
+
+    같은 이름을 수만 번 다시 정규화하던 비용을 없애려고 결과를 캐시한다
+    (순수 함수라 데이터가 바뀌어도 결과가 같다).
+    """
     if not text:
         return ""
     s = unicodedata.normalize("NFKC", text).translate(_APOSTROPHES).lower()

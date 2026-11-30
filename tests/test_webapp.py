@@ -422,7 +422,7 @@ def test_news_endpoint_uses_fetcher(handle, monkeypatch):
     ref = news.PatchNoteRef("3.30 패치노트", "https://example.test/1", "poe1", "2026-11-27")
     feed = news.NewsFeed(refs=[ref])
     monkeypatch.setattr(news, "fetch_news", lambda *a, **k: feed)
-    status, data, _ = _request(handle, "/api/news?game=poe1")
+    status, data, _ = _request(handle, "/api/news?game=poe1&refresh=1")
     assert status == 200
     assert data["refs"][0]["title"] == "3.30 패치노트"
     assert data["refs"][0]["display"].startswith("[PoE1]")
