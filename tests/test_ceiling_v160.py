@@ -178,6 +178,13 @@ def test_comparison_reports_numbers_for_cross_build():
     assert dps["ceiling"] > dps["starter"]
 
 
+def test_internal_ceiling_with_only_tree_change_is_not_called_identical():
+    result = ceiling_report.comparison("boneshatter-juggernaut")
+    assert result["identical"] is False
+    assert result["tree_note"]
+    assert not result["items"]          # 장비는 그대로, 트리만 다르다
+
+
 def test_comparison_marks_same_pob_as_identical():
     result = ceiling_report.comparison("poe2-chaos-flicker-chayula")
     assert result["identical"] is True

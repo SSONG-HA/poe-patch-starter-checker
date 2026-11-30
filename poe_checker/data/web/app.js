@@ -648,6 +648,7 @@
       ? `<div class="ct-gems"><div class="ct-gems-side"><b>빠지는 젬</b><div>${gemsOut || '<span class="muted">없음</span>'}</div></div>
          <div class="ct-gems-side"><b>들어오는 젬</b><div>${gemsIn || '<span class="muted">없음</span>'}</div></div></div>`
       : '<div class="hint">주력 링크의 젬 구성이 같습니다.</div>';
+    const treeNote = cmp.tree_note ? `<div class="hint" style="margin:-2px 0 8px">${esc(cmp.tree_note)}</div>` : '';
     const items = (cmp.items || []).length
       ? `<table class="ct-cmp items"><thead><tr><th>부위</th><th>스타터</th><th>고점</th></tr></thead><tbody>
           ${cmp.items.map((row) => `<tr><td>${esc(row.slot)}</td>
@@ -662,7 +663,7 @@
         </div>`
       : '';
     return `<div class="ct-sec"><div class="ct-sec-title">스타터 ↔ 고점 비교</div>
-      ${stats}${gemBlock}${items}${keystones}</div>`;
+      ${stats}${treeNote}${gemBlock}${items}${keystones}</div>`;
   }
 
   function ceilTradeHtml(payload) {

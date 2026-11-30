@@ -200,12 +200,18 @@ def comparison(build_id: str) -> dict:
         )
     out["stats"] = rows
     out["kind"] = info.kind if info else ""
-    out["identical"] = (
-        (info.kind == "same") if info else False
-    ) or not any(
-        out.get(key)
-        for key in ("gems_out", "gems_in", "items", "keystones_out", "keystones_in")
-    ) and all(int(row.get("ratio") or 1) == 1 for row in rows)
+    different = any(
+        out.get(key) for key in ("gems_out", "gems_in", "items", "keystones_out", "keystones_in")
+    )
+    out["identical"] = (info.kind == "same" if info else False) or (
+        not different and bool(info and info.stats_valid)
+    )
+    if not out["identical"] and not different and info is not None and info.kind == "internal":
+        # 장비·젬은 그대로 두고 트리(패시브 스펙)만 바꾸는 고점 구성
+        out["tree_note"] = (
+            "장비·젬은 스타터와 같고 트리(패시브 스펙)만 다른 고점 구성입니다. "
+            "「고점 PoB 가이드 보기」에서 패시브와 세트를 확인하세요."
+        )
     out["stats_note"] = (
         ""
         if valid_b
