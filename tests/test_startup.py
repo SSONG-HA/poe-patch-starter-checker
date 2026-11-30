@@ -229,6 +229,48 @@ def test_launch_browser_flag_skips_native_window(monkeypatch, tmp_path):
     assert calls == {"native": 0, "browser": 1, "mini": 1}
 
 
+def test_native_window_watchdog_switches_to_browser(monkeypatch, tmp_path):
+    """대시보드가 안 뜨면(창 멈춤) 창을 닫고 브라우저로 넘어간다."""
+    import sys
+    import types
+
+    from poe_checker import webapp as webapp_mod
+
+    class FakeWindow:
+        def __init__(self):
+            self.destroyed = False
+
+        def destroy(self):
+            self.destroyed = True
+
+    window = FakeWindow()
+    fake = types.ModuleType("webview")
+    fake.create_window = lambda *a, **k: window
+
+    def fake_start(**_kwargs):
+        # 감시 스레드가 창을 닫을 때까지 UI 루프처럼 붙잡고 있는다
+        deadline = time.monotonic() + 5
+        while not window.destroyed and time.monotonic() < deadline:
+            time.sleep(0.01)
+
+    fake.start = fake_start
+    monkeypatch.setitem(sys.modules, "webview", fake)
+    monkeypatch.setattr(startup, "LOG", startup.StartupLog(tmp_path / "startup.log"))
+    monkeypatch.setattr(startup, "ui_state_path", lambda: tmp_path / "ui-state.json")
+    opened = {}
+    monkeypatch.setattr(gui.webbrowser, "open", lambda url: opened.__setitem__("url", url))
+
+    state = webapp_mod.AppState()
+    ok = gui._run_native_window("http://127.0.0.1:9/", state, ready_timeout=0.2,
+                               browser_opened=opened)
+    assert ok is False
+    assert window.destroyed is True
+    assert opened.get("url") == "http://127.0.0.1:9/"
+    assert startup.native_failed_recently() is True
+    log = (tmp_path / "startup.log").read_text(encoding="utf-8")
+    assert "thread dump" in log
+
+
 def test_launch_opens_browser_when_native_falls_back(monkeypatch, tmp_path):
     calls = _patch_launch(monkeypatch, tmp_path)
 

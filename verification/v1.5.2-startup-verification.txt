@@ -33,7 +33,7 @@
 
 ## 3. 회귀·정합성
 
-* `pytest`: **222 passed** (`tests/test_startup.py` 16개 신규).
+* `pytest`: **223 passed** (`tests/test_startup.py` 17개 신규).
 * `tools/verify_kr.py`: **100.00%** — 36개 빌드 표시 문자열 11,448줄 / 한국어 11,448줄, 영문 잔여 0.
   (`verification/v1.5.2-korean-verification.txt` · `.json`)
 * 테스트 격리: `POE_CHECKER_HOME` 을 임시 폴더로 잡아 테스트가 실제 사용자 폴더
