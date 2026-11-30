@@ -274,9 +274,9 @@ def test_profiles_have_ceiling_and_transition():
         assert 1 <= fit.transition <= 5, build_id
     # 사용자가 든 전환 경로가 큐레이션에 들어 있다
     assert "CoC" in profiles["poison-holy-relic-necro"].path
-    assert "칼날 낙하" in profiles["poison-concoction-pathfinder"].path
+    assert "칼날비" in profiles["poison-concoction-pathfinder"].path
     assert "RF" in profiles["rf-chieftain-330"].path
-    assert "쉐도우" in profiles["coc-forbidden-rite-assassin"].path
+    assert "그림자" in profiles["coc-forbidden-rite-assassin"].path
 
 
 def test_ceiling_board_ranks_high_ceiling_no_reroll(tmp_path):

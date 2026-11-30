@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PoE 패치노트 스타터 검증기 v1.4.0 — 대시보드 프론트엔드
+   PoE 패치노트 스타터 검증기 v1.5.3 — 대시보드 프론트엔드
    외부 라이브러리 없이 동작하는 바닐라 JS. 로컬 서버(/api/*)와 통신한다.
    ========================================================================== */
 (() => {
@@ -475,6 +475,71 @@
     return `${bits.join(' · ')} · ${patch}${tags ? ` · ${tags}` : ''}`;
   }
 
+  // ------------------------------------------------------- 고점·전환 상세
+  const CEIL_MODE_CLASS = { keep: 'keep', swap: 'swap', respec: 'respec', estimate: 'estimate' };
+
+  function planOf(entry) {
+    if (!entry) return {};
+    return entry.plan || (entry.fit && entry.fit.plan) || {};
+  }
+
+  function planForBuild(id) {
+    const row = (S.builds || []).find((b) => b.id === id);
+    return (row && row.plan) || {};
+  }
+
+  function ceilModeBadge(plan) {
+    const mode = CEIL_MODE_CLASS[plan.mode] || 'keep';
+    return `<span class="ceil-mode ${mode}">${esc(plan.mode_label || '')}</span>`;
+  }
+
+  function ceilFlowHtml(name, plan) {
+    if (!plan || !plan.target) return '';
+    // 카드 제목과 겹치지 않게 괄호(제작자·리그)는 빌드 이름에서만 뺀다.
+    const short = String(name || '').replace(/\s*\([^)]*\)\s*$/, '').trim() || name;
+    return `<div class="ceil-flow">
+        <div class="cf-node">
+          <em>스타터</em>
+          <b>${esc(short)}</b>
+        </div>
+        <div class="cf-arrow" aria-hidden="true">↓</div>
+        <div class="cf-node end">
+          <em>고점</em>
+          <b>${esc(plan.target)}</b>
+        </div>
+      </div>`;
+  }
+
+  function ceilDetailRows(plan) {
+    if (!plan || !plan.target) return '';
+    const core = (plan.core || []).length
+      ? `<div class="tag-row">${(plan.core || []).map((c) => `<span class="tag">${esc(c)}</span>`).join('')}</div>`
+      : '<span class="muted">—</span>';
+    const rows = [
+      ['고점 빌드', plan.summary ? esc(plan.summary) : '—'],
+      ['스타터 구간', plan.starter ? esc(plan.starter) : '—'],
+      ['전환 시점 · 조건', plan.when ? esc(plan.when) : '—'],
+      ['핵심 코어템', core],
+      ['예상 자본', plan.budget ? esc(plan.budget) : '—'],
+      ['도달 콘텐츠', plan.content ? esc(plan.content) : '—'],
+    ];
+    if (plan.diff) rows.push(['전환 전 → 후', esc(plan.diff)]);
+    return `<dl class="cd-list">${rows
+      .map(([k, v]) => `<div class="cd-row"><dt>${k}</dt><dd>${v}</dd></div>`)
+      .join('')}</dl>`;
+  }
+
+  function ceilLegendHtml() {
+    return `<div class="cl-title">${icon('i-diamond', 14)} 고점이 뭔가요?</div>
+      <p class="cl-body">고점 = 이 스타터로 자본을 모은 뒤 도달하는 <b>최종 빌드(엔드게임 상한)</b>. 액트·초반 파밍을 이 스타터로 민 다음, 카드의 「고점 상세」를 펼치면 전환 시점·코어템·자본·도달 콘텐츠가 나온다.</p>
+      <div class="cl-modes">
+        <span><b class="ceil-mode keep">전직 유지 투자형</b> 같은 전직·같은 스킬에 투자만</span>
+        <span><b class="ceil-mode swap">같은 전직 · 스킬 교체형</b> 전직은 그대로, 주력기를 갈아탐</span>
+        <span><b class="ceil-mode respec">전직 변경</b> 같은 직업의 다른 전직 (랩 재수행)</span>
+        <span><b class="ceil-mode estimate">PoB 자동 추정</b> 직접 추가한 빌드</span>
+      </div>`;
+  }
+
   function presetRows() {
     if (!S.result || !S.result.recommend) return [];
     const rec = S.result.recommend;
@@ -490,6 +555,12 @@
   function renderRecs() {
     const host = $('#rec-grid');
     const sub = $('#rec-sub');
+    const legend = $('#ceil-legend');
+    if (legend) {
+      const show = S.preset === 'ceiling' && !!S.result;
+      legend.hidden = !show;
+      legend.innerHTML = show ? ceilLegendHtml() : '';
+    }
     if (!S.result) {
       host.innerHTML = emptyState(
         '아직 분석 결과가 없습니다',
@@ -507,6 +578,7 @@
           ? '새로 키우지 않고 상위 빌드로 전환 가능하거나 고점이 높은 스타터 우선'
           : `${preset.label} 적합도 × 이번 패치 보정`;
     const rows = presetRows().slice(0, 12);
+    host.classList.toggle('ceil', S.preset === 'ceiling');
     if (!rows.length) {
       host.innerHTML = emptyState('추천할 빌드가 없습니다', '이 게임의 스타터가 라이브러리에 없거나 모두 읽지 못했습니다.', 'i-alert');
       return;
@@ -514,26 +586,41 @@
     host.innerHTML = rows
       .map(({ entry, score, max }, i) => {
         const pct = clamp((score / max) * 100, 4, 100);
-        const fitBits = (S.preset === 'ceiling'
+        const isCeiling = S.preset === 'ceiling';
+        const plan = planOf(entry);
+        const fitBits = (isCeiling
           ? [['ceiling', '고점'], ['transition', '무재육성 전환']]
           : FIT_FIELDS
         ).map(
           ([k, label]) => `<span>${label} ${stars(entry.fit[k] !== undefined ? entry.fit[k] : entry[k])}</span>`
         ).join('');
         const tags = (entry.fit.tags || []).slice(0, 3).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+        const budgetBit = isCeiling && plan.budget ? `<span>예상 자본 ${esc(plan.budget)}</span>` : '';
+        const flow = isCeiling ? ceilFlowHtml(entry.name, plan) : '';
+        const detail = isCeiling && plan.target
+          ? `<button class="ceil-toggle" data-action="toggle-ceil" aria-expanded="false">고점 상세 ${icon('i-chevron', 13)}</button>
+             <div class="ceil-detail" hidden data-action="ceiling-hold">${ceilDetailRows(plan)}</div>`
+          : '';
+        const hint = !isCeiling && plan.target
+          ? `<div class="rec-ceil-hint" title="전환 시점·코어템·자본은 「고점·전환」 탭에서">고점 → ${esc(plan.target)}</div>`
+          : '';
+        const mode = isCeiling && plan.target ? ceilModeBadge(plan) : '';
         return `
-          <article class="rec-card" data-action="open-guide" data-id="${esc(entry.id)}" title="가이드 열기">
+          <article class="rec-card${isCeiling ? ' ceil-card' : ''}" data-action="open-guide" data-id="${esc(entry.id)}" title="가이드 열기">
             <span class="rec-rank">#${i + 1}</span>
             <div class="rec-gauge" style="--p:${pct}"><b>${S.preset === 'ease' ? Number(score).toFixed(0) : Number(score).toFixed(2)}</b></div>
             <div class="rec-body">
-              <div class="rec-name">${esc(entry.name)}</div>
-              <div class="rec-meta">${verdictPill(entry.verdict)}
+              <div class="rec-head"><div class="rec-name">${esc(entry.name)}</div></div>
+              <div class="rec-meta">${verdictPill(entry.verdict)}${mode}
                 ${entry.kind ? `<span>${esc(entry.kind)}</span>` : ''}
                 ${entry.origin ? `<span>· ${esc(entry.origin)}</span>` : ''}
               </div>
+              ${flow}
               <div class="rec-reason">${esc(S.preset === 'ease' ? easeReason(entry) : (entry.reasons[S.preset] || entry.reasons.allrounder || ''))}</div>
-              <div class="rec-fit">${fitBits}</div>
+              <div class="rec-fit">${fitBits}${budgetBit}</div>
               <div class="rec-meta" style="margin-top:6px">${tags}</div>
+              ${hint}
+              ${detail}
             </div>
           </article>`;
       })
@@ -964,6 +1051,19 @@
         ).join('')}${(fit.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`
       : '';
 
+    const plan = planForBuild(g.build_id);
+    const planHtml = plan && plan.target
+      ? `<details class="guide-plan">
+          <summary>
+            <span class="gp-title">${icon('i-diamond', 14)} 고점 · 전환 플랜</span>
+            ${ceilModeBadge(plan)}
+            <span class="gp-target">${esc(plan.target)}</span>
+          </summary>
+          ${ceilFlowHtml(g.name, plan)}
+          ${ceilDetailRows(plan)}
+        </details>`
+      : '';
+
     host.innerHTML = `
       <div class="guide-hero">
         <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
@@ -983,6 +1083,7 @@
           ${g.source ? `<button class="btn ghost" data-action="open-source" data-url="${esc(g.source)}">pobb.in 열기 ${icon('i-external', 13)}</button>` : ''}
         </div>
         ${fitHtml}
+        ${planHtml}
       </div>
       <div class="guide-body">
         ${patchHtml}
@@ -1521,6 +1622,23 @@
         S.preset = el.dataset.key;
         renderPresets();
         renderRecs();
+        return;
+      }
+      if (act === 'toggle-ceil') {
+        e.preventDefault();
+        e.stopPropagation();
+        const card = el.closest('.rec-card');
+        const panel = card && card.querySelector('.ceil-detail');
+        if (!panel) return;
+        const open = panel.hidden;
+        panel.hidden = !open;
+        el.setAttribute('aria-expanded', open ? 'true' : 'false');
+        el.classList.toggle('open', open);
+        card.classList.toggle('open', open);
+        return;
+      }
+      if (act === 'ceiling-hold') {
+        // 상세 안쪽 클릭이 카드(가이드 열기)로 번지지 않게 한다.
         return;
       }
       if (act === 'open-guide') {

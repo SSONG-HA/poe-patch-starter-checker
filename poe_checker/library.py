@@ -183,7 +183,7 @@ class BuildLibrary:
             "builds": [build.to_dict() for build in self.builds],
         }
         if meta:
-            payload["bundled_updated"] = meta.get("updated", "")
+            payload["bundled_updated"] = meta.get("bundled_updated") or meta.get("updated", "")
         tmp = self.path.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         tmp.replace(self.path)

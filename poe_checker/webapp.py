@@ -27,6 +27,7 @@ from . import (
     __version__,
     analysis,
     catalog,
+    ceiling,
     datafiles,
     guide as guide_mod,
     korean,
@@ -450,7 +451,8 @@ class AppState:
         self.feed_error = ""
         self.sync_info: dict = {
             "catalog": catalog.CATALOG_URL,
-            "updated": (getattr(self.library, "_sync_meta", None) or {}).get("updated", ""),
+            "updated": (getattr(self.library, "_sync_meta", None) or {}).get("bundled_updated")
+            or (getattr(self.library, "_sync_meta", None) or {}).get("updated", ""),
             "last_sync": "",
             "saved": False,
             "live": {},
@@ -549,6 +551,8 @@ class AppState:
                 for name in (row.get("main") or "").split(", ")
                 if name
             )
+            plan = ceiling.plan_for(row["id"])
+            row["plan"] = plan.as_dict() if plan else {}
             rows.append(row)
         builtin = 0
         bundled = self.library._read_bundled() if hasattr(self.library, "_read_bundled") else None

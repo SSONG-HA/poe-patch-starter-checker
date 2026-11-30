@@ -1,4 +1,4 @@
-# PoE 패치노트 스타터 생존·버프 검증기 (PoE-Patch-Starter-Checker) v1.5.2
+# PoE 패치노트 스타터 생존·버프 검증기 (PoE-Patch-Starter-Checker) v1.5.3
 
 리그 시작일(Day 1)에는 `poe.ninja` 에 새 시즌 데이터가 없다. 이 도구는 **패치노트 원문만으로**
 
@@ -16,6 +16,9 @@
 7. **뜨자마자 멈추던 문제 수정(v1.5.2)** — 창이 뜬 직후 응답 없음이 되던 원인(첫 화면에서
    빌드 36종을 다시 파싱 + 패치노트 목록을 네트워크에서 그대로 기다림)을 없애고,
    창이 대시보드를 못 띄우면 자동으로 기본 브라우저로 넘어간다(아래 13절)
+8. **고점 · 전환 상세(v1.5.3)** — 「고점·전환 추천」 카드가 이제 **무엇으로 갈아타는지**를 말한다.
+   스타터 → 고점 빌드 흐름, 고점 빌드 소개(플레이스타일·강점), 전환 시점·조건과 핵심 코어템,
+   단계별 예상 자본과 도달 콘텐츠, 전직 유지/스킬 교체/전직 변경 구분까지 카드에서 펼쳐 본다(아래 14절)
 
 를 한 화면에서 보여준다. **PoE1 3.30(Covens of Umbra)과 PoE2 0.5(Runes of Aldur)를 게임 탭으로 나눠**
 각 게임의 패치노트를 그 게임의 스타터로만 검증한다.
@@ -274,25 +277,25 @@ GUI 탭 1 의 **스타터 최신화** 버튼(또는 `--sync-starters`)이
 | rf-chieftain-330 | 작열 광선 RF 치프틴 (내 캐릭터 · 11-24) | 내 캐릭터 · 2026-11-24 | `5VPv477qQmkr` |
 | rf-chieftain-pohx | RF 치프틴 (Pohx SRI) | Pohx · 3.30 | `Y6jHZomP3qPi` |
 | poison-holy-relic-necro | 중독 신성한 유물 네크로맨서 | Bula · 3.30 | `Na035hGPLxLx` |
-| dominating-blow-guardian | 지배의 일격 가디언 | ArminYou · 3.30 | `1oDia2RSD4ku` |
-| tornado-inquisitor | 회오리바람 인퀴지터 | BalorMage · 3.30 | `GtWMZtty-7o2` |
-| eviscerate-elementalist | 절개 점화 엘리멘탈리스트 | Desmo Saze · 3.30 | `EaARfgbK7QYl` |
+| dominating-blow-guardian | 지배의 맹타 가디언 | ArminYou · 3.30 | `1oDia2RSD4ku` |
+| tornado-inquisitor | 회오리 인퀴지터 | BalorMage · 3.30 | `GtWMZtty-7o2` |
+| eviscerate-elementalist | 내장 적출 점화 엘리멘탈리스트 | Desmo Saze · 3.30 | `EaARfgbK7QYl` |
 | static-strike-guardian | 정전기 타격 가디언 | Alohaa · 3.30 | `0rKXrao_8pGM` |
 | poison-concoction-pathfinder | 독성 혼합물 패스파인더 | DapperDD · 3.30 | `Pb1QziUGW5SQ` |
-| bladefall-impaling-pathfinder | 칼날 낙하 관통 패스파인더 | DapperDD · 3.30 | `Vt2dSIJuurwn` |
+| bladefall-impaling-pathfinder | 꿰뚫기의 칼날비 패스파인더 | DapperDD · 3.30 | `Vt2dSIJuurwn` |
 | cold-dot-spellslinger-elementalist | 냉기 도트 스펠슬링어 엘리멘탈리스트 | Jungroan · 3.30 | `AadCGMhml9fa` |
-| stormburst-totem-hierophant | 폭풍 파열 토템 히에로판트 | aer0 / Palsteron · 3.30 | `4SpZG4IzZogq` |
+| stormburst-totem-hierophant | 폭풍 점사 토템 하이로펀트 | aer0 / Palsteron · 3.30 | `4SpZG4IzZogq` |
 | incinerate-venting-elementalist | 소각 분출 엘리멘탈리스트 | smokie_777 · 3.30 | `WBamNpUW03yL` |
 | animate-weapon-ranged-necromancer | 무기 소환 원거리 네크로맨서 | 3.30 인기 스타터 | `rtTLjTEh1ky0` |
 | generals-cry-lacerate-champion | 장군의 함성 절단 챔피언 | 3.30 검증 스타터 | `1TONbRrNbM-w` |
 | static-strike-slayer | 정전기 타격 슬레이어 | 3.30 가이드 | `OJJy1ScEuDhH` |
 | smite-armor-stacker-luminary | 강타 방어구 중첩 루미너리 | 3.30 검증 스타터 | `dx239avt6A-O` |
-| arc-crab-totems-reliquarian | 연쇄 번개 게 토템 렐리퀘리안 | 3.30 신 전직 | `ZBb8nQQsiT7O` |
-| explosive-arrow-ballista-hierophant | 폭발 화살 발리스타 히에로판트 | POEGuy · 3.30 | `zY5__MKcIUfb` |
-| boneshatter-juggernaut | 뼈 분쇄 저거너트 | Zizaran · 3.30 | `qRFk_VlQJyRx` |
-| luminary-merc-aurabit | 루미너리 오라봇 | 3.30 검증 스타터 | `ebkcWV8iQUgW` |
+| arc-crab-totems-reliquarian | 연쇄 번개 게 토템 렐리쿼리언 | 3.30 신 전직 | `ZBb8nQQsiT7O` |
+| explosive-arrow-ballista-hierophant | 폭발 화살 발리스타 하이로펀트 | POEGuy · 3.30 | `zY5__MKcIUfb` |
+| boneshatter-juggernaut | 뼈 분쇄 저거넛 | Zizaran · 3.30 | `qRFk_VlQJyRx` |
+| luminary-merc-aurabit | 오라 지원형 루미너리 | 3.30 검증 스타터 | `ebkcWV8iQUgW` |
 | coc-forbidden-rite-assassin | CoC 금단의 의식 어쌔신 (저예산) | MrJim · 3.30 | `ijdNRePRfWU8` |
-| impending-doom-elementalist | 독조 엘리멘탈리스트 (Doom Blast) | 직접 제작 PoB | — |
+| impending-doom-elementalist | 멸망 폭발 엘리멘탈리스트 (Doom Blast) | 직접 제작 PoB | — |
 | dual-strike-gladiator | 쌍수 타격 글래디에이터 (Ephemeral Edge) | 직접 제작 PoB | — |
 
 ### PoE2 0.5 — 스타터 12
@@ -300,15 +303,15 @@ GUI 탭 1 의 **스타터 최신화** 버튼(또는 `--sync-starters`)이
 | ID | 빌드 | 전직 | 출처 |
 | --- | --- | --- | --- |
 | poe2-spark-stormweaver | 전기불꽃 스톰위버 | Stormweaver | animeprincess · `lvfQVOByE12P` |
-| poe2-permafrost-witchhunter | 영구 동토 탄환 위치헌터 | Witchhunter | Chem · `0jY6QStgCiF7` |
-| poe2-explosive-grenade-witchhunter | 폭발 수류탄 위치헌터 | Witchhunter | Hayura · `_ZU_HFdera9X` |
-| poe2-martial-artist-monk | 무술가 몽크 레벨링 | Martial Artist | Ghost Activity · `ttCJAV3WX9bn` |
-| poe2-falling-thunder-monk | 낙뢰 무술가 몽크 | Martial Artist | Spraahz · `pKT6y4260FdA` |
+| poe2-permafrost-witchhunter | 영구 결빙 볼트 위치헌터 | Witchhunter | Chem · `0jY6QStgCiF7` |
+| poe2-explosive-grenade-witchhunter | 폭발 유탄 위치헌터 | Witchhunter | Hayura · `_ZU_HFdera9X` |
+| poe2-martial-artist-monk | 마셜 아티스트 몽크 레벨링 | Martial Artist | Ghost Activity · `ttCJAV3WX9bn` |
+| poe2-falling-thunder-monk | 떨어지는 천둥 마셜 아티스트 몽크 | Martial Artist | Spraahz · `pKT6y4260FdA` |
 | poe2-ice-strike-amazon | 얼음 타격 아마존 | Amazon | Taaki · `OKQOruaZYWcX` |
-| poe2-chaos-flicker-chayula | 혼돈 섬광 아콜라이트 | Acolyte of Chayula | `atwLUF9Q_GEo` |
+| poe2-chaos-flicker-chayula | 점멸 타격 애컬라이트 오브 차율라 | Acolyte of Chayula | `atwLUF9Q_GEo` |
 | poe2-pathfinder-spark | 전기불꽃 패스파인더 | Pathfinder | `k1_vEjHL-zZO` |
-| poe2-twister-gemling | 회오리 보석병 | Gemling Legionnaire | snoobae85 · `e-WNTOnCq5EC` |
-| poe2-gemling-twister | 회오리 보석병 | Gemling Legionnaire | mwExile · `rPuAWBzQfEgX` |
+| poe2-twister-gemling | 돌개바람 젬링 리저네어 | Gemling Legionnaire | snoobae85 · `e-WNTOnCq5EC` |
+| poe2-gemling-twister | 돌개바람 젬링 리저네어 | Gemling Legionnaire | mwExile · `rPuAWBzQfEgX` |
 | poe2-minion-infernalist | 소환수 인퍼널리스트 (SSF) | Infernalist | Thyworm · `_hUlac12nFNX` |
 | poe2-lightning-spear-tactician | 번개 창 택티션 | Tactician | Snap · `PbvuVbm_kQdL` |
 
@@ -320,11 +323,13 @@ GUI 탭 1 의 **스타터 최신화** 버튼(또는 `--sync-starters`)이
   맞춘 표다(젬 850+/786+, 유니크 1,242/432, 키스톤, 전직). 한국어 표기가 없는 이름은 영문 그대로 보인다.
 * 스타터 카탈로그: `data/starter_catalog.json` (「스타터 최신화」가 받는 목록, `tools/gen_catalog.py` 로 생성).
 * 콘텐츠 적합도: `data/starter_profiles.json` (내장 36종의 맵핑·보스·탱킹·저자본·편한 조작 1~5점 + 특화 태그).
+* 고점·전환 플랜: `poe_checker/ceiling.py` (스타터 36종의 고점 빌드·전환 시점·코어템·자본·도달 콘텐츠·
+  전직 유지/스킬 교체/전직 변경 구분). `recommend.py` 는 이 플랜에서 고점·전환 점수와 짧은 경로를 만든다.
 
 ## 11. 검증
 
 ```bash
-python -m pytest -q      # 223 tests
+python -m pytest -q      # 235 tests
 ```
 
 * `tests/test_startup.py` — 실행 직후 멈춤(v1.5.1 제보) 회귀 방지: 젬 태그 O(1) 색인 일치· 캐시,
@@ -335,6 +340,11 @@ python -m pytest -q      # 223 tests
 
 * `tests/test_korean.py` — 게임 용어 한국어화(사전 일치·숫자 템플릿·속성 라벨·슬롯·매직 아이템 베이스·
   이름 대체·모르는 이름의 영문 폴백).
+* `tests/test_ceiling.py` — 「고점 · 전환」 플랜 12개: 내장 36종 전부 플랜 보유, 필드·점수 일치,
+  **옛 오표기(성결의 수호자·폭풍 파열·스키온·독조·지배의 일격·칼날 낙하·오라봇) 재유입 금지**,
+  `/api/builds`·`/api/analyze` 페이로드의 `plan`, 직접 추가 빌드의 자동 추정 플랜.
+* `verification/v1.5.3-korean-verification.txt`·`.json` — 빌드 이름을 공식 표기로 다듬은 뒤 다시 잰
+  한국어 표기율(**100.00%**, 11,448줄).
 * `verification/v1.5.1-korean-verification.txt`·`.json` — 내장 빌드 36종을 실제로 파싱·렌더링해 잰
   한국어 표기율(현재 **100.00%**, 11,448줄 중 영문 잔여 0줄). v1.5.0 실측(98.70%, 149줄・76가지)은
   `verification/v1.5.0-korean-verification.txt`·`.json` 에 남아 있다.
@@ -345,7 +355,7 @@ python -m pytest -q      # 223 tests
 * `tests/fixtures/patch_notes_poe2_055h.txt` — 실제 PoE2 `0.5.5h Patch Notes` 본문 픽스처.
 * `tests/fixtures/news_rss_poe1.xml`, `forum_patch_notes_poe1.html`, `forum_patch_notes_poe2.html` —
   실제 응답을 3건으로 줄인 목록 픽스처(오프라인/CI 테스트).
-* `pyproject.toml`·`__version__` = **1.5.2**, `pytest -q` **223 tests** (37개는 새 웹 API 테스트, 13개는 한국어화 테스트, 17개는 시작 경로), `sys.stdout=None` 스모크 통과.
+* `pyproject.toml`·`__version__` = **1.5.3**, `pytest -q` **235 tests** (41개는 웹 API 테스트, 13개는 한국어화 테스트, 12개는 「고점·전환」 플랜, 17개는 시작 경로), `sys.stdout=None` 스모크 통과.
 * 실제 네트워크 실행 결과는 `verification/v1.1.0-live-verification.txt`(와 `.json`)에 있다.
   * 2026-11-27 16:45 KST 기준 목록: **PoE1 59건 · PoE2 30건**, 실패한 출처 없음.
   * PoE1 최신 `3.30.0d Hotfix 3`: 항목 0개(핫픽스 문장) → ⚠ 경고와 함께 빌드 24개 전부 🟢.
@@ -404,3 +414,58 @@ v1.5.1 `.exe` 를 실행하면 창이 뜨자마자 "응답 없음" 이 되던 �
 
 `%APPDATA%\PoE-Patch-Starter-Checker\logs\startup.log` 에 단계별 시각(`+0.42s` 형식)과,
 멈춘 경우 모든 스레드의 호출 스택이 남는다. 이 파일을 보내 주면 바로 원인을 짚을 수 있다.
+
+## 14. 「고점 · 전환」 상세 (v1.5.3)
+
+`v1.4.0` 의 「고점·전환 추천 (무재육성)」 탭은 카드마다 **짧은 경로 한 줄**(`야만전사 → RF 치프틴 → …`)만
+보여 줘서, 고점이 어떤 빌드이고 그걸로 무엇을 하면 되는지가 남지 않았다. v1.5.3 은 스타터마다
+**고점 플랜**(`poe_checker/ceiling.py`)을 붙여 카드에서 바로 펼쳐 보게 했다.
+
+### 카드에 나오는 것
+
+| 항목 | 내용 |
+| --- | --- |
+| 스타터 → 고점 흐름 | 지금 이 빌드(스타터)와 갈아타거나 완성할 고점 빌드를 두 줄로 보여 준다 |
+| 고점 빌드 | 플레이스타일·공격 방식·강점 (예: 토템이 쏘는 동안 본체는 도망만 다니는 안전형) |
+| 스타터 구간 | 액트~초반에 실제로 무엇을 하며 파밍하는지 |
+| 전환 시점 · 조건 | 레벨·저항·막기 같은 문턱과, 무엇을 갖추면 넘어가는지 |
+| 핵심 코어템 | 그 빌드의 실제 PoB 에 들어 있는 유니크·주얼·젬 (공식 한국어 표기) |
+| 예상 자본 | 무자본 → 중자본 → 고자본 단계별 디바인 범위 |
+| 도달 콘텐츠 | 어느 자본에서 T16/T17/우버 보스까지 미는지 |
+| 전환 전 → 후 | 전직 유지·스킬 교체·전직 변경에서 무엇이 달라지는지 비교 |
+
+### 전환 유형 구분
+
+| 모드 | 뜻 | 예 |
+| --- | --- | --- |
+| `전직 유지 투자형` | 같은 전직·같은 주력기에 투자만 | RF 치프틴 → 제물의 작열 광선 토템 보강 |
+| `같은 전직 · 스킬 교체형` | 전직은 그대로, 주력 스킬·장비를 갈아탐 | 독성 혼합물 → 꿰뚫기의 칼날비 |
+| `전직 변경 (같은 캐릭터)` | 같은 직업의 다른 전직으로 (랩 재수행) | 뼈 분쇄 저거넛 → 치프틴 RF, 중독 신성한 유물 → CoC 금단의 의식 |
+| `PoB 자동 추정` | 직접 추가한 빌드 — 직업 계열로 방향만 안내 | — |
+
+### 함께 다듬은 이름
+
+`CEILING_BUILDS`·빌드 제목·프로필 메모에 게임 공식 표기와 다른 이름이 섞여 있어, 화면과 같은
+사전(`korean.py`, poedb.tw/kr·poe2db.tw/kr 대조) 기준으로 맞췄다.
+
+| 옛 표기 | 공식 표기 | 근거 |
+| --- | --- | --- |
+| 성결의 수호자 | 신성한 유물 | 젬 `Summon Holy Relic` |
+| 폭풍 파열 | 폭풍 점사 | poedb.tw/kr/Storm_Burst |
+| 독조 | 멸망 폭발 | 젬 `Doom Blast` |
+| 지배의 일격 | 지배의 맹타 | poedb.tw/kr/Dominating_Blow |
+| 칼날 낙하 | 꿰뚫기의 칼날비 / 칼날비 | poedb.tw/kr/Bladefall |
+| 절개 | 내장 적출 | 젬 `Eviscerate` |
+| 스키온 | 사이온 | 클래스 `Scion` |
+| 히에로판트·저거너트 | 하이로펀트·저거넛 | 앱 전직 표기 |
+| 오라봇 | 오라 지원형 | 슬랭 제거 |
+| 보석병·갬블러 | 젬링 리저네어 | poe2db.tw/kr/Gemling_Legionnaire |
+
+빌드 제목이 바뀌었으므로 `starters.json` 의 `bundled_updated` 를 새로 찍었다 — 앱을 다시 켜면
+동봉 스타터가 한 번 갱신되고(직접 추가한 빌드는 그대로), 사용자 라이브러리의 이름도 함께 다듬어진다.
+
+### 화면 검증
+
+`downloads/poe-patch-starter-checker-v1.5.3-검증/` 에 실제 Chromium(Playwright) 캡처를 남겼다 —
+고점·전환 탭 전체, 범례, 상세 펼침, 전직 변경 카드, 다른 탭의 고점 힌트, PoB 가이드의 고점 플랜,
+PoE2 탭.

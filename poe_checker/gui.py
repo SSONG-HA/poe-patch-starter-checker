@@ -134,6 +134,23 @@ def recommend_detail_text(entry: recommend.Recommendation, category: str) -> str
         lines.append(f"  특화: {' · '.join(fit.tags)}")
     if fit.note:
         lines.append(f"  근거: {fit.note}")
+    plan = fit.plan or {}
+    if plan:
+        lines.append("")
+        lines.append(f"[고점 · 전환] {plan.get('mode_label', '')}")
+        lines.append(f"  고점 빌드: {plan.get('target', '')}")
+        if plan.get("summary"):
+            lines.append(f"  {plan['summary']}")
+        if plan.get("when"):
+            lines.append(f"  전환 시점·조건: {plan['when']}")
+        if plan.get("core"):
+            lines.append(f"  핵심 코어템: {', '.join(plan['core'])}")
+        if plan.get("budget"):
+            lines.append(f"  예상 자본: {plan['budget']}")
+        if plan.get("content"):
+            lines.append(f"  도달 콘텐츠: {plan['content']}")
+        if plan.get("diff"):
+            lines.append(f"  전환 전 → 후: {plan['diff']}")
     lines.append("")
     lines.append(f"[패치 보정] {entry.patch_delta:+.2f} (상향 {entry.buffs} · 너프 {entry.nerfs})")
     lines.append("")

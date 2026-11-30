@@ -5,7 +5,7 @@
 - 추천 점수 = 콘텐츠 적합도 + 이번 패치의 버프/너프·생존 판정 보정.
 - 「고점·전환 추천 (무재육성)」은 맨땅 가성비 대신 **새 캐릭터를 다시 키우지 않고**
   같은 직업/전직으로 상위 빌드로 갈아탈 수 있는지(transition)와 투자 대비 상한선(ceiling)을
-  함께 본다. 예: 마녀 → 신성한 유물·CoC 금단의 의식, 레인저 → 독성 혼합물 → 칼날 낙하,
+  함께 본다. 예: 마녀 → 신성한 유물·CoC 금단의 의식, 레인저 → 독성 혼합물 → 꿰뚫기의 칼날비,
   쉐도우 → 트릭스터/어쌔신 CoC, 머라우더 → RF 치프틴 → 고점 빌드.
 """
 from __future__ import annotations
@@ -15,6 +15,7 @@ import math
 from dataclasses import dataclass, field
 from functools import lru_cache
 
+from . import ceiling as ceiling_data
 from . import datafiles, pob
 
 FIELDS = (
@@ -42,62 +43,29 @@ CATEGORY_ORDER = ("ceiling", "allrounder", "mapping", "bossing", "budget")
 # ceiling   : 투자 대비 도달 가능한 상한(보스·엔드게임 화력) 1~5
 # transition: 그 상한까지 **새 캐릭터를 키우지 않고** 같은 직업/전직에서 갈아탈 수 있는가 1~5
 # path      : 실제 전환 경로(한국어)
+#
+# 상세 설명(고점 빌드 소개·전환 시점과 코어템·자본·콘텐츠)은 `ceiling.py` 의 플랜이 갖는다.
+# 아래 표는 예전 인터페이스(점수·경로) 호환용으로 플랜에서 만들어 둔다.
 
 CEILING_BUILDS: dict[str, tuple[int, int, str]] = {
-    # -- PoE1 -------------------------------------------------------------
-    "rf-chieftain-current": (4, 5, "머라우더 → RF 치프틴 → 제물의 작열 광선 토템 고점"),
-    "rf-chieftain-330": (4, 5, "머라우더 → RF 치프틴 → 제물의 작열 광선 토템 고점"),
-    "rf-chieftain-pohx": (4, 5, "머라우더 → RF 치프틴 → 제물의 작열 광선 토템 고점"),
-    "poison-holy-relic-necro": (4, 5, "마녀 → 성결의 수호자 → CoC 금단의 의식 전환"),
-    "dominating-blow-guardian": (5, 4, "템플러 → 가디언 지배의 일격 → 정전기 타격 고점"),
-    "tornado-inquisitor": (5, 4, "템플러 → 인퀴지터 회오리바람 완성형"),
-    "eviscerate-elementalist": (4, 4, "마녀 → 절개 점화 → 소각·독조 엘리멘탈리스트 전환"),
-    "static-strike-guardian": (5, 4, "템플러 → 가디언 정전기 타격 고점"),
-    "poison-concoction-pathfinder": (3, 5, "레인저 → 독성 혼합물 → 칼날 낙하(관통) 전환"),
-    "bladefall-impaling-pathfinder": (5, 4, "레인저 → 칼날 낙하 관통 패스파인더 고점"),
-    "cold-dot-spellslinger-elementalist": (3, 4, "마녀 → 냉기 도트 → 독조·CoC 전환"),
-    "stormburst-totem-hierophant": (5, 3, "템플러 → 히에로판트 폭풍 파열 토템 고점"),
-    "incinerate-venting-elementalist": (3, 3, "마녀 → 소각 분출 → 독조 엘리멘탈리스트 상위"),
-    "animate-weapon-ranged-necromancer": (4, 4, "마녀 → 무기 소환 → 신성한 유물·소환수 고점"),
-    "generals-cry-lacerate-champion": (3, 2, "듀얼리스트 → 챔피언 절단 (상한 낮음)"),
-    "static-strike-slayer": (4, 3, "듀얼리스트 → 슬레이어 정전기 타격 고점"),
-    "smite-armor-stacker-luminary": (4, 3, "스키온 → 루미너리 방어구 중첩 고점"),
-    "arc-crab-totems-reliquarian": (3, 3, "스키온 → 렐리퀘리안 게 토템 안정형"),
-    "explosive-arrow-ballista-hierophant": (4, 3, "템플러 → 히에로판트 발리스타 고점"),
-    "boneshatter-juggernaut": (3, 3, "머라우더 → 저거너트 뼈 분쇄 → 치프틴 RF 전환(전직 리셋)"),
-    "luminary-merc-aurabit": (3, 2, "스키온 → 루미너리 오라봇 (파티 시너지형)"),
-    "coc-forbidden-rite-assassin": (5, 5, "쉐도우 → 어쌔신·트릭스터 CoC 금단의 의식"),
-    "impending-doom-elementalist": (5, 3, "마녀 → 독조 엘리멘탈리스트 고점"),
-    "dual-strike-gladiator": (5, 3, "듀얼리스트 → 글래디에이터 쌍수 타격 고점"),
-    # -- PoE2 -------------------------------------------------------------
-    "poe2-spark-stormweaver": (4, 4, "소서리스 → 스톰위버 전기불꽃 고점"),
-    "poe2-permafrost-witchhunter": (4, 3, "용병 → 위치헌터 영구 동토 상위"),
-    "poe2-explosive-grenade-witchhunter": (4, 4, "용병 → 위치헌터 수류탄 → 영구 동토·폭발 화살 전환"),
-    "poe2-martial-artist-monk": (3, 5, "몽크 레벨링 → 낙뢰 무술가 그대로 전환"),
-    "poe2-falling-thunder-monk": (4, 4, "몽크 → 무술가 낙뢰 고점"),
-    "poe2-ice-strike-amazon": (4, 3, "헌트리스 → 아마존 얼음 타격 고점"),
-    "poe2-chaos-flicker-chayula": (4, 3, "몽크 → 차율라 아콜라이트 혼돈 섬광 고점"),
-    "poe2-pathfinder-spark": (3, 4, "레인저 → 패스파인더 전기불꽃 전환"),
-    "poe2-twister-gemling": (4, 3, "용병 → 보석병 회오리 고점"),
-    "poe2-gemling-twister": (4, 3, "용병 → 보석병 회오리 고점"),
-    "poe2-minion-infernalist": (3, 4, "마녀 → 인퍼널리스트 소환수 상위"),
-    "poe2-lightning-spear-tactician": (5, 3, "용병 → 택티션 번개 창 고점"),
+    build_id: (plan.ceiling, plan.transition, plan.flow)
+    for build_id, plan in ceiling_data.PLANS.items()
 }
 
 # 큐레이션에 없는 빌드(직접 추가·라이브 수집)의 전환 잠재력 — 직업 계열 기준.
 CLASS_TRANSITION: dict[str, tuple[int, int, str]] = {
-    "witch": (4, 5, "마녀 계열 → 신성한 유물·CoC 금단의 의식 등 상위 전환"),
-    "shadow": (5, 5, "쉐도우 계열 → 트릭스터·어쌔신 CoC 상위 전환"),
-    "ranger": (4, 5, "레인저 계열 → 칼날 낙하·독성 혼합물 상위 전환"),
-    "marauder": (4, 5, "머라우더 계열 → RF 치프틴 등 상위 전환"),
-    "templar": (4, 4, "템플러 계열 → 히에로판트·인퀴지터 상위 전환"),
-    "duelist": (4, 3, "듀얼리스트 계열 → 슬레이어·글래디에이터 상위 전환"),
-    "scion": (4, 4, "스키온 계열 → 루미너리·렐리퀘리안 상위 전환"),
-    "sorceress": (4, 4, "소서리스 계열 → 스톰위버 상위 전환"),
-    "mercenary": (4, 4, "용병 계열 → 위치헌터·보석병·택티션 상위 전환"),
-    "monk": (4, 4, "몽크 계열 → 무술가·차율라 상위 전환"),
-    "huntress": (3, 4, "헌트리스 계열 → 아마존 상위 전환"),
-    "warrior": (4, 4, "전사 계열 → 타이탄 상위 전환"),
+    "witch": (4, 5, "마녀 → 신성한 유물·멸망 폭발·CoC 금단의 의식"),
+    "shadow": (5, 5, "그림자 → 트릭스터·어쌔신 CoC 금단의 의식"),
+    "ranger": (4, 5, "레인저 → 꿰뚫기의 칼날비·독성 혼합물"),
+    "marauder": (4, 5, "야만전사 → 치프틴 RF 등 상위 전환"),
+    "templar": (4, 4, "템플러 → 하이로펀트·인퀴지터 상위 전환"),
+    "duelist": (4, 3, "결투사 → 슬레이어·글래디에이터 상위 전환"),
+    "scion": (4, 4, "사이온 → 루미너리·렐리쿼리언 상위 전환"),
+    "sorceress": (4, 4, "소서리스 → 스톰위버 상위 전환"),
+    "mercenary": (4, 4, "머서너리 → 위치헌터·젬링 리저네어·택티션 상위 전환"),
+    "monk": (4, 4, "몽크 → 마셜 아티스트·애컬라이트 오브 차율라 상위 전환"),
+    "huntress": (3, 4, "헌트리스 → 아마존 상위 전환"),
+    "warrior": (4, 4, "워리어 → 타이탄 상위 전환"),
 }
 
 
@@ -147,6 +115,7 @@ class ContentFit:
     ceiling: int = 3
     transition: int = 3
     path: str = ""
+    plan: dict = field(default_factory=dict)
     tags: tuple[str, ...] = ()
     note: str = ""
     auto: bool = False
@@ -162,6 +131,7 @@ class ContentFit:
                 "ceiling": self.ceiling,
                 "transition": self.transition,
                 "path": self.path,
+                "plan": dict(self.plan),
                 "tags": list(self.tags),
                 "note": self.note,
                 "auto": self.auto,
@@ -205,11 +175,13 @@ def load_profiles() -> dict[str, ContentFit]:
     for build_id, row in (data.get("builds") or {}).items():
         values = {key: _clamp(row.get(key, 3)) for key in FIELD_KEYS}
         ceiling, transition, path = CEILING_BUILDS.get(build_id, (3, 3, ""))
+        plan = ceiling_data.plan_for(build_id)
         out[build_id] = ContentFit(
             **values,
             ceiling=_clamp(ceiling),
             transition=_clamp(transition),
             path=path,
+            plan=plan.as_dict() if plan else {},
             tags=tuple(row.get("tags") or ()),
             note=row.get("note", ""),
             auto=False,
@@ -336,6 +308,12 @@ def estimate_fit(profile: pob.BuildProfile) -> ContentFit:
     labels = _tag_labels(tags, dot_share=dot_share, dps=dps, dot=dot)
     ceiling = _estimate_ceiling(dps=dps, ehp=ehp, tags=tags)
     _class_ceiling, trans_floor, path = _transition_for_profile(profile)
+    plan = ceiling_data.generic_plan(
+        class_name=profile.class_name or "",
+        ascendancy=profile.ascendancy or "",
+        ceiling=ceiling,
+        uniques=len(profile.uniques),
+    )
     note_bits = []
     if ehp:
         note_bits.append(f"EHP {ehp:,.0f}")
@@ -354,7 +332,8 @@ def estimate_fit(profile: pob.BuildProfile) -> ContentFit:
         ease=_clamp(ease),
         ceiling=_clamp(ceiling),
         transition=_clamp(trans_floor),
-        path=path,
+        path=(plan.flow if plan.flow else path),
+        plan=plan.as_dict(),
         tags=labels,
         note=note,
         auto=True,
@@ -435,9 +414,8 @@ class Recommendation:
     def reason_for(self, category: str) -> str:
         fit = self.fit
         if category == "ceiling":
+            # 경로·고점 빌드 이름은 화면의 흐름 블록(plan)이 보여준다.
             basis = f"고점 {fit.ceiling} · 무재육성 전환 {fit.transition}"
-            if fit.path:
-                basis += f" · {fit.path}"
         elif category == "mapping":
             basis = f"맵핑 {fit.mapping} · 편한 조작 {fit.ease} · 탱킹 {fit.tankiness}"
         elif category == "bossing":
@@ -476,6 +454,7 @@ class Recommendation:
             "ceiling": self.fit.ceiling,
             "transition": self.fit.transition,
             "path": self.fit.path,
+            "plan": dict(self.fit.plan),
             "patch_delta": self.patch_delta,
             "buffs": self.buffs,
             "nerfs": self.nerfs,

@@ -43,7 +43,7 @@
     },
     {
       "id": "dominating-blow-guardian",
-      "name": "지배의 일격 가디언 (ArminYou)",
+      "name": "지배의 맹타 가디언 (ArminYou)",
       "kind": "starter",
       "game": "poe1",
       "origin": "ArminYou · 3.30",
@@ -53,7 +53,7 @@
     },
     {
       "id": "tornado-inquisitor",
-      "name": "회오리바람 인퀴지터 (BalorMage)",
+      "name": "회오리 인퀴지터 (BalorMage)",
       "kind": "starter",
       "game": "poe1",
       "origin": "BalorMage · 3.30",
@@ -63,7 +63,7 @@
     },
     {
       "id": "eviscerate-elementalist",
-      "name": "절개 점화 엘리멘탈리스트 (Desmo Saze)",
+      "name": "내장 적출 점화 엘리멘탈리스트 (Desmo Saze)",
       "kind": "starter",
       "game": "poe1",
       "origin": "Desmo Saze · 3.30",
@@ -93,7 +93,7 @@
     },
     {
       "id": "bladefall-impaling-pathfinder",
-      "name": "칼날 낙하 관통 패스파인더 (DapperDD 교체)",
+      "name": "꿰뚫기의 칼날비 패스파인더 (DapperDD 교체)",
       "kind": "starter",
       "game": "poe1",
       "origin": "DapperDD · 3.30",
@@ -113,7 +113,7 @@
     },
     {
       "id": "stormburst-totem-hierophant",
-      "name": "폭풍 파열 토템 히에로판트 (aer0)",
+      "name": "폭풍 점사 토템 하이로펀트 (aer0)",
       "kind": "starter",
       "game": "poe1",
       "origin": "aer0 / Palsteron · 3.30",
@@ -173,7 +173,7 @@
     },
     {
       "id": "arc-crab-totems-reliquarian",
-      "name": "연쇄 번개 게 토템 렐리퀘리안 (3.30)",
+      "name": "연쇄 번개 게 토템 렐리쿼리언 (3.30)",
       "kind": "starter",
       "game": "poe1",
       "origin": "3.30 신 전직 스타터",
@@ -183,7 +183,7 @@
     },
     {
       "id": "explosive-arrow-ballista-hierophant",
-      "name": "폭발 화살 발리스타 히에로판트 (3.30)",
+      "name": "폭발 화살 발리스타 하이로펀트 (3.30)",
       "kind": "starter",
       "game": "poe1",
       "origin": "POEGuy · 3.30",
@@ -193,22 +193,22 @@
     },
     {
       "id": "boneshatter-juggernaut",
-      "name": "뼈 분쇄 저거너트 (Zizaran)",
+      "name": "뼈 분쇄 저거넛 (Zizaran)",
       "kind": "starter",
       "game": "poe1",
       "origin": "Zizaran · 3.30",
       "source": "https://pobb.in/qRFk_VlQJyRx",
-      "note": "Boneshatter of Complex Trauma 저거너트. 트리 표기 3_29.",
+      "note": "Boneshatter of Complex Trauma 저거넛. 트리 표기 3_29.",
       "code_file": "builds/boneshatter-juggernaut.txt"
     },
     {
       "id": "luminary-merc-aurabit",
-      "name": "루미너리 오라봇 (3.30)",
+      "name": "오라 지원형 루미너리 (3.30)",
       "kind": "starter",
       "game": "poe1",
       "origin": "3.30 검증 스타터",
       "source": "https://pobb.in/ebkcWV8iQUgW",
-      "note": "Luminary(Scion) 오라봇 + Flame Link.",
+      "note": "Luminary(Scion) 오라 지원 + Flame Link.",
       "code_file": "builds/luminary-merc-aurabit.txt"
     },
     {
@@ -223,7 +223,7 @@
     },
     {
       "id": "impending-doom-elementalist",
-      "name": "독조 엘리멘탈리스트 (Doom Blast)",
+      "name": "멸망 폭발 엘리멘탈리스트 (Doom Blast)",
       "kind": "seed",
       "game": "poe1",
       "origin": "직접 제작 PoB",
@@ -253,7 +253,7 @@
     },
     {
       "id": "poe2-permafrost-witchhunter",
-      "name": "영구 동토 탄환 위치헌터 (Chem)",
+      "name": "영구 결빙 볼트 위치헌터 (Chem)",
       "kind": "poe2",
       "game": "poe2",
       "origin": "Chem · PoE2 0.5",
@@ -263,7 +263,7 @@
     },
     {
       "id": "poe2-explosive-grenade-witchhunter",
-      "name": "폭발 수류탄 위치헌터 (0.5)",
+      "name": "폭발 유탄 위치헌터 (0.5)",
       "kind": "poe2",
       "game": "poe2",
       "origin": "Hayura / 0.5 수류탄 스타터",
@@ -273,17 +273,17 @@
     },
     {
       "id": "poe2-martial-artist-monk",
-      "name": "무술가 몽크 레벨링 (Ghost Activity)",
+      "name": "마셜 아티스트 몽크 레벨링 (Ghost Activity)",
       "kind": "poe2",
       "game": "poe2",
       "origin": "Ghost Activity · PoE2 0.5",
       "source": "https://pobb.in/ttCJAV3WX9bn",
-      "note": "Whirling Assault → Falling Thunder 무술가 몽크 레벨링 플랜.",
+      "note": "Whirling Assault → Falling Thunder 마셜 아티스트 몽크 레벨링 플랜.",
       "code_file": "builds/poe2-martial-artist-monk.txt"
     },
     {
       "id": "poe2-falling-thunder-monk",
-      "name": "낙뢰 무술가 몽크 (Spraahz)",
+      "name": "떨어지는 천둥 마셜 아티스트 몽크 (Spraahz)",
       "kind": "poe2",
       "game": "poe2",
       "origin": "Spraahz · PoE2 0.5",
@@ -303,7 +303,7 @@
     },
     {
       "id": "poe2-chaos-flicker-chayula",
-      "name": "혼돈 섬광 아콜라이트 (0.5)",
+      "name": "점멸 타격 애컬라이트 오브 차율라 (0.5)",
       "kind": "poe2",
       "game": "poe2",
       "origin": "PoE2 0.5 차율라 몽크",
@@ -323,7 +323,7 @@
     },
     {
       "id": "poe2-twister-gemling",
-      "name": "회오리 보석병 (snoobae85)",
+      "name": "돌개바람 젬링 리저네어 (snoobae85)",
       "kind": "poe2",
       "game": "poe2",
       "origin": "snoobae85 · PoE2 0.5",
@@ -333,7 +333,7 @@
     },
     {
       "id": "poe2-gemling-twister",
-      "name": "회오리 보석병 (mwExile)",
+      "name": "돌개바람 젬링 리저네어 (mwExile)",
       "kind": "poe2",
       "game": "poe2",
       "origin": "mwExile · PoE2 0.5",
@@ -362,5 +362,5 @@
       "code_file": "builds/poe2-lightning-spear-tactician.txt"
     }
   ],
-  "bundled_updated": ""
+  "bundled_updated": "2026-11-30-v1.5.3"
 }
