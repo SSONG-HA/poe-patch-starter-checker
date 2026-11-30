@@ -1,0 +1,926 @@
+{
+ "schema": 1,
+ "generated": "v1.6.0",
+ "count": 36,
+ "builds": {
+  "rf-chieftain-current": {
+   "kind": "cross",
+   "label": "Pohx 100레벨 완성형 (성운 · 전멸의 접근 · 코그워크 반지)",
+   "note": "내 캐릭터(95레벨)와 같은 전직·같은 주력기. Pohx 3.30 로드아웃의 100레벨 세트를 고점으로 삼는다.",
+   "source": "rf-chieftain-pohx",
+   "set_title": "Lvl 100 Cogwork Ring {4}",
+   "code_file": "ceiling/rf-chieftain-current.txt",
+   "level": 100,
+   "ascendancy": "Chieftain",
+   "stats_valid": false,
+   "stats": {
+    "dps": 2885942.74,
+    "ehp": 75453.97,
+    "life": 6435.0,
+    "es": 83.0,
+    "armour": 4180.0
+   },
+   "main_skills": [
+    "Scorching Ray of Immolation",
+    "Righteous Fire"
+   ],
+   "keystones": [
+    "Glancing Blows"
+   ],
+   "code_length": 23695
+  },
+  "rf-chieftain-330": {
+   "kind": "cross",
+   "label": "Pohx 100레벨 완성형 (성운 · 전멸의 접근 · 코그워크 반지)",
+   "note": "11-24 갱신본과 같은 전직·같은 주력기. Pohx 100레벨 세트를 고점으로 삼는다.",
+   "source": "rf-chieftain-pohx",
+   "set_title": "Lvl 100 Cogwork Ring {4}",
+   "code_file": "ceiling/rf-chieftain-330.txt",
+   "level": 100,
+   "ascendancy": "Chieftain",
+   "stats_valid": false,
+   "stats": {
+    "dps": 2885942.74,
+    "ehp": 75453.97,
+    "life": 6435.0,
+    "es": 83.0,
+    "armour": 4180.0
+   },
+   "main_skills": [
+    "Scorching Ray of Immolation",
+    "Righteous Fire"
+   ],
+   "keystones": [
+    "Glancing Blows"
+   ],
+   "code_length": 23695
+  },
+  "rf-chieftain-pohx": {
+   "kind": "internal",
+   "label": "100레벨 완성형 (성운 · 전멸의 접근 · 코그워크 반지)",
+   "note": "Pohx가 PoB 안에 넣어 둔 마지막 장비·스킬·트리 세트(Lvl 100 Cogwork Ring).",
+   "source": "rf-chieftain-pohx",
+   "set_title": "Lvl 100 Cogwork Ring {4}",
+   "code_file": "ceiling/rf-chieftain-pohx.txt",
+   "level": 100,
+   "ascendancy": "Chieftain",
+   "stats_valid": false,
+   "stats": {
+    "dps": 2885942.74,
+    "ehp": 75453.97,
+    "life": 6435.0,
+    "es": 83.0,
+    "armour": 4180.0
+   },
+   "main_skills": [
+    "Scorching Ray of Immolation",
+    "Righteous Fire"
+   ],
+   "keystones": [
+    "Glancing Blows"
+   ],
+   "code_length": 23695
+  },
+  "poison-holy-relic-necro": {
+   "kind": "cross",
+   "label": "CoC 금단의 의식 어쌔신 (전직 변경 후)",
+   "note": "큐레이션이 정한 전환 목표. 전직을 오컬티스트에서 어쌔신으로 바꾸는 경로다.",
+   "source": "coc-forbidden-rite-assassin",
+   "set_title": "",
+   "code_file": "ceiling/poison-holy-relic-necro.txt",
+   "level": 93,
+   "ascendancy": "Assassin",
+   "stats_valid": true,
+   "stats": {
+    "dps": 7466988.47,
+    "ehp": 14799.27,
+    "life": 1.0,
+    "es": 3380.0,
+    "armour": 5584.0
+   },
+   "main_skills": [
+    "Forbidden Rite of Soul Sacrifice"
+   ],
+   "keystones": [
+    "Chaos Inoculation",
+    "Pain Attunement",
+    "Zealot's Oath"
+   ],
+   "code_length": 15608
+  },
+  "dominating-blow-guardian": {
+   "kind": "internal",
+   "label": "엔드게임 세트 (한손 무기 + 방패)",
+   "note": "제작자(ArminYou)가 넣어 둔 Endgame 1h/Shield 장비·스킬·트리 세트.",
+   "source": "dominating-blow-guardian",
+   "set_title": "Endgame 1h/Shield",
+   "code_file": "ceiling/dominating-blow-guardian.txt",
+   "level": 95,
+   "ascendancy": "Guardian",
+   "stats_valid": false,
+   "stats": {
+    "dps": 7851876.7,
+    "ehp": 202151.05,
+    "life": 4175.0,
+    "es": 2283.0,
+    "armour": 10777.0
+   },
+   "main_skills": [
+    "Dominating Blow of Inspiring"
+   ],
+   "keystones": [],
+   "code_length": 57132
+  },
+  "tornado-inquisitor": {
+   "kind": "internal",
+   "label": "파이널 엔드게임 세트",
+   "note": "BalorMage가 넣어 둔 Endgame 장비 세트와 Final Endgame 트리.",
+   "source": "tornado-inquisitor",
+   "set_title": "Endgame",
+   "code_file": "ceiling/tornado-inquisitor.txt",
+   "level": 94,
+   "ascendancy": "Inquisitor",
+   "stats_valid": false,
+   "stats": {
+    "dps": 77878480.52,
+    "ehp": 173107.64,
+    "life": 9358.0,
+    "es": 2156.0,
+    "armour": 3106.0
+   },
+   "main_skills": [
+    "Tornado of Elemental Turbulence"
+   ],
+   "keystones": [],
+   "code_length": 49591
+  },
+  "eviscerate-elementalist": {
+   "kind": "internal",
+   "label": "엔드게임 내장 적출 세트",
+   "note": "Desmo Saze가 넣어 둔 endgame eviscerate 세트(100레벨).",
+   "source": "eviscerate-elementalist",
+   "set_title": "endgame eviscerate",
+   "code_file": "ceiling/eviscerate-elementalist.txt",
+   "level": 100,
+   "ascendancy": "Elementalist",
+   "stats_valid": true,
+   "stats": {
+    "dps": 2719457.19,
+    "ehp": Infinity,
+    "life": 1.0,
+    "es": 10373.0,
+    "armour": 27476.0
+   },
+   "main_skills": [
+    "Eviscerate"
+   ],
+   "keystones": [],
+   "code_length": 26228
+  },
+  "static-strike-guardian": {
+   "kind": "internal",
+   "label": "중반~엔드게임 세트",
+   "note": "Alohaa가 넣어 둔 Midgame to Endgame 세트. 90+ 세트보다 뒤에 나오는 최종본.",
+   "source": "static-strike-guardian",
+   "set_title": "Midgame to Endgame",
+   "code_file": "ceiling/static-strike-guardian.txt",
+   "level": 100,
+   "ascendancy": "Guardian",
+   "stats_valid": false,
+   "stats": {
+    "dps": 12226007.66,
+    "ehp": 209047.57,
+    "life": 5283.0,
+    "es": 1949.0,
+    "armour": 9341.0
+   },
+   "main_skills": [
+    "Static Strike",
+    "Raise Spectre"
+   ],
+   "keystones": [],
+   "code_length": 31306
+  },
+  "poison-concoction-pathfinder": {
+   "kind": "cross",
+   "label": "꿰뚫기의 칼날비 패스파인더 (같은 전직 · 스킬 교체)",
+   "note": "큐레이션이 정한 전환 목표. 전직은 패스파인더 그대로, 활·화살통 세팅으로 갈아탄다.",
+   "source": "bladefall-impaling-pathfinder",
+   "set_title": "block",
+   "code_file": "ceiling/poison-concoction-pathfinder.txt",
+   "level": 85,
+   "ascendancy": "Pathfinder",
+   "stats_valid": true,
+   "stats": {
+    "dps": 14179449.97,
+    "ehp": 46828.18,
+    "life": 3938.0,
+    "es": 396.0,
+    "armour": 250.0
+   },
+   "main_skills": [
+    "Bladefall of Impaling"
+   ],
+   "keystones": [
+    "Perfect Agony"
+   ],
+   "code_length": 13464
+  },
+  "bladefall-impaling-pathfinder": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (우버 보스용 꿰뚫기의 칼날비)",
+   "note": "제작자 PoB가 이미 85레벨 우버 보스용 최종 구성이다. 별도 상위 세트는 없다.",
+   "source": "bladefall-impaling-pathfinder",
+   "set_title": "block",
+   "code_file": "ceiling/bladefall-impaling-pathfinder.txt",
+   "level": 85,
+   "ascendancy": "Pathfinder",
+   "stats_valid": true,
+   "stats": {
+    "dps": 14179449.97,
+    "ehp": 46828.18,
+    "life": 3938.0,
+    "es": 396.0,
+    "armour": 250.0
+   },
+   "main_skills": [
+    "Bladefall of Impaling"
+   ],
+   "keystones": [
+    "Perfect Agony"
+   ],
+   "code_length": 13464
+  },
+  "cold-dot-spellslinger-elementalist": {
+   "kind": "internal",
+   "label": "95레벨 냉기 도트 세트",
+   "note": "Jungroan이 넣어 둔 Level 95 장비·스킬·트리 세트.",
+   "source": "cold-dot-spellslinger-elementalist",
+   "set_title": "Level 95",
+   "code_file": "ceiling/cold-dot-spellslinger-elementalist.txt",
+   "level": 95,
+   "ascendancy": "Elementalist",
+   "stats_valid": false,
+   "stats": {
+    "dps": 15157943.1,
+    "ehp": 53238.55,
+    "life": 3817.0,
+    "es": 2894.0,
+    "armour": 404.0
+   },
+   "main_skills": [
+    "Creeping Frost of Floes",
+    "Vortex",
+    "Vaal Cold Snap"
+   ],
+   "keystones": [
+    "Ghost Dance",
+    "Wicked Ward"
+   ],
+   "code_length": 18007
+  },
+  "stormburst-totem-hierophant": {
+   "kind": "internal",
+   "label": "4일차 보스 세트",
+   "note": "aer0이 넣어 둔 Day 4 (bossing) 세트. 리그 4일차 자본 기준 최종본.",
+   "source": "stormburst-totem-hierophant",
+   "set_title": "Day 4 (bossing)",
+   "code_file": "ceiling/stormburst-totem-hierophant.txt",
+   "level": 93,
+   "ascendancy": "Hierophant",
+   "stats_valid": false,
+   "stats": {
+    "dps": 34017959.76,
+    "ehp": 102084.34,
+    "life": 3684.0,
+    "es": 882.0,
+    "armour": 0.0
+   },
+   "main_skills": [
+    "Storm Burst"
+   ],
+   "keystones": [],
+   "code_length": 46958
+  },
+  "incinerate-venting-elementalist": {
+   "kind": "internal",
+   "label": "4단계 IoV 치명타 엔드게임 세트",
+   "note": "smokie_777이 넣어 둔 4. IoV Crit Endgame 세트.",
+   "source": "incinerate-venting-elementalist",
+   "set_title": "4. IoV Crit Endgame",
+   "code_file": "ceiling/incinerate-venting-elementalist.txt",
+   "level": 99,
+   "ascendancy": "Elementalist",
+   "stats_valid": true,
+   "stats": {
+    "dps": 106298478.3,
+    "ehp": 137291.33,
+    "life": 5127.0,
+    "es": 0.0,
+    "armour": 1817.0
+   },
+   "main_skills": [
+    "Incinerate of Venting"
+   ],
+   "keystones": [],
+   "code_length": 30060
+  },
+  "animate-weapon-ranged-necromancer": {
+   "kind": "cross",
+   "label": "중독 신성한 유물 네크로맨서 (같은 전직 · 주력기 교체)",
+   "note": "큐레이션이 정한 전환 목표. 무기 수급 부담 없이 유물 소환수로 넘어간다.",
+   "source": "poison-holy-relic-necro",
+   "set_title": "",
+   "code_file": "ceiling/animate-weapon-ranged-necromancer.txt",
+   "level": 93,
+   "ascendancy": "Assassin",
+   "stats_valid": true,
+   "stats": {
+    "dps": 7466988.47,
+    "ehp": 14799.27,
+    "life": 1.0,
+    "es": 3380.0,
+    "armour": 5584.0
+   },
+   "main_skills": [
+    "Forbidden Rite of Soul Sacrifice"
+   ],
+   "keystones": [
+    "Chaos Inoculation",
+    "Pain Attunement",
+    "Zealot's Oath"
+   ],
+   "code_length": 15608
+  },
+  "generals-cry-lacerate-champion": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (100레벨 장군의 함성 절단)",
+   "note": "제작자 PoB가 100레벨 최종 구성이다. 상한이 낮아 별도 고점 세트가 없다.",
+   "source": "generals-cry-lacerate-champion",
+   "set_title": "",
+   "code_file": "ceiling/generals-cry-lacerate-champion.txt",
+   "level": 100,
+   "ascendancy": "Champion",
+   "stats_valid": true,
+   "stats": {
+    "dps": 2018748.89,
+    "ehp": 25371.42,
+    "life": 3811.0,
+    "es": 0.0,
+    "armour": 39655.0
+   },
+   "main_skills": [
+    "Lacerate of Butchering"
+   ],
+   "keystones": [
+    "Iron Reflexes",
+    "Unwavering Stance",
+    "Versatile Combatant"
+   ],
+   "code_length": 11340
+  },
+  "static-strike-slayer": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (100레벨 정전기 타격)",
+   "note": "제작자 PoB가 100레벨 최종 구성이다. 이후 투자는 헤드헌터 같은 장비 교체뿐이다.",
+   "source": "static-strike-slayer",
+   "set_title": "",
+   "code_file": "ceiling/static-strike-slayer.txt",
+   "level": 100,
+   "ascendancy": "Slayer",
+   "stats_valid": true,
+   "stats": {
+    "dps": 4083651.33,
+    "ehp": 20134.03,
+    "life": 4140.0,
+    "es": 0.0,
+    "armour": 1806.0
+   },
+   "main_skills": [
+    "Static Strike"
+   ],
+   "keystones": [],
+   "code_length": 11432
+  },
+  "smite-armor-stacker-luminary": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (67레벨 이후 강타 방어구 중첩)",
+   "note": "제작자 PoB의 마지막 세트가 lv 67+ 하나뿐이다. 별도 고점 세트는 없다.",
+   "source": "smite-armor-stacker-luminary",
+   "set_title": "lv 67+",
+   "code_file": "ceiling/smite-armor-stacker-luminary.txt",
+   "level": 86,
+   "ascendancy": "Luminary",
+   "stats_valid": true,
+   "stats": {
+    "dps": 0.0,
+    "ehp": 58382.9,
+    "life": 9121.0,
+    "es": 4.0,
+    "armour": 12721.0
+   },
+   "main_skills": [
+    "Raise Spectre"
+   ],
+   "keystones": [
+    "Precise Technique"
+   ],
+   "code_length": 18892
+  },
+  "arc-crab-totems-reliquarian": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (67레벨 연쇄 번개 토템)",
+   "note": "3.30 신규 전직이라 제작자 PoB가 67레벨 하나뿐이다. 별도 고점 세트는 없다.",
+   "source": "arc-crab-totems-reliquarian",
+   "set_title": "",
+   "code_file": "ceiling/arc-crab-totems-reliquarian.txt",
+   "level": 67,
+   "ascendancy": "Reliquarian",
+   "stats_valid": true,
+   "stats": {
+    "dps": 0.0,
+    "ehp": 17512.74,
+    "life": 3262.0,
+    "es": 1056.0,
+    "armour": 8768.0
+   },
+   "main_skills": [
+    "Arc"
+   ],
+   "keystones": [
+    "Ancestral Bond"
+   ],
+   "code_length": 9608
+  },
+  "explosive-arrow-ballista-hierophant": {
+   "kind": "internal",
+   "label": "엔드게임 완성 세트 (MAXED)",
+   "note": "POEGuy가 넣어 둔 MAXED 장비 세트와 ENDGAME FULL BUILD 트·스킬.",
+   "source": "explosive-arrow-ballista-hierophant",
+   "set_title": "MAXED",
+   "code_file": "ceiling/explosive-arrow-ballista-hierophant.txt",
+   "level": 78,
+   "ascendancy": "Hierophant",
+   "stats_valid": false,
+   "stats": {
+    "dps": 485959.75,
+    "ehp": 19286.72,
+    "life": 2701.0,
+    "es": 205.0,
+    "armour": 6353.0
+   },
+   "main_skills": [
+    "Explosive Arrow",
+    "Frenzy",
+    "Blood Rage"
+   ],
+   "keystones": [],
+   "code_length": 26248
+  },
+  "boneshatter-juggernaut": {
+   "kind": "internal",
+   "label": "엔드게임 세트 (광기의 혈통)",
+   "note": "Zizaran이 넣어 둔 마지막 엔드게임 세트(광기의 혈통).",
+   "source": "boneshatter-juggernaut",
+   "set_title": "^4Endgame {3,4,5}",
+   "code_file": "ceiling/boneshatter-juggernaut.txt",
+   "level": 99,
+   "ascendancy": "Juggernaut",
+   "stats_valid": false,
+   "stats": {
+    "dps": 9649240.42,
+    "ehp": 71294.3,
+    "life": 5890.0,
+    "es": 0.0,
+    "armour": 33724.0
+   },
+   "main_skills": [
+    "Boneshatter of Complex Trauma"
+   ],
+   "keystones": [],
+   "code_length": 21566
+  },
+  "luminary-merc-aurabit": {
+   "kind": "internal",
+   "label": "엔드게임 4단계 세트",
+   "note": "제작자가 넣어 둔 Aurabot Endgame Part 4 장비·스킬·트리 세트.",
+   "source": "luminary-merc-aurabit",
+   "set_title": "Aurabot Endgame Part 4 {9}",
+   "code_file": "ceiling/luminary-merc-aurabit.txt",
+   "level": 100,
+   "ascendancy": "Luminary",
+   "stats_valid": true,
+   "stats": {
+    "dps": 0.0,
+    "ehp": Infinity,
+    "life": 1.0,
+    "es": 14516.0,
+    "armour": 48268.0
+   },
+   "main_skills": [
+    "Animate Guardian",
+    "Raise Spectre",
+    "Tempest Shield"
+   ],
+   "keystones": [],
+   "code_length": 73148
+  },
+  "coc-forbidden-rite-assassin": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (93레벨 CoC 금단의 의식)",
+   "note": "제작자 PoB가 93레벨 최종 구성이다. 이후 투자는 치명타·생존 장비 교체뿐이다.",
+   "source": "coc-forbidden-rite-assassin",
+   "set_title": "",
+   "code_file": "ceiling/coc-forbidden-rite-assassin.txt",
+   "level": 93,
+   "ascendancy": "Assassin",
+   "stats_valid": true,
+   "stats": {
+    "dps": 7466988.47,
+    "ehp": 14799.27,
+    "life": 1.0,
+    "es": 3380.0,
+    "armour": 5584.0
+   },
+   "main_skills": [
+    "Forbidden Rite of Soul Sacrifice"
+   ],
+   "keystones": [
+    "Chaos Inoculation",
+    "Pain Attunement",
+    "Zealot's Oath"
+   ],
+   "code_length": 15608
+  },
+  "impending-doom-elementalist": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (97레벨 멸망 폭발)",
+   "note": "제작자 PoB가 97레벨 최종 구성이다. 이후 투자는 유니크 교체뿐이다.",
+   "source": "impending-doom-elementalist",
+   "set_title": "",
+   "code_file": "ceiling/impending-doom-elementalist.txt",
+   "level": 97,
+   "ascendancy": "Elementalist",
+   "stats_valid": true,
+   "stats": {
+    "dps": 25358145.03,
+    "ehp": 229439.55,
+    "life": 4619.0,
+    "es": 4891.0,
+    "armour": 0.0
+   },
+   "main_skills": [
+    "Doom Blast",
+    "Tempest Shield",
+    "Arctic Armour"
+   ],
+   "keystones": [
+    "Eldritch Battery",
+    "Mind Over Matter",
+    "Zealot's Oath"
+   ],
+   "code_length": 10932
+  },
+  "dual-strike-gladiator": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (98레벨 덧없는 칼날 쌍수)",
+   "note": "제작자 PoB가 98레벨 최종 구성이다. 이후 투자는 반지·주얼 교체뿐이다.",
+   "source": "dual-strike-gladiator",
+   "set_title": "",
+   "code_file": "ceiling/dual-strike-gladiator.txt",
+   "level": 98,
+   "ascendancy": "Gladiator",
+   "stats_valid": true,
+   "stats": {
+    "dps": 66615486.88,
+    "ehp": 820403.89,
+    "life": 1.0,
+    "es": 21050.0,
+    "armour": 0.0
+   },
+   "main_skills": [
+    "Dual Strike of Ambidexterity"
+   ],
+   "keystones": [
+    "Chaos Inoculation",
+    "Precise Technique",
+    "Roiling Tempest",
+    "Versatile Combatant"
+   ],
+   "code_length": 14235
+  },
+  "poe2-spark-stormweaver": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (98레벨 전기불꽃 스톰위버)",
+   "note": "제작자 PoB가 98레벨 최종 구성이다. 이후 투자는 참·장비 교체뿐이다.",
+   "source": "poe2-spark-stormweaver",
+   "set_title": "",
+   "code_file": "ceiling/poe2-spark-stormweaver.txt",
+   "level": 98,
+   "ascendancy": "Stormweaver",
+   "stats_valid": true,
+   "stats": {
+    "dps": 757500.51,
+    "ehp": 25293.77,
+    "life": 1.0,
+    "es": 10650.0,
+    "armour": 0.0
+   },
+   "main_skills": [
+    "Comet",
+    "Spark",
+    "Orb of Storms"
+   ],
+   "keystones": [
+    "Chaos Inoculation",
+    "Elemental Equilibrium"
+   ],
+   "code_length": 11832
+  },
+  "poe2-permafrost-witchhunter": {
+   "kind": "internal",
+   "label": "붉은 지도 · 현재 장비 세트",
+   "note": "제작자(Chem)가 넣어 둔 Red Maps/Current Gear 세트.",
+   "source": "poe2-permafrost-witchhunter",
+   "set_title": "Red Maps/Current Gear",
+   "code_file": "ceiling/poe2-permafrost-witchhunter.txt",
+   "level": 90,
+   "ascendancy": "Witchhunter",
+   "stats_valid": true,
+   "stats": {
+    "dps": 341043.65,
+    "ehp": 32447.88,
+    "life": 4662.0,
+    "es": 0.0,
+    "armour": 64.0
+   },
+   "main_skills": [
+    "Fragmentation Rounds",
+    "Permafrost Bolts",
+    "Thunderstorm"
+   ],
+   "keystones": [],
+   "code_length": 18071
+  },
+  "poe2-explosive-grenade-witchhunter": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (94레벨 폭발 유탄)",
+   "note": "제작자 PoB가 94레벨 최종 구성이다. 폭발성 사격 전환은 로드맵 2단계에서 다룬다.",
+   "source": "poe2-explosive-grenade-witchhunter",
+   "set_title": "Default",
+   "code_file": "ceiling/poe2-explosive-grenade-witchhunter.txt",
+   "level": 94,
+   "ascendancy": "Witchhunter",
+   "stats_valid": true,
+   "stats": {
+    "dps": 28944.37,
+    "ehp": 21650.87,
+    "life": 1730.0,
+    "es": 0.0,
+    "armour": 0.0
+   },
+   "main_skills": [
+    "Explosive Grenade",
+    "Explosive Shot",
+    "Flash Grenade"
+   ],
+   "keystones": [],
+   "code_length": 11132
+  },
+  "poe2-martial-artist-monk": {
+   "kind": "internal",
+   "label": "엔드게임 치명타 교체 세트",
+   "note": "Ghost Activity가 넣어 둔 Endgame Crit Swap 세트(62레벨 레벨링 PoB에 포함).",
+   "source": "poe2-martial-artist-monk",
+   "set_title": "Endgame Crit Swap",
+   "code_file": "ceiling/poe2-martial-artist-monk.txt",
+   "level": 62,
+   "ascendancy": "Martial Artist",
+   "stats_valid": false,
+   "stats": {
+    "dps": 3331.43,
+    "ehp": 4512.38,
+    "life": 1639.0,
+    "es": 605.0,
+    "armour": 149.0
+   },
+   "main_skills": [
+    "Whirling Assault",
+    "Falling Thunder",
+    "Charged Staff"
+   ],
+   "keystones": [],
+   "code_length": 36303
+  },
+  "poe2-falling-thunder-monk": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (95레벨 떨어지는 천둥)",
+   "note": "제작자 PoB가 95레벨 최종 구성이다. 이후 투자는 무기·참 교체뿐이다.",
+   "source": "poe2-falling-thunder-monk",
+   "set_title": "Default",
+   "code_file": "ceiling/poe2-falling-thunder-monk.txt",
+   "level": 95,
+   "ascendancy": "Martial Artist",
+   "stats_valid": true,
+   "stats": {
+    "dps": 14041801.5,
+    "ehp": 27913.41,
+    "life": 1.0,
+    "es": 5719.0,
+    "armour": 0.0
+   },
+   "main_skills": [
+    "Falling Thunder",
+    "Ice Strike",
+    "Mantra of Destruction"
+   ],
+   "keystones": [
+    "Chaos Inoculation"
+   ],
+   "code_length": 15016
+  },
+  "poe2-ice-strike-amazon": {
+   "kind": "internal",
+   "label": "95레벨 계보 세팅",
+   "note": "Taaki가 넣어 둔 Endgame Ice Strike(계보) 스킬 세트와 95레벨 트리.",
+   "source": "poe2-ice-strike-amazon",
+   "set_title": "Default",
+   "code_file": "ceiling/poe2-ice-strike-amazon.txt",
+   "level": 95,
+   "ascendancy": "Amazon",
+   "stats_valid": true,
+   "stats": {
+    "dps": 1099216.04,
+    "ehp": 30788.55,
+    "life": 1873.0,
+    "es": 1587.0,
+    "armour": 0.0
+   },
+   "main_skills": [
+    "Ice Strike",
+    "Tempest Bell",
+    "Charged Staff"
+   ],
+   "keystones": [],
+   "code_length": 17246
+  },
+  "poe2-chaos-flicker-chayula": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (96레벨 점멸 타격)",
+   "note": "제작자 PoB가 96레벨 최종 구성이다. 이후 투자는 생존 장비 교체뿐이다.",
+   "source": "poe2-chaos-flicker-chayula",
+   "set_title": "Default",
+   "code_file": "ceiling/poe2-chaos-flicker-chayula.txt",
+   "level": 96,
+   "ascendancy": "Acolyte of Chayula",
+   "stats_valid": true,
+   "stats": {
+    "dps": 67635391.98,
+    "ehp": 14316.57,
+    "life": 1896.0,
+    "es": 1897.0,
+    "armour": 451.0
+   },
+   "main_skills": [
+    "Flicker Strike",
+    "Tempest Bell",
+    "Whirling Assault"
+   ],
+   "keystones": [],
+   "code_length": 28348
+  },
+  "poe2-pathfinder-spark": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (96레벨 전기불꽃 패스파인더)",
+   "note": "제작자 PoB가 96레벨 최종 구성이다. 상한이 높지 않아 별도 고점 세트가 없다.",
+   "source": "poe2-pathfinder-spark",
+   "set_title": "Default",
+   "code_file": "ceiling/poe2-pathfinder-spark.txt",
+   "level": 96,
+   "ascendancy": "Pathfinder",
+   "stats_valid": true,
+   "stats": {
+    "dps": 565623.71,
+    "ehp": 8588.51,
+    "life": 1.0,
+    "es": 0.0,
+    "armour": 130.0
+   },
+   "main_skills": [
+    "Comet",
+    "Spark",
+    "Sigil of Power"
+   ],
+   "keystones": [
+    "Chaos Inoculation",
+    "Eldritch Battery"
+   ],
+   "code_length": 11428
+  },
+  "poe2-twister-gemling": {
+   "kind": "cross",
+   "label": "돌개바람 젬링 리저네어 완성형 (같은 전직)",
+   "note": "큐레이션이 정한 전환 목표. 하늘의 편린·모리오르 인빅투스·헤드헌터를 갖춘 완성형.",
+   "source": "poe2-gemling-twister",
+   "set_title": "Default",
+   "code_file": "ceiling/poe2-twister-gemling.txt",
+   "level": 95,
+   "ascendancy": "Gemling Legionnaire",
+   "stats_valid": true,
+   "stats": {
+    "dps": 121313.47,
+    "ehp": 21516.95,
+    "life": 2385.0,
+    "es": 703.0,
+    "armour": 1780.0
+   },
+   "main_skills": [
+    "Twister",
+    "Barrage"
+   ],
+   "keystones": [
+    "Chaos Inoculation",
+    "Dance with Death"
+   ],
+   "code_length": 11672
+  },
+  "poe2-gemling-twister": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (95레벨 완성형 돌개바람)",
+   "note": "제작자 PoB가 95레벨 완성형 구성이다.",
+   "source": "poe2-gemling-twister",
+   "set_title": "Default",
+   "code_file": "ceiling/poe2-gemling-twister.txt",
+   "level": 95,
+   "ascendancy": "Gemling Legionnaire",
+   "stats_valid": true,
+   "stats": {
+    "dps": 121313.47,
+    "ehp": 21516.95,
+    "life": 2385.0,
+    "es": 703.0,
+    "armour": 1780.0
+   },
+   "main_skills": [
+    "Twister",
+    "Barrage"
+   ],
+   "keystones": [
+    "Chaos Inoculation",
+    "Dance with Death"
+   ],
+   "code_length": 11672
+  },
+  "poe2-minion-infernalist": {
+   "kind": "internal",
+   "label": "90레벨 소환수 세트",
+   "note": "Thyworm이 넣어 둔 Lvl 90 장비·스킬·트리 세트.",
+   "source": "poe2-minion-infernalist",
+   "set_title": "Lvl 90",
+   "code_file": "ceiling/poe2-minion-infernalist.txt",
+   "level": 90,
+   "ascendancy": "Infernalist",
+   "stats_valid": true,
+   "stats": {
+    "dps": 91739.52,
+    "ehp": 10820.08,
+    "life": 1852.0,
+    "es": 3124.0,
+    "armour": 703.0
+   },
+   "main_skills": [
+    "Spectre: Powered Zealot",
+    "Summon Infernal Hound",
+    "Unearth"
+   ],
+   "keystones": [],
+   "code_length": 28708
+  },
+  "poe2-lightning-spear-tactician": {
+   "kind": "same",
+   "label": "제작자 최종 구성 (97레벨 번개 창)",
+   "note": "제작자 PoB가 97레벨 최종 구성이다. 이후 투자는 무기·허리띠 교체뿐이다.",
+   "source": "poe2-lightning-spear-tactician",
+   "set_title": "",
+   "code_file": "ceiling/poe2-lightning-spear-tactician.txt",
+   "level": 97,
+   "ascendancy": "Tactician",
+   "stats_valid": true,
+   "stats": {
+    "dps": 65727831.75,
+    "ehp": 27435.39,
+    "life": 1.0,
+    "es": 9872.0,
+    "armour": 0.0
+   },
+   "main_skills": [
+    "Lightning Spear"
+   ],
+   "keystones": [
+    "Chaos Inoculation",
+    "Resonance"
+   ],
+   "code_length": 31228
+  }
+ }
+}

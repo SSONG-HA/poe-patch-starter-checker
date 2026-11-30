@@ -8,6 +8,7 @@
   · 스킬 젬 이름
   · 키스톤
   · 장비 카드: 제목·베이스·속성(방어도·에너지 보호막·퀄리티·홈)·옵션·상태(타락 등)
+  · 고점 PoB(v1.6.0): 고점 구성의 장비·젬·키스톤과 고점 라벨·로드맵 문구
 숫자·기호만 있는 줄은 집계에서 뺀다.
 """
 from __future__ import annotations
@@ -22,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from poe_checker import __version__, guide, korean, library  # noqa: E402
+from poe_checker import __version__, ceiling_pob, ceiling_roadmap, guide, korean, library  # noqa: E402
 
 _ALPHA = re.compile(r"[A-Za-z]")
 
@@ -84,6 +85,43 @@ def scan(limit: int | None = None) -> tuple[Counter2, list[dict]]:
                     counter.add(mod, "item-mod")
                 for flag in item.flags_ko_display:
                     counter.add(flag, "item-flag")
+        # 고점 PoB(v1.6.0) — 같은 검사 항목을 고점 구성으로 한 번 더 센다.
+        high = ceiling_pob.guide_for(entry.id)
+        if high is not None:
+            info = ceiling_pob.info(entry.id)
+            counter.add((info.label if info else "") or "", "ceiling-label")
+            counter.add((info.note if info else "") or "", "ceiling-note")
+            for key in high.keystones:
+                counter.add(korean.translate(game, key) or key, "ceiling-keystone")
+            for skill_set in high.skill_sets:
+                for link in skill_set.links:
+                    for gem in link.gems:
+                        counter.add(gem.korean or gem.name, "ceiling-gem")
+            for item_set in high.item_sets:
+                for item in item_set.items:
+                    counter.add(item.title, "ceiling-item-title")
+                    counter.add(item.subtitle, "ceiling-item-base")
+                    for line in item.properties_ko_display:
+                        counter.add(line, "ceiling-item-property")
+                    for mod in item.key_mods:
+                        counter.add(mod, "ceiling-item-mod")
+                    for flag in item.flags_ko_display:
+                        counter.add(flag, "ceiling-item-flag")
+        roadmap = ceiling_roadmap.roadmap_for(entry.id)
+        if roadmap:
+            for stage in roadmap.get("stages", []):
+                counter.add(stage.get("title", ""), "ceiling-stage")
+                counter.add(stage.get("goal", ""), "ceiling-stage")
+                counter.add(stage.get("expect", ""), "ceiling-stage")
+                for key in ("checks", "conditions", "steps"):
+                    for line in stage.get(key) or ():
+                        counter.add(line, "ceiling-stage")
+                for item in stage.get("items") or ():
+                    counter.add(item.get("name", ""), "ceiling-item")
+                    counter.add(item.get("cost", ""), "ceiling-cost")
+            for key in ("pitfalls", "farm", "avoid"):
+                for line in roadmap.get(key) or ():
+                    counter.add(line, f"ceiling-{key}")
         rows.append(
             {
                 "id": entry.id,
@@ -128,8 +166,8 @@ def report_text(counter: Counter2, rows: list[dict]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--json", default=str(ROOT / "verification" / "v1.5.1-korean-verification.json"))
-    parser.add_argument("--text", default=str(ROOT / "verification" / "v1.5.1-korean-verification.txt"))
+    parser.add_argument("--json", default=str(ROOT / "verification" / "v1.6.0-korean-verification.json"))
+    parser.add_argument("--text", default=str(ROOT / "verification" / "v1.6.0-korean-verification.txt"))
     parser.add_argument("--limit", type=int, default=None, help="빌드 수 제한(빠른 확인용)")
     args = parser.parse_args(argv)
 

@@ -28,6 +28,8 @@ from . import (
     analysis,
     catalog,
     ceiling,
+    ceiling_pob,
+    ceiling_report,
     datafiles,
     guide as guide_mod,
     korean,
@@ -366,6 +368,9 @@ def _stage_groups(stage_sets: list[dict]) -> list[dict]:
     groups: dict[str, list[dict]] = {}
     for row in stage_sets:
         groups.setdefault(row["stage"], []).append(row)
+    # 고점 PoB 에서 활성 세트(제작자가 지정한 엔드게임 구성)가 먼저 보이게 한다.
+    for rows in groups.values():
+        rows.sort(key=lambda row: not row.get("active"))
     out = []
     for key in _STAGE_ORDER:
         if key not in groups:
@@ -553,6 +558,19 @@ class AppState:
             )
             plan = ceiling.plan_for(row["id"])
             row["plan"] = plan.as_dict() if plan else {}
+            high = ceiling_pob.info(row["id"])
+            row["ceiling"] = (
+                {
+                    "available": True,
+                    "label": high.label,
+                    "kind": high.kind,
+                    "kind_label": high.kind_label,
+                    "stats_valid": high.stats_valid,
+                    "level": high.level,
+                }
+                if high
+                else {"available": False}
+            )
             rows.append(row)
         builtin = 0
         bundled = self.library._read_bundled() if hasattr(self.library, "_read_bundled") else None
@@ -935,25 +953,65 @@ class AppState:
             }
 
     # -- 가이드 -----------------------------------------------------------
-    def _guide(self, build_id: str) -> guide_mod.Guide:
+    def _guide(self, build_id: str, variant: str = "") -> guide_mod.Guide:
         build_id = (build_id or "").strip()
         if not build_id:
             raise ApiError("빌드를 골라 주세요.")
         build = self.library.get(build_id)
         if build is None:
             raise ApiError("라이브러리에 없는 빌드입니다.", status=404)
+        if str(variant).lower() in ("high", "ceiling"):
+            made = ceiling_pob.guide_for(build_id)
+            if made is None:
+                raise ApiError("이 빌드에는 고점 PoB가 없습니다.", status=404)
+            return made
         try:
             return guide_mod.build_guide(build, result=self.result)
         except Exception as exc:  # noqa: BLE001
             raise ApiError(f"가이드를 만들지 못했습니다: {exc}", status=500) from exc
 
-    def guide(self, build_id: str) -> dict:
+    def guide(self, build_id: str, variant: str = "") -> dict:
         with self.lock:
-            return guide_payload(self._guide(build_id))
+            made = self._guide(build_id, variant)
+            data = guide_payload(made)
+            if str(variant).lower() in ("high", "ceiling"):
+                info = ceiling_pob.info(build_id)
+                data["variant"] = "high"
+                data["ceiling"] = info.as_dict() if info else {}
+                computed = ceiling_pob.stats_for(build_id)
+                if computed:
+                    high = computed.get("high") or {}
+                    data["stats"] = {
+                        "dps": _rounded(ceiling_pob.dps_of(high)),
+                        "dot_dps": _rounded(high.get("dot")),
+                        "ehp": _rounded(high.get("ehp")),
+                        "life": _rounded(high.get("life")),
+                        "armour": _rounded(high.get("armour")),
+                    }
+                    data["stats_note"] = (
+                        "PoB로 이 고점 구성을 다시 계산한 수치입니다(스타터 구성은 제작자 저장값과 대조)."
+                    )
+                elif info is not None and not info.stats_valid:
+                    # 세트를 바꾼 코드 — 저장된 수치는 다른 구성 기준이라 숫자로 쓰지 않는다.
+                    data["stats"] = {"dps": 0, "dot_dps": 0, "ehp": 0, "life": 0, "armour": 0}
+                    data["stats_note"] = (
+                        "이 고점 코드는 PoB 안의 다른 세트를 활성화한 것입니다. "
+                        "수치는 PoB에서 열어 계산하세요."
+                    )
+            return data
 
-    def guide_code(self, build_id: str) -> str:
+    def ceiling(self, build_id: str) -> dict:
         with self.lock:
-            made = self._guide(build_id)
+            if self.library.get((build_id or "").strip()) is None:
+                raise ApiError("라이브러리에 없는 빌드입니다.", status=404)
+            try:
+                return ceiling_report.payload((build_id or "").strip())
+            except KeyError as exc:
+                raise ApiError("이 빌드에는 고점 정보가 없습니다.", status=404) from exc
+
+    def guide_code(self, build_id: str, variant: str = "") -> str:
+        with self.lock:
+            made = self._guide(build_id, variant)
         if not made.code:
             raise ApiError("이 빌드에는 PoB 코드가 없습니다.", status=404)
         return made.code
@@ -964,9 +1022,9 @@ class AppState:
             raise ApiError("라이브러리에 없는 빌드입니다.", status=404)
         return build.source or ""
 
-    def export_guide_html(self, build_id: str) -> Path:
+    def export_guide_html(self, build_id: str, variant: str = "") -> Path:
         with self.lock:
-            made = self._guide(build_id)
+            made = self._guide(build_id, variant)
         return guide_mod.export_html(made)
 
     # -- 내보내기 ----------------------------------------------------------
@@ -1185,9 +1243,13 @@ class Handler(BaseHTTPRequestHandler):
                 raise ApiError("표시 개수가 올바르지 않습니다.")
             return self._json({"ok": True, **state.recommend(query.get("category", "allrounder"), limit)})
         if path == "/api/guide":
-            return self._json({"ok": True, "guide": state.guide(query.get("build_id", ""))})
+            return self._json({"ok": True, "guide": state.guide(query.get("build_id", ""),
+                                                                query.get("variant", ""))})
         if path == "/api/guide/code":
-            return self._json({"ok": True, "code": state.guide_code(query.get("build_id", ""))})
+            return self._json({"ok": True, "code": state.guide_code(query.get("build_id", ""),
+                                                                    query.get("variant", ""))})
+        if path == "/api/ceiling":
+            return self._json({"ok": True, "ceiling": state.ceiling(query.get("build_id", ""))})
         if path == "/api/guide/html":
             made = state.guide(query.get("build_id", ""))
             return self._json({"ok": True, "html": made})
@@ -1271,7 +1333,7 @@ class Handler(BaseHTTPRequestHandler):
                 out["path"] = str(target)
             return self._json({"ok": True, **out})
         if path == "/api/guide/open":
-            made = state.export_guide_html(payload.get("build_id", ""))
+            made = state.export_guide_html(payload.get("build_id", ""), payload.get("variant", ""))
             opened = False
             try:
                 import webbrowser

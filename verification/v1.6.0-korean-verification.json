@@ -1,0 +1,262 @@
+{
+  "tool": "PoE-Patch-Starter-Checker",
+  "version": "1.6.0",
+  "builds": [
+    {
+      "id": "rf-chieftain-current",
+      "name": "작열 광선 RF 치프틴 (내 캐릭터 · 최신)",
+      "game": "poe1",
+      "total": 580,
+      "korean": 580
+    },
+    {
+      "id": "rf-chieftain-330",
+      "name": "작열 광선 RF 치프틴 (내 캐릭터 · 11-24)",
+      "game": "poe1",
+      "total": 567,
+      "korean": 567
+    },
+    {
+      "id": "rf-chieftain-pohx",
+      "name": "RF 치프틴 (Pohx SRI)",
+      "game": "poe1",
+      "total": 838,
+      "korean": 838
+    },
+    {
+      "id": "poison-holy-relic-necro",
+      "name": "중독 신성한 유물 네크로맨서 (Bula)",
+      "game": "poe1",
+      "total": 259,
+      "korean": 259
+    },
+    {
+      "id": "dominating-blow-guardian",
+      "name": "지배의 맹타 가디언 (ArminYou)",
+      "game": "poe1",
+      "total": 1498,
+      "korean": 1498
+    },
+    {
+      "id": "tornado-inquisitor",
+      "name": "회오리 인퀴지터 (BalorMage)",
+      "game": "poe1",
+      "total": 877,
+      "korean": 877
+    },
+    {
+      "id": "eviscerate-elementalist",
+      "name": "내장 적출 점화 엘리멘탈리스트 (Desmo Saze)",
+      "game": "poe1",
+      "total": 1827,
+      "korean": 1827
+    },
+    {
+      "id": "static-strike-guardian",
+      "name": "정전기 타격 가디언 (Alohaa)",
+      "game": "poe1",
+      "total": 841,
+      "korean": 841
+    },
+    {
+      "id": "poison-concoction-pathfinder",
+      "name": "독성 혼합물 패스파인더 (DapperDD)",
+      "game": "poe1",
+      "total": 326,
+      "korean": 326
+    },
+    {
+      "id": "bladefall-impaling-pathfinder",
+      "name": "꿰뚫기의 칼날비 패스파인더 (DapperDD 교체)",
+      "game": "poe1",
+      "total": 449,
+      "korean": 449
+    },
+    {
+      "id": "cold-dot-spellslinger-elementalist",
+      "name": "냉기 도트 스펠슬링어 엘리멘탈리스트 (Jungroan)",
+      "game": "poe1",
+      "total": 709,
+      "korean": 709
+    },
+    {
+      "id": "stormburst-totem-hierophant",
+      "name": "폭풍 점사 토템 하이로펀트 (aer0)",
+      "game": "poe1",
+      "total": 1440,
+      "korean": 1440
+    },
+    {
+      "id": "incinerate-venting-elementalist",
+      "name": "소각 분출 엘리멘탈리스트 (smokie_777)",
+      "game": "poe1",
+      "total": 619,
+      "korean": 619
+    },
+    {
+      "id": "animate-weapon-ranged-necromancer",
+      "name": "무기 소환 원거리 네크로맨서 (3.30)",
+      "game": "poe1",
+      "total": 306,
+      "korean": 306
+    },
+    {
+      "id": "generals-cry-lacerate-champion",
+      "name": "장군의 함성 절단 챔피언 (3.30)",
+      "game": "poe1",
+      "total": 247,
+      "korean": 247
+    },
+    {
+      "id": "static-strike-slayer",
+      "name": "정전기 타격 슬레이어 (3.30)",
+      "game": "poe1",
+      "total": 233,
+      "korean": 233
+    },
+    {
+      "id": "smite-armor-stacker-luminary",
+      "name": "강타 방어구 중첩 루미너리 (3.30)",
+      "game": "poe1",
+      "total": 630,
+      "korean": 630
+    },
+    {
+      "id": "arc-crab-totems-reliquarian",
+      "name": "연쇄 번개 게 토템 렐리쿼리언 (3.30)",
+      "game": "poe1",
+      "total": 264,
+      "korean": 264
+    },
+    {
+      "id": "explosive-arrow-ballista-hierophant",
+      "name": "폭발 화살 발리스타 하이로펀트 (3.30)",
+      "game": "poe1",
+      "total": 490,
+      "korean": 490
+    },
+    {
+      "id": "boneshatter-juggernaut",
+      "name": "뼈 분쇄 저거넛 (Zizaran)",
+      "game": "poe1",
+      "total": 720,
+      "korean": 720
+    },
+    {
+      "id": "luminary-merc-aurabit",
+      "name": "오라 지원형 루미너리 (3.30)",
+      "game": "poe1",
+      "total": 2978,
+      "korean": 2978
+    },
+    {
+      "id": "coc-forbidden-rite-assassin",
+      "name": "CoC 금단의 의식 어쌔신 (MrJim 저예산)",
+      "game": "poe1",
+      "total": 239,
+      "korean": 239
+    },
+    {
+      "id": "impending-doom-elementalist",
+      "name": "멸망 폭발 엘리멘탈리스트 (Doom Blast)",
+      "game": "poe1",
+      "total": 278,
+      "korean": 278
+    },
+    {
+      "id": "dual-strike-gladiator",
+      "name": "쌍수 타격 글래디에이터 (Ephemeral Edge)",
+      "game": "poe1",
+      "total": 270,
+      "korean": 270
+    },
+    {
+      "id": "poe2-spark-stormweaver",
+      "name": "전기불꽃 스톰위버 (animeprincess)",
+      "game": "poe2",
+      "total": 327,
+      "korean": 327
+    },
+    {
+      "id": "poe2-permafrost-witchhunter",
+      "name": "영구 결빙 볼트 위치헌터 (Chem)",
+      "game": "poe2",
+      "total": 810,
+      "korean": 810
+    },
+    {
+      "id": "poe2-explosive-grenade-witchhunter",
+      "name": "폭발 유탄 위치헌터 (0.5)",
+      "game": "poe2",
+      "total": 292,
+      "korean": 292
+    },
+    {
+      "id": "poe2-martial-artist-monk",
+      "name": "마셜 아티스트 몽크 레벨링 (Ghost Activity)",
+      "game": "poe2",
+      "total": 542,
+      "korean": 542
+    },
+    {
+      "id": "poe2-falling-thunder-monk",
+      "name": "떨어지는 천둥 마셜 아티스트 몽크 (Spraahz)",
+      "game": "poe2",
+      "total": 346,
+      "korean": 346
+    },
+    {
+      "id": "poe2-ice-strike-amazon",
+      "name": "얼음 타격 아마존 (Taaki)",
+      "game": "poe2",
+      "total": 469,
+      "korean": 469
+    },
+    {
+      "id": "poe2-chaos-flicker-chayula",
+      "name": "점멸 타격 애컬라이트 오브 차율라 (0.5)",
+      "game": "poe2",
+      "total": 414,
+      "korean": 414
+    },
+    {
+      "id": "poe2-pathfinder-spark",
+      "name": "전기불꽃 패스파인더 (0.5)",
+      "game": "poe2",
+      "total": 300,
+      "korean": 300
+    },
+    {
+      "id": "poe2-twister-gemling",
+      "name": "돌개바람 젬링 리저네어 (snoobae85)",
+      "game": "poe2",
+      "total": 316,
+      "korean": 316
+    },
+    {
+      "id": "poe2-gemling-twister",
+      "name": "돌개바람 젬링 리저네어 (mwExile)",
+      "game": "poe2",
+      "total": 288,
+      "korean": 288
+    },
+    {
+      "id": "poe2-minion-infernalist",
+      "name": "소환수 인퍼널리스트 (Thyworm SSF)",
+      "game": "poe2",
+      "total": 3036,
+      "korean": 3036
+    },
+    {
+      "id": "poe2-lightning-spear-tactician",
+      "name": "번개 창 택티션 (Snap)",
+      "game": "poe2",
+      "total": 210,
+      "korean": 210
+    }
+  ],
+  "total": 24835,
+  "korean": 24835,
+  "rate": 100.0,
+  "residual": []
+}

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PoE 패치노트 스타터 검증기 v1.5.3 — 대시보드 프론트엔드
+   PoE 패치노트 스타터 검증기 v1.6.0 — 대시보드 프론트엔드
    외부 라이브러리 없이 동작하는 바닐라 JS. 로컬 서버(/api/*)와 통신한다.
    ========================================================================== */
 (() => {
@@ -59,7 +59,9 @@
     view: 'dashboard',
     preset: 'ceiling',
     survival: { filter: 'all', q: '', id: null },
-    guide: { id: null, data: null, stage: null, itemSet: null, q: '' },
+    guide: { id: null, data: null, stage: null, itemSet: null, q: '', variant: 'starter' },
+    ceil: {},              // build_id → /api/ceiling 페이로드
+    ceilOpen: {},          // 펼친 카드
     buffs: { min: 3, top: 15, kind: '', selected: 0 },
     busy: 0,
     lastStatus: '준비됨',
@@ -510,19 +512,23 @@
       </div>`;
   }
 
-  function ceilDetailRows(plan) {
+  function ceilDetailRows(plan, compact = false) {
     if (!plan || !plan.target) return '';
     const core = (plan.core || []).length
       ? `<div class="tag-row">${(plan.core || []).map((c) => `<span class="tag">${esc(c)}</span>`).join('')}</div>`
       : '<span class="muted">—</span>';
-    const rows = [
-      ['고점 빌드', plan.summary ? esc(plan.summary) : '—'],
-      ['스타터 구간', plan.starter ? esc(plan.starter) : '—'],
-      ['전환 시점 · 조건', plan.when ? esc(plan.when) : '—'],
-      ['핵심 코어템', core],
-      ['예상 자본', plan.budget ? esc(plan.budget) : '—'],
-      ['도달 콘텐츠', plan.content ? esc(plan.content) : '—'],
-    ];
+    // 카드 안에서는 단계별 타임라인이 같은 내용을 더 자세히 보여 주므로 요약만 남긴다.
+    const rows = compact
+      ? [['고점 빌드', plan.summary ? esc(plan.summary) : '—']]
+      : [
+          ['고점 빌드', plan.summary ? esc(plan.summary) : '—'],
+          ['스타터 구간', plan.starter ? esc(plan.starter) : '—'],
+          ['전환 시점 · 조건', plan.when ? esc(plan.when) : '—'],
+          ['핵심 코어템', core],
+          ['예상 자본', plan.budget ? esc(plan.budget) : '—'],
+          ['도달 콘텐츠', plan.content ? esc(plan.content) : '—'],
+        ];
+    rows.push(['스타터 구간', plan.starter ? esc(plan.starter) : '—']);
     if (plan.diff) rows.push(['전환 전 → 후', esc(plan.diff)]);
     return `<dl class="cd-list">${rows
       .map(([k, v]) => `<div class="cd-row"><dt>${k}</dt><dd>${v}</dd></div>`)
@@ -538,6 +544,267 @@
         <span><b class="ceil-mode respec">전직 변경</b> 같은 직업의 다른 전직 (랩 재수행)</span>
         <span><b class="ceil-mode estimate">PoB 자동 추정</b> 직접 추가한 빌드</span>
       </div>`;
+  }
+
+  // ------------------------------------------------- 고점 상세(v1.6.0)
+  const CEIL_STORE = 'pobStarterChecker.ceilingCheck';
+
+  function ceilChecks(buildId) {
+    try {
+      return JSON.parse(localStorage.getItem(CEIL_STORE) || '{}')[buildId] || {};
+    } catch (err) {
+      return {};
+    }
+  }
+
+  function ceilSaveCheck(buildId, key, on) {
+    let all = {};
+    try {
+      all = JSON.parse(localStorage.getItem(CEIL_STORE) || '{}');
+    } catch (err) {
+      all = {};
+    }
+    const row = all[buildId] || {};
+    if (on) row[key] = 1;
+    else delete row[key];
+    all[buildId] = row;
+    try {
+      localStorage.setItem(CEIL_STORE, JSON.stringify(all));
+    } catch (err) { /* 저장 실패는 무시(체크 상태만 남지 않는다) */ }
+    return row;
+  }
+
+  function ceilCheckKeys(roadmap) {
+    const keys = [];
+    (roadmap.stages || []).forEach((stage) => {
+      (stage.checks || []).forEach((_, i) => keys.push({ key: `s${stage.no}c${i}`, no: stage.no }));
+      (stage.conditions || []).forEach((_, i) => keys.push({ key: `s${stage.no}k${i}`, no: stage.no }));
+      (stage.items || []).forEach((_, i) => keys.push({ key: `s${stage.no}i${i}`, no: stage.no }));
+    });
+    return keys;
+  }
+
+  function ceilProgress(buildId, roadmap) {
+    const keys = ceilCheckKeys(roadmap);
+    const done = ceilChecks(buildId);
+    const hit = keys.filter((row) => done[row.key]).length;
+    return { total: keys.length, done: hit, pct: keys.length ? Math.round((hit / keys.length) * 100) : 0 };
+  }
+
+  function ceilStageProgress(buildId, stage) {
+    const total = (stage.checks || []).length + (stage.conditions || []).length + (stage.items || []).length;
+    if (!total) return null;
+    const done = ceilChecks(buildId);
+    let hit = 0;
+    (stage.checks || []).forEach((_, i) => { if (done[`s${stage.no}c${i}`]) hit += 1; });
+    (stage.conditions || []).forEach((_, i) => { if (done[`s${stage.no}k${i}`]) hit += 1; });
+    (stage.items || []).forEach((_, i) => { if (done[`s${stage.no}i${i}`]) hit += 1; });
+    return { total, done: hit, pct: Math.round((hit / total) * 100) };
+  }
+
+  function ceilCheckRow(buildId, key, text, checked) {
+    return `<label class="ct-check${checked ? ' on' : ''}">
+      <input type="checkbox" data-action="ceil-check" data-build="${esc(buildId)}" data-key="${esc(key)}" ${checked ? 'checked' : ''}>
+      <span>${esc(text)}</span>
+    </label>`;
+  }
+
+  function fmtNum(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || !n) return '–';
+    if (n >= 1000000) return `${(n / 1000000).toFixed(2)}M`;
+    if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
+    return String(Math.round(n));
+  }
+
+  function ceilCompareHtml(payload) {
+    const cmp = payload.compare || {};
+    const high = payload.ceiling || {};
+    if (!high.available) return '';
+    if (cmp.identical) {
+      return `<div class="ct-sec"><div class="ct-sec-title">스타터 ↔ 고점 비교</div>
+        <div class="hint">이 PoB는 <b>고점 구성 그 자체</b>입니다(제작자 최종 PoB). 장비·젬 교체 표는 없고,
+        아래 3단계 로드맵의 구매 순서를 따라가면 됩니다.</div></div>`;
+    }
+    const resistRow = cmp.resists
+      ? `<tr><td>저항(화염/냉기/번개)</td><td class="num">${esc(cmp.resists.starter)}</td>
+         <td class="num gold">${esc(cmp.resists.ceiling)}</td><td class="num">–</td></tr>`
+      : '';
+    const stats = (cmp.stats || []).length || resistRow
+      ? `<table class="ct-cmp stats">
+          <thead><tr><th>항목${cmp.stats_source === 'pob' ? ' · PoB 계산' : ''}</th><th>스타터 PoB</th><th>고점 PoB</th><th>배수</th></tr></thead>
+          <tbody>${(cmp.stats || []).map((row) => `<tr>
+            <td>${esc(row.label)}</td>
+            <td class="num">${fmtNum(row.starter)}</td>
+            <td class="num gold">${fmtNum(row.ceiling)}</td>
+            <td class="num">${row.ratio ? `×${row.ratio >= 100 ? Math.round(row.ratio) : Number(row.ratio).toFixed(2)}` : '–'}</td>
+          </tr>`).join('')}${resistRow}</tbody>
+        </table>
+        ${cmp.stats_note ? `<div class="hint" style="margin:-2px 0 8px">${esc(cmp.stats_note)}</div>` : ''}`
+      : `<div class="hint">${esc(cmp.stats_note || '고점 수치는 PoB에서 계산해야 합니다.')}</div>`;
+    const gemsOut = (cmp.gems_out || []).map((g) => `<span class="gem-pill out">− ${esc(g.name)}</span>`).join('');
+    const gemsIn = (cmp.gems_in || []).map((g) => `<span class="gem-pill in">+ ${esc(g.name)}</span>`).join('');
+    const gemBlock = gemsOut || gemsIn
+      ? `<div class="ct-gems"><div class="ct-gems-side"><b>빠지는 젬</b><div>${gemsOut || '<span class="muted">없음</span>'}</div></div>
+         <div class="ct-gems-side"><b>들어오는 젬</b><div>${gemsIn || '<span class="muted">없음</span>'}</div></div></div>`
+      : '<div class="hint">주력 링크의 젬 구성이 같습니다.</div>';
+    const items = (cmp.items || []).length
+      ? `<table class="ct-cmp items"><thead><tr><th>부위</th><th>스타터</th><th>고점</th></tr></thead><tbody>
+          ${cmp.items.map((row) => `<tr><td>${esc(row.slot)}</td>
+            <td>${row.from ? esc(row.from) : '<span class="muted">비어 있음</span>'}</td>
+            <td class="gold">${row.to ? esc(row.to) : '<span class="muted">비어 있음</span>'}</td></tr>`).join('')}
+        </tbody></table>`
+      : '<div class="hint">장비 구성이 같습니다.</div>';
+    const keystones = ((cmp.keystones_in || []).length || (cmp.keystones_out || []).length)
+      ? `<div class="tag-row" style="margin-top:6px">
+          ${(cmp.keystones_out || []).map((k) => `<span class="gem-pill out">− ${esc(k)}</span>`).join('')}
+          ${(cmp.keystones_in || []).map((k) => `<span class="gem-pill in">+ ${esc(k)}</span>`).join('')}
+        </div>`
+      : '';
+    return `<div class="ct-sec"><div class="ct-sec-title">스타터 ↔ 고점 비교</div>
+      ${stats}${gemBlock}${items}${keystones}</div>`;
+  }
+
+  function ceilTradeHtml(payload) {
+    const trade = payload.trade || {};
+    const rows = (trade.items || []).filter((row) => row.url);
+    if (!rows.length) return '';
+    const extras = (trade.extras || []).filter((row) => row.url).slice(0, 8);
+    return `<div class="ct-sec"><div class="ct-sec-title">코어템 거래소 (${esc(trade.league || '')})</div>
+      <div class="ct-trade">${rows.map((row) => `
+        <a class="trade-badge" href="#" data-action="open-source" data-url="${esc(row.url)}" title="${esc(row.detail || row.name)} 검색">
+          ${esc(row.name)}${row.cost ? `<em>${esc(row.cost)}</em>` : ''}
+        </a>`).join('')}</div>
+      ${extras.length ? `<div class="ct-trade-sub">고점 PoB의 다른 고유 아이템</div>
+      <div class="ct-trade">${extras.map((row) => `
+        <a class="trade-badge ghost" href="#" data-action="open-source" data-url="${esc(row.url)}" title="${esc(row.name)} 검색">
+          ${esc(row.name)}
+        </a>`).join('')}</div>` : ''}
+      <div class="hint">누르면 한국 공식 거래소에서 그 아이템의 온라인 매물이 열립니다.</div>
+    </div>`;
+  }
+
+  function ceilFarmHtml(payload) {
+    const rm = payload.roadmap || {};
+    const farm = rm.farm || [];
+    const avoid = rm.avoid || [];
+    if (!farm.length && !avoid.length) return '';
+    return `<div class="ct-sec ct-farm">
+      ${farm.length ? `<div class="ct-farm-row ok"><b>잘 맞는 파밍</b>${farm.map((f) => `<span class="badge ok">${esc(f)}</span>`).join('')}</div>` : ''}
+      ${avoid.length ? `<div class="ct-farm-row bad"><b>피할 지도 모드</b>${avoid.map((f) => `<span class="badge bad">${esc(f)}</span>`).join('')}</div>` : ''}
+    </div>`;
+  }
+
+  function ceilStagesHtml(payload) {
+    const rm = payload.roadmap || {};
+    const stages = rm.stages || [];
+    if (!stages.length) return '';
+    const buildId = payload.build_id;
+    const done = ceilChecks(buildId);
+    return `<div class="ct-sec"><div class="ct-sec-title">단계별 로드맵</div>
+      <ol class="ct-timeline">${stages.map((stage) => {
+        const prog = ceilStageProgress(buildId, stage);
+        const checks = (stage.checks || []).map((text, i) => ceilCheckRow(buildId, `s${stage.no}c${i}`, text, done[`s${stage.no}c${i}`])).join('');
+        const conds = (stage.conditions || []).map((text, i) => ceilCheckRow(buildId, `s${stage.no}k${i}`, text, done[`s${stage.no}k${i}`])).join('');
+        const items = (stage.items || []).map((item, i) => ceilCheckRow(buildId, `s${stage.no}i${i}`, `${item.name}${item.cost ? ` · ${item.cost}` : ''}`, done[`s${stage.no}i${i}`])).join('');
+        const steps = (stage.steps || []).length
+          ? `<ol class="ct-steps">${stage.steps.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>` : '';
+        return `<li class="ct-stage">
+          <div class="ct-head">
+            <span class="ct-no">${stage.no}</span>
+            <b>${esc(stage.title)}</b>
+            <span class="pill gold">${esc(stage.budget || '')}</span>
+            ${prog ? `<span class="ct-prog"><i style="width:${prog.pct}%"></i><em>${prog.done}/${prog.total}</em></span>` : ''}
+          </div>
+          <p class="ct-goal">${esc(stage.goal || '')}</p>
+          ${checks ? `<div class="ct-list"><div class="ct-list-title">필수 하한선</div>${checks}</div>` : ''}
+          ${conds ? `<div class="ct-list"><div class="ct-list-title">전환 전 조건</div>${conds}</div>` : ''}
+          ${items ? `<div class="ct-list"><div class="ct-list-title">${stage.no === 2 ? '구매 우선순위 · 예상 자본' : '최종 업그레이드'}</div>${items}</div>` : ''}
+          ${steps}
+          ${stage.expect ? `<div class="ct-expect">목표: ${esc(stage.expect)}</div>` : ''}
+        </li>`;
+      }).join('')}</ol></div>`;
+  }
+
+  function ceilPitfallHtml(payload) {
+    const rows = (payload.roadmap || {}).pitfalls || [];
+    if (!rows.length) return '';
+    return `<div class="ct-sec ct-pitfall"><div class="ct-sec-title">전환 주의사항</div>
+      <ul>${rows.map((row) => `<li>${esc(row)}</li>`).join('')}</ul></div>`;
+  }
+
+  function ceilDetailHtml(payload) {
+    const buildId = payload.build_id;
+    const high = payload.ceiling || {};
+    const prog = ceilProgress(buildId, payload.roadmap || {});
+    return `<div class="ct-top">
+        <div class="ct-progress">
+          <div class="ct-progress-bar"><i style="width:${prog.pct}%"></i></div>
+          <span>전환 준비 <b>${prog.pct}%</b> · ${prog.done}/${prog.total}</span>
+        </div>
+        <div class="ct-top-actions">
+          ${high.available ? `<button class="btn small primary" data-action="ceil-guide" data-id="${esc(buildId)}">${icon('i-book', 13)} 고점 PoB 가이드 보기</button>
+          <button class="btn small" data-action="ceil-copy" data-id="${esc(buildId)}">${icon('i-copy', 13)} 고점 PoB 코드 복사</button>` : ''}
+        </div>
+      </div>
+      ${high.available ? `<div class="ct-ceil-note"><b>고점 PoB</b> ${esc(high.label || '')}
+        <span class="pill">${esc(high.kind_label || '')}</span>
+        ${high.level ? `<span class="pill">${high.level}레벨</span>` : ''}
+        ${high.set_title ? `<span class="muted">세트: ${esc(high.set_title)}</span>` : ''}
+        ${high.computed ? '<span class="pill gold">PoB 계산</span>' : ''}
+        <div class="hint">${esc(high.note || '')}</div></div>` : ''}
+      ${ceilStagesHtml(payload)}
+      ${ceilPitfallHtml(payload)}
+      ${ceilFarmHtml(payload)}
+      ${ceilCompareHtml(payload)}
+      ${ceilTradeHtml(payload)}`;
+  }
+
+  async function loadCeilDetail(buildId, slot) {
+    if (S.ceil[buildId]) {
+      slot.innerHTML = ceilDetailHtml(S.ceil[buildId]);
+      return;
+    }
+    slot.innerHTML = '<div class="loading-note"><span class="spinner"></span> 고점 로드맵·비교를 불러오는 중…</div>';
+    try {
+      const data = await api(`/api/ceiling?build_id=${encodeURIComponent(buildId)}`);
+      S.ceil[buildId] = data.ceiling;
+      slot.innerHTML = ceilDetailHtml(data.ceiling);
+    } catch (err) {
+      slot.innerHTML = `<div class="hint">${esc(err.message)}</div>`;
+    }
+  }
+
+  function refreshCeilProgress(card) {
+    const buildId = card.dataset.build;
+    const payload = S.ceil[buildId];
+    if (!payload) return;
+    const prog = ceilProgress(buildId, payload.roadmap || {});
+    const bar = card.querySelector('.ct-progress-bar i');
+    const label = card.querySelector('.ct-progress span');
+    if (bar) bar.style.width = `${prog.pct}%`;
+    if (label) label.innerHTML = `전환 준비 <b>${prog.pct}%</b> · ${prog.done}/${prog.total}`;
+    (payload.roadmap.stages || []).forEach((stage) => {
+      const el = card.querySelector(`.ct-stage:nth-child(${stage.no}) .ct-prog`);
+      const p = ceilStageProgress(buildId, stage);
+      if (el && p) {
+        el.innerHTML = `<i style="width:${p.pct}%"></i><em>${p.done}/${p.total}</em>`;
+      }
+    });
+  }
+
+  async function openCeilGuide(buildId) {
+    S.guide.variant = 'high';
+    await selectGuide(buildId, 'high');
+  }
+
+  async function copyCeilCode(buildId) {
+    try {
+      const data = await api(`/api/guide/code?build_id=${encodeURIComponent(buildId)}&variant=high`);
+      await copyText(data.code, '고점 PoB 코드를');
+    } catch (err) {
+      toast(err.message, 'error');
+    }
   }
 
   function presetRows() {
@@ -598,15 +865,21 @@
         const budgetBit = isCeiling && plan.budget ? `<span>예상 자본 ${esc(plan.budget)}</span>` : '';
         const flow = isCeiling ? ceilFlowHtml(entry.name, plan) : '';
         const detail = isCeiling && plan.target
-          ? `<button class="ceil-toggle" data-action="toggle-ceil" aria-expanded="false">고점 상세 ${icon('i-chevron', 13)}</button>
-             <div class="ceil-detail" hidden data-action="ceiling-hold">${ceilDetailRows(plan)}</div>`
+          ? `<div class="ceil-detail-wrap">
+               <button class="ceil-toggle" data-action="toggle-ceil" aria-expanded="false">고점 상세 ${icon('i-chevron', 13)}</button>
+               <button class="ceil-quick" data-action="ceil-guide" data-id="${esc(entry.id)}" title="고점 PoB 가이드 열기">${icon('i-book', 13)} 고점 가이드</button>
+             </div>
+             <div class="ceil-detail" hidden data-action="ceiling-hold" data-build="${esc(entry.id)}">
+               <div class="ceil-detail-plan">${ceilDetailRows(plan, true)}</div>
+               <div class="ceil-slot" data-ceil-slot></div>
+             </div>`
           : '';
         const hint = !isCeiling && plan.target
           ? `<div class="rec-ceil-hint" title="전환 시점·코어템·자본은 「고점·전환」 탭에서">고점 → ${esc(plan.target)}</div>`
           : '';
         const mode = isCeiling && plan.target ? ceilModeBadge(plan) : '';
         return `
-          <article class="rec-card${isCeiling ? ' ceil-card' : ''}" data-action="open-guide" data-id="${esc(entry.id)}" title="가이드 열기">
+          <article class="rec-card${isCeiling ? ' ceil-card' : ''}" data-action="open-guide" data-id="${esc(entry.id)}" data-build="${esc(entry.id)}" title="가이드 열기">
             <span class="rec-rank">#${i + 1}</span>
             <div class="rec-gauge" style="--p:${pct}"><b>${S.preset === 'ease' ? Number(score).toFixed(0) : Number(score).toFixed(2)}</b></div>
             <div class="rec-body">
@@ -885,8 +1158,9 @@
       .join('');
   }
 
-  async function selectGuide(id) {
+  async function selectGuide(id, variant) {
     S.guide.id = id;
+    S.guide.variant = variant === 'high' ? 'high' : 'starter';
     S.guide.stage = null;
     S.guide.itemSet = null;
     renderGuideList();
@@ -894,13 +1168,27 @@
     const host = $('#guide-main');
     host.innerHTML = `<div class="inspector-inner"><div class="loading-note"><span class="spinner"></span> ${esc(
       (S.builds.find((b) => b.id === id) || {}).name || '빌드'
-    )} 가이드를 만드는 중…</div></div>`;
+    )} ${S.guide.variant === 'high' ? '고점 ' : ''}가이드를 만드는 중…</div></div>`;
     try {
-      const data = await api(`/api/guide?build_id=${encodeURIComponent(id)}`);
+      const q = S.guide.variant === 'high' ? '&variant=high' : '';
+      const data = await api(`/api/guide?build_id=${encodeURIComponent(id)}${q}`);
       S.guide.data = data.guide;
       const stages = S.guide.data.stages || [];
-      S.guide.stage = stages.length ? stages[0].key : 'basic';
-      S.guide.itemSet = preferredItemSet().id || null;
+      let stageKey = stages.length ? stages[0].key : 'basic';
+      if (S.guide.variant === 'high') {
+        // 고점 PoB 는 제작자가 지정한 엔드게임 스킬 세트가 활성 상태다 — 그 세트가 속한 단계를 먼저 연다.
+        const activeSkill = (S.guide.data.skill_sets || []).find((set) => set.active);
+        const hit = activeSkill && stages.find((st) => (st.sets || []).some((set) => set.id === activeSkill.id));
+        if (hit) stageKey = hit.key;
+      }
+      S.guide.stage = stageKey;
+      if (S.guide.variant === 'high') {
+        // 고점 가이드는 활성 장비 세트(제작자가 지정한 엔드게임 세트)를 먼저 보여 준다.
+        const activeSet = (S.guide.data.item_sets || []).find((s) => s.active);
+        S.guide.itemSet = (activeSet && activeSet.id) || null;
+      } else {
+        S.guide.itemSet = preferredItemSet().id || null;
+      }
       renderGuide();
       $('#guide-summary').textContent =
         `${S.guide.data.game_label} · 스킬 세트 ${S.guide.data.skill_sets.length} · 장비 세트 ${S.guide.data.item_sets.length}`;
@@ -1051,6 +1339,23 @@
         ).join('')}${(fit.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`
       : '';
 
+    const isHigh = g.variant === 'high';
+    const highInfo = g.ceiling || {};
+    const highBanner = isHigh
+      ? `<div class="guide-high-banner">
+          <div class="ghb-top">
+            <span class="pill gold">고점 PoB</span>
+            <b>${esc(highInfo.label || '')}</b>
+            ${highInfo.kind_label ? `<span class="pill">${esc(highInfo.kind_label)}</span>` : ''}
+            ${highInfo.level ? `<span class="pill">${highInfo.level}레벨</span>` : ''}
+          </div>
+          <div class="ghb-note">${esc(highInfo.note || '')}</div>
+          ${g.stats_note ? `<div class="hint">${esc(g.stats_note)}</div>` : ''}
+          <div class="ghb-actions">
+            <button class="btn small ghost" data-action="guide-variant" data-variant="starter">${icon('i-chevron', 13)} 스타터 구성으로</button>
+          </div>
+        </div>`
+      : '';
     const plan = planForBuild(g.build_id);
     const planHtml = plan && plan.target
       ? `<details class="guide-plan">
@@ -1066,9 +1371,10 @@
 
     host.innerHTML = `
       <div class="guide-hero">
+        ${highBanner}
         <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
           <div>
-            <div class="guide-title">${esc(g.name)}</div>
+            <div class="guide-title">${esc(g.name)}${isHigh ? ' <span class="pill gold">고점 구성</span>' : ''}</div>
             <div class="guide-sub">${esc([g.game_label, g.headline, g.kind, g.origin].filter(Boolean).join(' · '))}</div>
             <div class="guide-sub" style="margin-top:4px">PoB 코드 ${num(g.pob_code_length)}자${g.source ? ` · <a href="#" data-action="open-source" data-url="${esc(g.source)}">pobb.in 원본</a>` : ''}</div>
           </div>
@@ -1266,8 +1572,9 @@
 
   async function copyGuideCode(buildId) {
     try {
-      const data = await api(`/api/guide/code?build_id=${encodeURIComponent(buildId)}`);
-      await copyText(data.code, 'PoB 코드를');
+      const q = S.guide.variant === 'high' ? '&variant=high' : '';
+      const data = await api(`/api/guide/code?build_id=${encodeURIComponent(buildId)}${q}`);
+      await copyText(data.code, S.guide.variant === 'high' ? '고점 PoB 코드를' : 'PoB 코드를');
     } catch (err) {
       toast(err.message, 'error');
     }
@@ -1283,16 +1590,17 @@
   }
 
   async function openGuideBrowser(buildId) {
+    const variant = S.guide.variant === 'high' ? 'high' : '';
     try {
       if (window.pywebview && window.pywebview.api && window.pywebview.api.open_guide) {
-        const res = await window.pywebview.api.open_guide(buildId);
+        const res = await window.pywebview.api.open_guide(buildId, variant);
         if (res && res.ok) {
           toast(`브라우저로 열었습니다: ${res.path}`, 'ok');
           return;
         }
         if (res && res.error) toast(res.error, 'error');
       }
-      const data = await api('/api/guide/open', { build_id: buildId });
+      const data = await api('/api/guide/open', { build_id: buildId, variant });
       toast(`브라우저로 열었습니다: ${data.path}`, 'ok');
     } catch (err) {
       toast(err.message, 'error');
@@ -1632,9 +1940,44 @@
         if (!panel) return;
         const open = panel.hidden;
         panel.hidden = !open;
-        el.setAttribute('aria-expanded', open ? 'true' : 'false');
-        el.classList.toggle('open', open);
+        const toggle = card.querySelector('.ceil-toggle');
+        if (toggle) {
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.classList.toggle('open', open);
+        }
         card.classList.toggle('open', open);
+        if (open) {
+          const slot = panel.querySelector('[data-ceil-slot]');
+          if (slot) loadCeilDetail(panel.dataset.build || card.dataset.build, slot);
+        }
+        return;
+      }
+      if (act === 'ceil-guide') {
+        e.preventDefault();
+        e.stopPropagation();
+        openCeilGuide(el.dataset.id);
+        return;
+      }
+      if (act === 'ceil-copy') {
+        e.preventDefault();
+        e.stopPropagation();
+        copyCeilCode(el.dataset.id);
+        return;
+      }
+      if (act === 'ceil-check') {
+        e.stopPropagation();
+        const buildId = el.dataset.build;
+        const on = el.checked;
+        ceilSaveCheck(buildId, el.dataset.key, on);
+        const label = el.closest('.ct-check');
+        if (label) label.classList.toggle('on', on);
+        const card = el.closest('.rec-card');
+        if (card) refreshCeilProgress(card);
+        return;
+      }
+      if (act === 'guide-variant') {
+        e.preventDefault();
+        selectGuide(S.guide.id, el.dataset.variant || 'starter');
         return;
       }
       if (act === 'ceiling-hold') {

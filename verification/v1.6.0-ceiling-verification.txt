@@ -1,0 +1,57 @@
+========================================================================================
+ PoE 패치노트 스타터 검증기 v1.6.0 — 고점 PoB · 전환 로드맵 검증
+========================================================================================
+내장 빌드 36개 전부에 고점 PoB 가 붙었습니다(누락 0).
+  · 제작자 PoB 내 엔드게임 세트 활성화(internal): 15개
+  · 목표 빌드의 고점 PoB(cross): 6개
+  · 제작자 최종 구성(same): 15개
+
+[고점 PoB 파싱 검증]  build_id / 방식 / 레벨 / 활성 장비 세트 / 아이템수·젬수 / 저장수치 일치
+  rf-chieftain-current                       cross    L100  Lvl 100 Cogwork Ring             장비 15 · 젬  93 · PoB계산
+  rf-chieftain-330                           cross    L100  Lvl 100 Cogwork Ring             장비 15 · 젬  93 · PoB계산
+  rf-chieftain-pohx                          internal L100  Lvl 100 Cogwork Ring             장비 15 · 젬  93 · PoB계산
+  poison-holy-relic-necro                    cross    L93   (기본 세트)                          장비 16 · 젬  21 · PoB계산
+  dominating-blow-guardian                   internal L95   Endgame 1h/Shield                장비 16 · 젬 258 · PoB계산
+  tornado-inquisitor                         internal L94   Endgame                          장비 15 · 젬 131 · PoB에서 계산
+  eviscerate-elementalist                    internal L100  endgame eviscerate               장비 17 · 젬 153 · 저장값
+  static-strike-guardian                     internal L100  Midgame to Endgame               장비 14 · 젬 152 · PoB에서 계산
+  poison-concoction-pathfinder               cross    L85   block                            장비 17 · 젬  24 · PoB계산
+  bladefall-impaling-pathfinder              same     L85   block                            장비 17 · 젬  24 · 저장값
+  cold-dot-spellslinger-elementalist         internal L95   Level 95                         장비 13 · 젬 127 · PoB에서 계산
+  stormburst-totem-hierophant                internal L93   Day 4 (bossing)                  장비 15 · 젬 215 · PoB에서 계산
+  incinerate-venting-elementalist            internal L99   4. IoV Crit Endgame              장비 12 · 젬 126 · 저장값
+  animate-weapon-ranged-necromancer          cross    L93   (기본 세트)                          장비 16 · 젬  21 · 저장값
+  generals-cry-lacerate-champion             same     L100  (기본 세트)                          장비 14 · 젬  23 · 저장값
+  static-strike-slayer                       same     L100  (기본 세트)                          장비 14 · 젬  24 · 저장값
+  smite-armor-stacker-luminary               same     L86   lv 67+                           장비 15 · 젬  64 · 저장값
+  arc-crab-totems-reliquarian                same     L67   (기본 세트)                          장비 18 · 젬  15 · 저장값
+  explosive-arrow-ballista-hierophant        internal L78   MAXED                            장비 15 · 젬  90 · PoB에서 계산
+  boneshatter-juggernaut                     internal L99   Endgame                          장비 14 · 젬 120 · PoB에서 계산
+  luminary-merc-aurabit                      internal L100  Aurabot Endgame Part 4           장비 15 · 젬 277 · 저장값
+  coc-forbidden-rite-assassin                same     L93   (기본 세트)                          장비 16 · 젬  21 · 저장값
+  impending-doom-elementalist                same     L97   (기본 세트)                          장비 19 · 젬  26 · 저장값
+  dual-strike-gladiator                      same     L98   (기본 세트)                          장비 20 · 젬  21 · 저장값
+  poe2-spark-stormweaver                     same     L98   (기본 세트)                          장비 14 · 젬  55 · 저장값
+  poe2-permafrost-witchhunter                internal L90   Red Maps/Current Gear            장비 15 · 젬 122 · 저장값
+  poe2-explosive-grenade-witchhunter         same     L94   Default                          장비 14 · 젬  47 · 저장값
+  poe2-martial-artist-monk                   internal L62   Endgame Crit Swap                장비 14 · 젬  83 · PoB에서 계산
+  poe2-falling-thunder-monk                  same     L95   Default                          장비 15 · 젬  59 · 저장값
+  poe2-ice-strike-amazon                     internal L95   Default                          장비 12 · 젬 150 · 저장값
+  poe2-chaos-flicker-chayula                 same     L96   Default                          장비 16 · 젬  83 · 저장값
+  poe2-pathfinder-spark                      same     L96   Default                          장비 14 · 젬  37 · 저장값
+  poe2-twister-gemling                       cross    L95   Default                          장비 13 · 젬  23 · 저장값
+  poe2-gemling-twister                       same     L95   Default                          장비 13 · 젬  23 · 저장값
+  poe2-minion-infernalist                    internal L90   Lvl 90                           장비 15 · 젬 386 · 저장값
+  poe2-lightning-spear-tactician             same     L97   (기본 세트)                          장비 10 · 젬  15 · 저장값
+
+[PoB 다시 계산한 수치] (스타터 → 고점)
+  rf-chieftain-current                   DPS      243,074 →   21,756,176 · EHP   122,466 →   182,954 · 생명력 6868 → 7333
+  rf-chieftain-330                       DPS       91,210 →   21,756,176 · EHP    62,651 →   182,954 · 생명력 6811 → 7333
+  rf-chieftain-pohx                      DPS    2,885,943 →   21,756,176 · EHP    82,173 →   182,954 · 생명력 6435 → 7333
+  poison-holy-relic-necro                DPS            0 →    7,694,597 · EHP    84,330 →    12,174 · 생명력 5538 → 1
+  dominating-blow-guardian               DPS    7,852,041 →   10,882,344 · EHP   202,151 →   369,317 · 생명력 4175 → 1
+  poison-concoction-pathfinder           DPS          246 →   15,685,467 · EHP     1,594 →    46,828 · 생명력 1792 → 3938
+
+[전환 로드맵] 3단계·구매 우선순위·전환 조건·함정·파밍/금지 모드 — 36개 빌드
+  · 각 빌드: 1단계 필수 하한선 / 2단계 전환 조건·구매 순서·작업 순서 / 3단계 최종 업그레이드
+  · 거래소 링크: https://poe.kakaogames.com/trade/search/<리그>?q=… (PoE2는 /trade2/search/)

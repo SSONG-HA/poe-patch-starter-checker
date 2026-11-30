@@ -1,5 +1,9 @@
 # 검증 기록 — v1.1.0 (2026-11-27)
 
+> **최신 기록(v1.6.0, 2026-11-30)**: `v1.6.0-korean-verification.txt`·`.json`(한국어화 24,835줄 100.00%),
+> `v1.6.0-ceiling-verification.txt`(고점 PoB 36개 · 활성 세트 · PoB 계산 수치), `v1.5.3-ceiling-verification.txt`.
+> 화면 캡처는 `downloads/poe-patch-starter-checker-v1.6.0-검증/`.
+
 모든 결과는 실제 실행 출력이다. 요약본은 `v1.1.0-live-verification.txt` / `.json` 에 있다.
 
 ## 1. 공식 패치노트 자동 수집 (실제 네트워크)

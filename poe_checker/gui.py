@@ -257,9 +257,9 @@ class NativeApi:
         except Exception as exc:  # noqa: BLE001
             return {"error": f"브라우저를 열지 못했습니다: {exc}"}
 
-    def open_guide(self, build_id: str) -> dict:
+    def open_guide(self, build_id: str, variant: str = "") -> dict:
         try:
-            path = self._state.export_guide_html(build_id)
+            path = self._state.export_guide_html(build_id, variant)
         except webapp.ApiError as exc:
             return {"error": str(exc)}
         try:

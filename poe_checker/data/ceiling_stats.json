@@ -1,0 +1,199 @@
+{
+ "schema": 1,
+ "source": "Path of Building (PoE1, 3.30 트리 데이터)로 다시 계산 — 제작자 저장 수치와 대조",
+ "note": "스타터 구성과 고점 구성의 PoB XML 을 그대로 PoB 에 넣어 계산한 값. 앱은 실행 중에 계산하지 않고 이 파일을 읽는다.",
+ "builds": {
+  "rf-chieftain-current": {
+   "verified": true,
+   "stored_dps": 238676.93,
+   "starter": {
+    "dps": 243074.2,
+    "combined": 74951.4,
+    "dot": 74951.4,
+    "ehp": 122466.5,
+    "life": 6868.0,
+    "es": 99.0,
+    "armour": 11544.0,
+    "fire": 90.0,
+    "cold": 90.0,
+    "light": 90.0,
+    "chaos": 77.0,
+    "level": 95.0
+   },
+   "high": {
+    "dps": 21756175.5,
+    "combined": 367542.0,
+    "dot": 367542.0,
+    "ehp": 182954.1,
+    "life": 7333.0,
+    "es": 70.0,
+    "armour": 8533.0,
+    "fire": 90.0,
+    "cold": 90.0,
+    "light": 90.0,
+    "chaos": 75.0,
+    "level": 100.0
+   }
+  },
+  "rf-chieftain-330": {
+   "verified": true,
+   "stored_dps": 90529.23,
+   "starter": {
+    "dps": 0.0,
+    "combined": 91209.9,
+    "dot": 91209.9,
+    "ehp": 62651.1,
+    "life": 6811.0,
+    "es": 99.0,
+    "armour": 5629.0,
+    "fire": 90.0,
+    "cold": 90.0,
+    "light": 90.0,
+    "chaos": 55.0,
+    "level": 95.0
+   },
+   "high": {
+    "dps": 21756175.5,
+    "combined": 367542.0,
+    "dot": 367542.0,
+    "ehp": 182954.1,
+    "life": 7333.0,
+    "es": 70.0,
+    "armour": 8533.0,
+    "fire": 90.0,
+    "cold": 90.0,
+    "light": 90.0,
+    "chaos": 75.0,
+    "level": 100.0
+   }
+  },
+  "rf-chieftain-pohx": {
+   "verified": true,
+   "stored_dps": 2885942.74,
+   "starter": {
+    "dps": 2885942.7,
+    "combined": 346025.9,
+    "dot": 346025.9,
+    "ehp": 82173.4,
+    "life": 6435.0,
+    "es": 83.0,
+    "armour": 4180.0,
+    "fire": 90.0,
+    "cold": 90.0,
+    "light": 90.0,
+    "chaos": 71.0,
+    "level": 90.0
+   },
+   "high": {
+    "dps": 21756175.5,
+    "combined": 367542.0,
+    "dot": 367542.0,
+    "ehp": 182954.1,
+    "life": 7333.0,
+    "es": 70.0,
+    "armour": 8533.0,
+    "fire": 90.0,
+    "cold": 90.0,
+    "light": 90.0,
+    "chaos": 75.0,
+    "level": 100.0
+   }
+  },
+  "poison-holy-relic-necro": {
+   "verified": true,
+   "stored_dps": 0.0,
+   "starter": {
+    "dps": 0.0,
+    "combined": 0.0,
+    "dot": 0.0,
+    "ehp": 84330.5,
+    "life": 5538.0,
+    "es": 428.0,
+    "armour": 6000.0,
+    "fire": 79.0,
+    "cold": 79.0,
+    "light": 78.0,
+    "chaos": 50.0,
+    "level": 98.0
+   },
+   "high": {
+    "dps": 0.0,
+    "combined": 7694596.6,
+    "dot": 0.0,
+    "ehp": 12174.2,
+    "life": 1.0,
+    "es": 3380.0,
+    "armour": 5584.0,
+    "fire": -3.0,
+    "cold": 25.0,
+    "light": -5.0,
+    "chaos": -60.0,
+    "level": 93.0
+   }
+  },
+  "dominating-blow-guardian": {
+   "verified": true,
+   "stored_dps": 7851876.7,
+   "starter": {
+    "dps": 0.0,
+    "combined": 7852040.6,
+    "dot": 41438.8,
+    "ehp": 202151.1,
+    "life": 4175.0,
+    "es": 2283.0,
+    "armour": 10777.0,
+    "fire": 76.0,
+    "cold": 75.0,
+    "light": 75.0,
+    "chaos": 75.0,
+    "level": 95.0
+   },
+   "high": {
+    "dps": 0.0,
+    "combined": 10882344.2,
+    "dot": 91539.2,
+    "ehp": 369316.8,
+    "life": 1.0,
+    "es": 7964.0,
+    "armour": 15583.0,
+    "fire": 75.0,
+    "cold": 75.0,
+    "light": 75.0,
+    "chaos": -86.0,
+    "level": 99.0
+   }
+  },
+  "poison-concoction-pathfinder": {
+   "verified": true,
+   "stored_dps": 246.04,
+   "starter": {
+    "dps": 0.0,
+    "combined": 246.0,
+    "dot": 134.0,
+    "ehp": 1594.2,
+    "life": 1792.0,
+    "es": 0.0,
+    "armour": 0.0,
+    "fire": -60.0,
+    "cold": -60.0,
+    "light": -60.0,
+    "chaos": -50.0,
+    "level": 70.0
+   },
+   "high": {
+    "dps": 15685466.7,
+    "combined": 2240781.0,
+    "dot": 2234031.0,
+    "ehp": 46828.2,
+    "life": 3938.0,
+    "es": 396.0,
+    "armour": 250.0,
+    "fire": 79.0,
+    "cold": 76.0,
+    "light": 79.0,
+    "chaos": 79.0,
+    "level": 85.0
+   }
+  }
+ }
+}
