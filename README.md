@@ -361,7 +361,7 @@ python -m pytest -q      # 258 tests
 * `tests/fixtures/patch_notes_poe2_055h.txt` — 실제 PoE2 `0.5.5h Patch Notes` 본문 픽스처.
 * `tests/fixtures/news_rss_poe1.xml`, `forum_patch_notes_poe1.html`, `forum_patch_notes_poe2.html` —
   실제 응답을 3건으로 줄인 목록 픽스처(오프라인/CI 테스트).
-* `pyproject.toml`·`__version__` = **1.6.0**, `pytest -q` **258 tests** (41개는 웹 API 테스트, 13개는 한국어화 테스트, 12개는 「고점·전환」 플랜, 22개는 고점 PoB·로드맵·거래소, 17개는 시작 경로), `sys.stdout=None` 스모크 통과.
+* `pyproject.toml`·`__version__` = **1.6.0**, `pytest -q` **258 tests** (41개는 웹 API 테스트, 13개는 한국어화 테스트, 12개는 「고점·전환」 플랜, 24개는 고점 PoB·로드맵·거래소, 17개는 시작 경로), `sys.stdout=None` 스모크 통과.
 * 실제 네트워크 실행 결과는 `verification/v1.1.0-live-verification.txt`(와 `.json`)에 있다.
   * 2026-11-27 16:45 KST 기준 목록: **PoE1 59건 · PoE2 30건**, 실패한 출처 없음.
   * PoE1 최신 `3.30.0d Hotfix 3`: 항목 0개(핫픽스 문장) → ⚠ 경고와 함께 빌드 24개 전부 🟢.
@@ -543,7 +543,7 @@ PoB(3.30 트리 데이터)에 스타터 XML 과 고점 XML 을 그대로 넣어 
 
 ### 15.5 검증
 
-* `pytest -q` **258 tests** (고점 PoB·로드맵·거래소 링크 22개 추가)
+* `pytest -q` **258 tests** (고점 PoB·로드맵·거래소 링크 24개 추가)
 * `python tools/verify_kr.py` — 고점 PoB 텍스트·로드맵 문구까지 포함해 **24,835줄 100.00%**(영문 잔여 0줄)
 * `python main.py --smoke` 통과
 * `verification/v1.6.0-ceiling-verification.txt` — 36개 빌드의 고점 방식·활성 세트·장비/젬 수·수치 출처
