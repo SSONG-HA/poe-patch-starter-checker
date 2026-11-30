@@ -328,17 +328,23 @@ def _run_native_window(url: str, state: webapp.AppState, *, ready_timeout: float
 
         def _watch() -> None:
             """대시보드가 실제로 떠야 정상. 안 뜨면 창을 버리고 브라우저로 간다."""
-            if state.page_event.wait(ready_timeout):
-                outcome["ready"] = True
-                startup.LOG.write("전용 창 정상")
-                if close_after_ready is not None:
-                    time.sleep(close_after_ready)
-                    startup.LOG.write("전용 창 스모크 종료")
-                    try:
-                        window.destroy()
-                    except Exception:  # noqa: BLE001
-                        pass
-                return
+            deadline = time.monotonic() + ready_timeout
+            while time.monotonic() < deadline:
+                if state.page_event.wait(0.25):
+                    outcome["ready"] = True
+                    startup.LOG.write("전용 창 정상")
+                    if close_after_ready is not None:
+                        time.sleep(close_after_ready)
+                        startup.LOG.write("전용 창 스모크 종료")
+                        try:
+                            window.destroy()
+                        except Exception:  # noqa: BLE001
+                            pass
+                    return
+                if outcome.get("closed"):   # 창이 이미 끝났다(사용자가 닫음·초기화 실패)
+                    if not outcome["ready"]:
+                        startup.LOG.write("대시보드 요청 없이 창이 끝났습니다")
+                    return
             startup.LOG.write(
                 "전용 창이 대시보드를 받아가지 못했습니다 — 브라우저로 전환",
                 timeout=ready_timeout,
@@ -360,10 +366,14 @@ def _run_native_window(url: str, state: webapp.AppState, *, ready_timeout: float
 
         threading.Thread(target=_watch, name="poe-watch", daemon=True).start()
         startup.LOG.write("전용 창 시작", private_mode=True)
-        webview.start(debug=_debug_enabled(), private_mode=True)
+        try:
+            webview.start(debug=_debug_enabled(), private_mode=True)
+        finally:
+            outcome["closed"] = True
         startup.LOG.write("전용 창 종료", ready=outcome["ready"], fallback=outcome["fallback"])
         return outcome["ready"] and not outcome["fallback"]
     except Exception:  # noqa: BLE001 - WebView2 런타임 없음 등
+        outcome["closed"] = True
         startup.LOG.exception("전용 창을 열지 못했습니다")
         traceback.print_exc()
         return False
