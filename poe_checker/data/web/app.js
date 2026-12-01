@@ -62,6 +62,7 @@
     guide: { id: null, data: null, stage: null, itemSet: null, q: '', variant: 'starter' },
     season: { id: '', current: '', list: [], data: null, archived: false, loaded: false },
     ai: { settings: null, buildId: null, data: null, loading: false },
+    google: null,          // /api/google 연결 상태(v2.1.0)
     ceil: {},              // build_id → /api/ceiling 페이로드
     ceilOpen: {},          // 펼친 카드
     buffs: { min: 3, top: 15, kind: '', selected: 0 },
@@ -176,11 +177,11 @@
     }
   }
 
-  function openModal({ title, body, footer = '', small = false }) {
+  function openModal({ title, body, footer = '', small = false, wide = false }) {
     const root = $('#modal-root');
     root.innerHTML = `
       <div class="modal-backdrop">
-        <div class="modal ${small ? 'small' : ''}" role="dialog" aria-modal="true">
+        <div class="modal ${small ? 'small' : ''}${wide ? ' wide' : ''}" role="dialog" aria-modal="true">
           <div class="modal-head">
             <h3>${esc(title)}</h3>
             <button class="btn ghost icon x" data-action="close-modal" title="닫기">${icon('i-close')}</button>
@@ -1853,9 +1854,11 @@
     return `저장된 키: ${settings.key_hint || '••••'} · 이 PC에만 저장되어 있습니다.`;
   }
 
-  function openSettings(prefillMessage) {
+  async function openSettings(prefillMessage) {
+    if (!S.google) await refreshGoogle();
     const settings = S.ai.settings || {};
     const models = settings.models && settings.models.length ? settings.models : ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3-flash-preview'];
+    const google = S.google || null;
     const body = `<div class="settings-form">
       <div>
         <label for="gemini-key">Gemini API 키</label>
@@ -1879,13 +1882,162 @@
         가이드를 만들 때 PoB 파싱 정보(전직·젬 링크·장비·스탯)와 시즌 정보가 제미나이로 전송되며, 결과는 이 PC에 캐시됩니다.
         키는 화면으로 다시 보여 주지 않습니다.
       </div>
+      ${googlePanelHtml(google, prefillMessage)}
     </div>`;
     openModal({
-      title: '설정 · 제미나이 AI 가이드',
+      title: '설정 · 제미나이 AI 가이드 · Google Drive',
       body,
       footer: `<button class="btn ghost" data-action="close-modal">닫기</button>
                <button class="btn primary" data-action="settings-save">저장</button>`,
     });
+  }
+
+  // ------------------------------------------------- Google Drive (v2.1.0)
+  function googleChip(google) {
+    if (!google) return '<span class="chip">상태 확인 안 됨</span>';
+    if (google.connected) return `<span class="chip green">연결됨${google.email ? ` · ${esc(google.email)}` : ''}</span>`;
+    if (google.configured) return '<span class="chip">클라이언트 준비됨 · 계정 미연결</span>';
+    return '<span class="chip">미설정</span>';
+  }
+
+  function googlePanelHtml(google, prefillMessage = '') {
+    const steps = (google && google.help) || [
+      '① console.cloud.google.com → 새 프로젝트',
+      '② 「API 및 서비스」 → 라이브러리 → Google Drive API 사용 설정',
+      '③ OAuth 동의 화면 → 외부 → 테스트 사용자에 본인 Gmail 추가',
+      '④ 사용자 인증 정보 → OAuth 클라이언트 ID → 애플리케이션 유형 데스크톱 앱',
+      '⑤ JSON 다운로드 → 아래에서 불러오기',
+    ];
+    return `<div class="gd-panel">
+      <div class="gd-head">
+        <span class="gd-title">${icon('i-folder', 13)} Google Drive · Docs로 추가</span>
+        ${googleChip(google)}
+      </div>
+      <div class="hint-line">AI 가이드를 Google Docs 문서로 만들어 드라이브에 저장합니다. 연결은 이 PC에서 한 번만 하면 됩니다.</div>
+      <ol class="gd-steps">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="settings-row">
+        <input type="file" id="gd-file" accept=".json,application/json" hidden>
+        <button class="btn" data-action="gd-pick-file">client_secret.json 불러오기</button>
+        <span class="settings-status" id="gd-status">${prefillMessage ? esc(prefillMessage) : (google && google.client_hint ? `등록된 클라이언트 ${esc(google.client_hint)}` : '')}</span>
+      </div>
+      <details class="gd-manual">
+        <summary>또는 Client ID / 보안 비밀번호 직접 입력</summary>
+        <div class="settings-row"><input id="gd-client-id" placeholder="…apps.googleusercontent.com" autocomplete="off" spellcheck="false"></div>
+        <div class="settings-row"><input id="gd-secret" type="password" placeholder="클라이언트 보안 비밀번호" autocomplete="off"><button class="btn small" data-action="gd-save-client">저장</button></div>
+      </details>
+      <div class="settings-row">
+        <button class="btn primary" data-action="gd-connect">Google 계정 연결</button>
+        <button class="btn ghost" data-action="gd-disconnect">연결 해제</button>
+      </div>
+      <div class="hint-line">연결 파일: <code>${esc((google && google.token_path) || 'google_token.json')}</code> · 권한은 <code>drive.file</code>(이 앱이 만든 파일만)만 받습니다.
+      OAuth 클라이언트·토큰은 이 PC에만 저장하고 소스·<code>.exe</code>에는 넣지 않습니다.</div>
+    </div>`;
+  }
+
+  async function refreshGoogle() {
+    try {
+      const data = await api('/api/google');
+      S.google = data.google || null;
+    } catch (err) { /* 상태를 못 읽어도 설정 화면은 열린다 */ }
+    return S.google;
+  }
+
+  async function saveGoogleClient(payload) {
+    const status = $('#gd-status');
+    busy(true, 'Google 클라이언트 저장 중…');
+    if (status) { status.className = 'settings-status'; status.textContent = '저장 중…'; }
+    try {
+      const data = await api('/api/google/client', payload);
+      S.google = data.google;
+      toast('OAuth 클라이언트를 저장했습니다. 이제 「Google 계정 연결」을 눌러 주세요.', 'ok');
+      openSettings();
+    } catch (err) {
+      if (status) { status.className = 'settings-status err'; status.textContent = err.message; }
+      toast(err.message, 'error');
+    } finally {
+      busy(false);
+    }
+  }
+
+  async function connectGoogle() {
+    const status = $('#gd-status');
+    busy(true, '브라우저에서 Google 승인을 기다리는 중…');
+    if (status) { status.className = 'settings-status'; status.textContent = '브라우저 창에서 Google 계정으로 승인해 주세요…'; }
+    try {
+      const data = await api('/api/google/connect', {});
+      S.google = data.google;
+      toast(data.google && data.google.email ? `Google 계정 연결됨 · ${data.google.email}` : 'Google 계정을 연결했습니다.', 'ok');
+      openSettings();
+    } catch (err) {
+      if (status) { status.className = 'settings-status err'; status.textContent = err.message; }
+      toast(err.message, 'error', 8000);
+    } finally {
+      busy(false);
+    }
+  }
+
+  async function disconnectGoogle() {
+    busy(true, 'Google 연결을 해제하는 중…');
+    try {
+      const data = await api('/api/google/disconnect', {});
+      S.google = data.google;
+      toast('Google 연결을 해제했습니다.', 'ok');
+      openSettings();
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      busy(false);
+    }
+  }
+
+  async function openDriveSave(buildId) {
+    await refreshGoogle();
+    const google = S.google || {};
+    const body = google.connected
+      ? `<div class="settings-form">
+          <div class="hint-line">${esc(google.email || 'Google 계정')} 계정의 드라이브에 <b>Google Docs 문서</b>로 저장합니다.</div>
+          <div><label for="gd-folder">저장할 폴더 이름 (비우면 내 드라이브 최상위)</label>
+            <input id="gd-folder" placeholder="예: PoE 가이드" value="${esc(google.folder || '')}"></div>
+          <div class="privacy">문서 제목은 「[시즌] 빌드 이름 — PoE AI 가이드」로 만들어지고, 다 만들어지면 링크를 바로 띄웁니다.
+          이 앱은 <code>drive.file</code> 권한만 받아 직접 만든 파일만 건드립니다.</div>
+          <div id="gd-result" class="gd-result"></div>
+        </div>`
+      : `<div class="ai-empty"><span class="big">${icon('i-folder')}</span>
+          <b>Google Drive 연결이 아직 없습니다.</b>
+          <div>설정에서 client_secret.json 을 불러오고 「Google 계정 연결」을 한 번만 하면,
+          이 버튼으로 AI 가이드를 Google Docs 문서로 바로 저장할 수 있습니다.</div>
+          <div style="margin-top:14px"><button class="btn primary" data-action="open-settings">${icon('i-gear', 13)} 설정 열기</button></div>
+        </div>`;
+    openModal({
+      title: '구글 드라이브에 Docs로 추가',
+      body,
+      footer: google.connected
+        ? `<button class="btn ghost" data-action="close-modal">닫기</button>
+           <button class="btn ai" data-action="gd-upload" data-id="${esc(buildId)}">${icon('i-spark', 13)} 업로드</button>`
+        : `<button class="btn ghost" data-action="close-modal">닫기</button>`,
+    });
+  }
+
+  async function uploadToDrive(buildId) {
+    const folder = ($('#gd-folder') || {}).value ? $('#gd-folder').value.trim() : '';
+    const result = $('#gd-result');
+    busy(true, 'Google Docs 문서를 만드는 중…');
+    if (result) result.innerHTML = '<div class="hint-line">드라이브에 올리는 중입니다…</div>';
+    try {
+      const data = await api('/api/ai-guide/drive', { build_id: buildId, folder });
+      S.google = data.google || S.google;
+      if (result) {
+        result.innerHTML = `<div class="gd-done">${icon('i-check', 14)} <b>${esc(data.name || '문서')}</b> 를 만들었습니다.
+          <div><a href="${esc(data.link)}" target="_blank" rel="noopener">${esc(data.link)}</a></div>
+          <div style="margin-top:10px"><button class="btn small" data-action="open-source" data-url="${esc(data.link)}">Google Docs 열기 ${icon('i-external', 12)}</button></div></div>`;
+      }
+      toast('Google Docs 문서를 만들었습니다.', 'ok', 8000);
+    } catch (err) {
+      if (result) result.innerHTML = `<div class="ai-warning">⚠ ${esc(err.message)}</div>`;
+      toast(err.message, 'error', 8000);
+    } finally {
+      busy(false);
+    }
   }
 
   async function saveSettings() {
@@ -1947,11 +2099,57 @@
   function aiActionsHtml(buildId, hasGuide) {
     return `<div class="ai-actions">
       ${hasGuide ? `<button class="btn ai" data-action="ai-regenerate" data-regenerate="1" data-id="${esc(buildId)}">${icon('i-spark', 13)} 다시 생성</button>` : `<button class="btn ai" data-action="ai-regenerate" data-regenerate="0" data-id="${esc(buildId)}">${icon('i-spark', 13)} AI 가이드 생성</button>`}
+      ${hasGuide ? `<button class="btn drive" data-action="ai-drive" data-id="${esc(buildId)}">${icon('i-folder', 13)} 구글 드라이브에 Docs로 추가</button>` : ''}
       ${hasGuide ? `<button class="btn" data-action="ai-export" data-id="${esc(buildId)}" data-format="html">${icon('i-save', 13)} .html 내보내기</button>` : ''}
       ${hasGuide ? `<button class="btn" data-action="ai-export" data-id="${esc(buildId)}" data-format="md">${icon('i-save', 13)} .md 내보내기</button>` : ''}
       ${hasGuide ? `<button class="btn ghost" data-action="ai-copy" data-id="${esc(buildId)}">${icon('i-copy', 13)} 복사</button>` : ''}
       ${!hasGuide && S.ai.settings && !S.ai.settings.has_key ? `<button class="btn" data-action="open-settings">${icon('i-gear', 13)} API 키 설정</button>` : ''}
     </div>`;
+  }
+
+  // 구간별 PoB — 어느 PoB의 어느 세트를 여는가 (v2.1.0)
+  function stagePanelHtml(stages, buildId) {
+    if (!stages || !stages.stages || !stages.stages.length) return '';
+    const kindOrder = [['tree', '트리'], ['skill', '스킬'], ['item', '장비']];
+    const rows = stages.stages.map((st) => {
+      const chips = kindOrder.map(([kind]) => {
+        const titles = (st.names && st.names[kind]) || [];
+        if (!titles.length) return '';
+        return `<span class="setchip ${kind}">${esc(kind === 'tree' ? '트리' : kind === 'skill' ? '스킬' : '장비')} <b>${titles.map((t) => esc(t)).join('</b> / <b>')}</b></span>`;
+      }).join('');
+      const link = st.pob_link
+        ? `<div class="slink"><a href="#" data-action="open-source" data-url="${esc(st.pob_link)}">pobb.in 열기 ${icon('i-external', 11)}</a></div>`
+        : '';
+      const code = `<button class="btn small" data-action="stage-copy" data-id="${esc(buildId)}" data-variant="${st.pob_kind === 'ceiling' ? 'high' : 'starter'}" title="이 구간 PoB 코드를 클립보드로 복사">${icon('i-copy', 12)} 코드</button>`;
+      return `<tr class="${st.empty ? 'stage-empty-row' : ''}">
+        <td class="sname"><b>${esc(st.label)}</b><div class="sgoal">${esc(st.goal || '')}</div></td>
+        <td class="spob">${esc(st.pob_label)}${link}</td>
+        <td class="ssets">${chips || '<span class="snone">전용 세트 없음</span>'}${st.note ? `<div class="snote">↳ ${esc(st.note)}</div>` : ''}</td>
+        <td class="sact">${code}</td>
+      </tr>`;
+    }).join('');
+    const single = stages.single_set
+      ? `<div class="stage-single">이 PoB는 <b>최종 단일 세트</b>입니다 — 구간마다 세트를 바꿔 열지 말고, 아래 가이드의
+         <b>패시브 1·2·3순위</b>와 <b>젬/장비 교체 표</b>를 그대로 따라가세요.</div>` : '';
+    const ceiling = stages.ceiling
+      ? `<span class="sbadge">고점 PoB · ${esc(stages.ceiling.final_set || stages.ceiling.set_title || stages.ceiling.label || '')}</span>` : '';
+    return `<div class="pob-stages">
+      <div class="ps-head"><b>구간별 PoB — 어느 세트를 여는가</b>${ceiling}
+        <span class="ps-sub">세트 이름은 제작자 PoB에 들어 있는 그대로입니다.</span></div>
+      ${single}
+      <table class="stage-table"><thead><tr><th>구간</th><th>열어 볼 PoB</th><th>트리 / 스킬 / 장비 세트</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+      ${stages.how_to ? `<div class="ps-howto">${esc(stages.how_to)}</div>` : ''}
+    </div>`;
+  }
+
+  async function copyPobCode(buildId, variant) {
+    try {
+      const q = variant === 'high' ? '&variant=high' : '';
+      const data = await api(`/api/guide/code?build_id=${encodeURIComponent(buildId)}${q}`);
+      await copyText(data.code, variant === 'high' ? '고점 PoB 코드를' : 'PoB 코드를');
+    } catch (err) {
+      toast(err.message, 'error');
+    }
   }
 
   function renderAIModal(payload, state, error) {
@@ -1968,10 +2166,10 @@
       host.innerHTML = `<div class="ai-empty"><span class="big">⚠️</span>${esc(error)}
         <div style="margin-top:14px">${aiActionsHtml(buildId, false)}</div></div>`;
       return;
-    }
-    const guide = payload && payload.guide;
+    }    const guide = payload && payload.guide;
     if (!guide) {
-      host.innerHTML = `<div class="ai-empty"><span class="big">✨</span>
+      host.innerHTML = `${stagePanelHtml(payload.stages, buildId)}
+        <div class="ai-empty"><span class="big">✨</span>
         <b>${esc(payload ? payload.build_name : buildName(buildId))}</b>
         <div>아직 AI 가이드가 없습니다. PoB의 전직·젬 링크·장비·스탯과 시즌 정보를 묶어
         자급자족형 가이드 문서(레벨링·맵핑·코어템·고점·금지 모드)를 만듭니다.</div>
@@ -1979,10 +2177,11 @@
         <div style="margin-top:14px">${aiActionsHtml(buildId, false)}</div></div>`;
       return;
     }
-    host.innerHTML = `${aiMetaHtml(payload, guide)}
-      ${guide.warning ? `<div class="ai-warning">⚠ ${esc(guide.warning)}</div>` : ''}
-      <div class="ai-body">${mdToHtml(guide.content || '')}</div>
-      ${aiActionsHtml(buildId, true)}`;
+    host.innerHTML = `${stagePanelHtml(payload.stages, buildId)}
+      ${aiMetaHtml(payload, guide)}
+      ${guide && guide.warning ? `<div class="ai-warning">⚠ ${esc(guide.warning)}</div>` : ''}
+      ${guide ? `<div class="ai-body">${mdToHtml(guide.content || '')}</div>` : ''}
+      ${aiActionsHtml(buildId, !!guide)}`;
   }
 
   async function openAIGuide(buildId) {
@@ -1992,6 +2191,7 @@
       title: '✨ AI 가이드 문서',
       body: `<div id="ai-modal-body"><div class="ai-loading"><span class="spinner"></span>저장된 가이드를 확인하는 중…</div></div>`,
       footer: `<button class="btn ghost" data-action="close-modal">닫기</button>`,
+      wide: true,
     });
     try {
       const data = await api(`/api/ai-guide?build_id=${encodeURIComponent(buildId)}&season=${encodeURIComponent(S.season.id || '')}`);
@@ -2010,6 +2210,7 @@
         title: '✨ AI 가이드 문서',
         body: `<div id="ai-modal-body"></div>`,
         footer: `<button class="btn ghost" data-action="close-modal">닫기</button>`,
+        wide: true,
       });
     }
     renderAIModal({ build_id: buildId, build_name: buildName(buildId) }, 'loading');
@@ -2527,6 +2728,24 @@
 
   // ------------------------------------------------------------------ events
   function bind() {
+    // client_secret.json 파일 선택 → 내용을 서버로 보내 저장한다(v2.1.0).
+    document.addEventListener('change', async (e) => {
+      const input = e.target;
+      if (!input || input.id !== 'gd-file' || !input.files || !input.files.length) return;
+      const file = input.files[0];
+      if (file.size > 64 * 1024) {
+        toast('client_secret.json 파일이 너무 큽니다. 클라우드 콘솔에서 받은 파일을 그대로 선택해 주세요.', 'error');
+        return;
+      }
+      try {
+        const text = await file.text();
+        await saveGoogleClient({ client_json: text });
+      } catch (err) {
+        toast('파일을 읽지 못했습니다: ' + err.message, 'error');
+      } finally {
+        input.value = '';
+      }
+    });
     document.addEventListener('click', (e) => {
       const el = e.target.closest('[data-action]');
       if (!el) return;
@@ -2585,6 +2804,46 @@
       if (act === 'ai-copy') {
         e.preventDefault();
         copyAIGuide(el.dataset.id);
+        return;
+      }
+      if (act === 'stage-copy') {
+        e.preventDefault();
+        copyPobCode(el.dataset.id, el.dataset.variant || 'starter');
+        return;
+      }
+      if (act === 'ai-drive') {
+        e.preventDefault();
+        e.stopPropagation();
+        openDriveSave(el.dataset.id);
+        return;
+      }
+      if (act === 'gd-upload') {
+        e.preventDefault();
+        uploadToDrive(el.dataset.id);
+        return;
+      }
+      if (act === 'gd-pick-file') {
+        e.preventDefault();
+        const input = $('#gd-file');
+        if (input) input.click();
+        return;
+      }
+      if (act === 'gd-save-client') {
+        e.preventDefault();
+        saveGoogleClient({
+          client_id: ($('#gd-client-id') || {}).value || '',
+          client_secret: ($('#gd-secret') || {}).value || '',
+        });
+        return;
+      }
+      if (act === 'gd-connect') {
+        e.preventDefault();
+        connectGoogle();
+        return;
+      }
+      if (act === 'gd-disconnect') {
+        e.preventDefault();
+        disconnectGoogle();
         return;
       }
       if (act === 'preset') {

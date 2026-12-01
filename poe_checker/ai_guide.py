@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import time
@@ -21,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from . import APP_NAME, __version__, datafiles, korean, startup
+from . import APP_NAME, __version__, datafiles, korean, pob_stages, startup
 
 CONFIG_NAME = "config.json"
 CACHE_DIRNAME = "ai-guides"
@@ -31,6 +32,10 @@ MODEL_CHOICES = (DEFAULT_MODEL, *FALLBACK_MODELS)
 API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
 REQUEST_TIMEOUT = 110
 MAX_NOTES = 5000
+MAX_PROMPT = 60000
+# 프롬프트·양식이 바뀌면 올린다. 캐시된 옛 양식 가이드를 새 양식처럼 보여 주지 않는다.
+PROMPT_VERSION = 2
+MAX_OUTPUT_TOKENS = 16384
 
 
 class AIError(RuntimeError):
@@ -217,9 +222,9 @@ def _call_model(model: str, api_key: str, prompt: str, system: str) -> str:
         "systemInstruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.55,
+            "temperature": 0.45,
             "topP": 0.95,
-            "maxOutputTokens": 8192,
+            "maxOutputTokens": MAX_OUTPUT_TOKENS,
         },
     }
     return _extract_text(_post(url, body))
@@ -285,24 +290,96 @@ def test_connection(api_key: str | None = None, model: str | None = None) -> dic
 
 SYSTEM_PROMPT = (
     "너는 패스 오브 엑자일(PoE) 빌드 가이드를 쓰는 한국어 전문가다. "
-    "주어진 PoB 파싱 자료와 시즌 정보만 근거로, 한국 유저가 바로 따라 할 수 있는 자급자족형 가이드를 쓴다. "
+    "주어진 PoB 파싱 자료와 시즌 정보만 근거로, 한국 유저 — 특히 **PoB를 처음 켜는 초보** — 가 "
+    "그 글만 보고 따라 할 수 있는 자급자족형 가이드를 쓴다. "
     "확인되지 않은 PoB 링크·아이템 가격·수치를 지어내지 않는다. 모르면 '확인 필요'라고 적는다. "
     "게임 용어는 주어진 공식 한국어 표기를 쓰고, 괄호에 영문을 병기한다. "
+    "약어·은어는 처음 나올 때 쉬운 말로 풀어 쓴다. "
     "답변은 머리말·인사 없이 마크다운 본문만 쓴다."
 )
 
-SECTION_SPEC = """다음 6개 절을 이 순서와 제목 그대로 쓴다.
+SECTION_SPEC = """다음 7개 절(0~6)을 이 번호와 제목 그대로 쓴다.
 
-## 1. 빌드 개요 · 장단점 · 예상 예산
-## 2. 액트 1~10 구간별 레벨링 (젬 연결, 무기·저항 세팅, 전직 순서)
-## 3. 초반 맵핑(화이트~레드맵) 전환 체크리스트
+## 0. 30초 전체 로드맵 요약
+표 하나로 끝낸다. 열: **단계 | 빌드·전직 | 누적 예산 | 실전 화력(PoB) | 핵심 방어선 | 주요 목표 | 참고 PoB(세트 제목까지)**
+행은 최소 4개 — 0단계(액트 1~10) / 1단계(자본 수급) / 2단계(중반) / 3단계(고점 전환).
+고점 PoB 자료가 있으면 고점 행을 따로 넣는다. '참고 PoB' 칸에는 위 「구간별 PoB 세트 지도」의
+PoB 이름과 세트 제목을 그대로 적는다(링크가 있으면 같이). 표 아래에 "이 표만 보고 지금 내 단계를 알 수 있게"
+한 줄씩 덧붙인다.
+
+## 1. 빌드 개요 · 장단점 · 핵심 메커니즘 (스왑/전환 조건)
+- 한 줄 정의 / 강점 3 / 약점 3
+- 피해가 나오는 구조: 주력기 → 보조젬 → 오라·저주·플라스크가 어떻게 곱해지는지
+- 방어가 되는 구조: 생명력·에너지 보호막·막기·저항·회복 수단을 
+- **스왑·전환 조건**: 언제 무엇을 무엇으로 바꾸는지, 전직 변경이 필요한지(불가능하면 새 캐릭터인지)
+- 이 절 끝에 「처음 나오는 용어」 표(용어 | 쉬운 뜻) 8~15개
+
+## 2. 액트 1~10 구간별 레벨링
+### 액트 1~3
+### 액트 4~10
+각 구간마다 이 순서로 쓴다.
+1. 인용문 한 줄: `> 이 구간에서 열 PoB: …` (세트 제목까지)
+2. 레벨 구간 표: 레벨 | 주력기 + 보조젬(링크 수) | 이때 바꾸는 것 | 상점/무기 세팅
+3. 전직(미궁) 순서와 그 시점에 찍는 전직 노드
+4. **⚠️ 초보 주의사항 (여기서 많이 막힙니다)** — 최소 3개, 구체적으로
+
+## 3. 초반 맵핑 & 자본 수급 단계 (T16 파밍 · 4석 · 아틀라스 · 유지비)
+### 3-1. 초반 맵핑
+### 3-2. 자본 수급·중반
+각 구간에 「이 구간에서 열 PoB」 인용문 + 무엇을 파밍해 얼마를 모으는지 + 방어선/저항 컷 +
+**⚠️ 초보 주의사항** 블록을 넣는다. 4석(아틀라스 공허석 4개)을 꽂는 시점과 이유, 지도 유지비(카오스)를 적는다.
+
 ## 4. 코어템 우선순위 · 크래프팅 & 거래소 검색 팁
-## 5. 고점(하이엔드) 전환 로드맵
-## 6. 금지 맵 모드 & 자주 하는 실수
+표: 우선순위 | 부위 | 아이템(공식 한국어 명칭 + 영문) | 예상 가격 | 왜 필요한가 | 대체품.
+그 아래 크래프팅 순서(무엇부터 만드는지)와 거래소 검색 팁(옵션명 검색·가격 협상·poe.ninja 확인)을 적는다.
+가격은 '리그 초 시세 기준 추정'임을 밝히고, PoB에 없는 아이템 이름을 만들지 않는다.
+
+## 5. 고점(하이엔드) 전환 로드맵 & 최종 스펙
+- 전환 전 **최소 컷 체크리스트**(- [ ] 형식, 저항·생명력/ES·방어도·코어템·자본)
+- 단계별 표: 단계 | 예산 | 화력(PoB 수치) | 바꾸는 장비/젬 | 기대 효과
+- 고점 PoB를 여는 방법(같은 PoB 안의 어느 세트인지 / 코드를 어떻게 붙여넣는지)
+- **⚠️ 초보 주의사항 (여기서 많이 막힙니다)**
+
+## 6. 금지 맵 모드 & 자주 하는 실수 체크리스트
+- 금지/주의/무시 가능 3분류 표(모드 | 왜 문제인가 | 대처)
+- 복사용 정규식(한글 클라이언트 / 영문 클라이언트) — 실제 PoE 정규식 문법으로
+- '- [ ]' 체크리스트로 자주 하는 실수 6개 이상
 
 각 절은 실제 PoB 자료에 있는 스킬·장비·패시브를 근거로 구체적으로 쓴다. 예산은 디바인(d) 기준으로 범위를 주고
 '리그 초 시세 기준 추정'임을 밝힌다. PoB에 없는 액트별 세부 젬이 필요하면 '일반적인 레벨링 관례'라고 표시한다.
-표는 마크다운 표로, 체크리스트는 '- [ ]' 로 쓴다. 전체 분량은 1,800~3,200자 한국어."""
+표는 마크다운 표로, 체크리스트는 '- [ ]' 로 쓴다. 전체 분량은 4,000~7,000자 한국어."""
+
+ABBREVIATIONS = (
+    ("DPS", "초당 피해 — 1초에 적에게 넣는 피해량"),
+    ("DoT", "지속 피해 — 중독·점화처럼 시간에 걸쳐 들어가는 피해"),
+    ("EHP", "유효 생명력 — 방어까지 계산해 '실제로 버티는 총량'"),
+    ("ES", "에너지 보호막 — 생명력 위에 덧대는 보호막"),
+    ("CI", "카오스 면역 — 생명력을 1로 두고 에너지 보호막으로 버티는 방식"),
+    ("CDR", "재사용 대기시간 회복 — 스킬이 다시 터지는 간격을 줄이는 수치"),
+    ("LGoH", "명중 시 생명력 획득 — 때릴 때마다 생명력이 차는 옵션"),
+    ("CoC", "치명타 시 시전 — 치명타가 터질 때 지정 주문이 자동으로 나가는 방식"),
+    ("RF", "작열 광선 — 자신에게 불을 붙여 주변을 태우는 주력기"),
+    ("4석", "아틀라스 공허석 4개를 꽂아 지도 등급을 올린 상태"),
+    ("2석", "아틀라스 공허석 2개만 꽂은 초반 상태"),
+    ("T16", "지도 등급 16 — 엔드게임 파밍의 기본 단위"),
+    ("6링크", "젬 6개를 한 장비에 연결 — 주력 딜이 크게 오른다"),
+    ("스왑", "주력기나 장비를 통째로 갈아타는 것"),
+    ("저항 컷", "원소 저항 75%를 맞춰야 한다는 최소 기준"),
+    ("오라 예약", "오라를 켜면 마나(또는 생명력)가 일정량 잠기는 것"),
+    ("판테온", "주신·약신 영혼으로 받는 상시 효과"),
+    ("플라스크", "물약 — 접두·접미 옵션이 빌드 성능의 절반을 좌우한다"),
+    ("div/d", "디바인 오브 — 고가 아이템 가격 단위"),
+    ("c", "카오스 오브 — 잔돈 단위"),
+)
+
+
+def _glossary_spec() -> str:
+    rows = "\n".join(f"- {term}: {plain}" for term, plain in ABBREVIATIONS)
+    return (
+        "## 초보 용어 풀이(첫 등장 시 이 쉬운 뜻을 괄호로 붙인다)\n"
+        + rows
+        + "\n위 목록에 없는 약어도 처음 나올 때 반드시 괄호로 풀어 쓴다."
+    )
 
 
 def _guide_lines(guide: Any) -> list[str]:
@@ -319,11 +396,12 @@ def _guide_lines(guide: Any) -> list[str]:
         ehp = guide.stats.get("TotalEHP")
         life = guide.stats.get("Life")
         bits = []
-        if dps:
+        # PoB 가 inf/nan 을 넣어 두는 빌드가 있다 — 그대로 int() 하면 가이드 생성이 죽는다.
+        if dps and math.isfinite(float(dps)):
             bits.append(f"표기 DPS {int(dps):,}")
-        if ehp:
+        if ehp and math.isfinite(float(ehp)):
             bits.append(f"EHP {int(ehp):,}")
-        if life:
+        if life and math.isfinite(float(life)):
             bits.append(f"생명력 {int(life):,}")
         if bits:
             lines.append("- PoB 수치: " + " · ".join(bits))
@@ -393,7 +471,7 @@ def _glossary(guide: Any, limit: int = 80) -> list[str]:
     return [f"{ko} = {en}" for en, ko in pairs.items()]
 
 
-def build_prompt(guide: Any, season: Any | None) -> str:
+def build_prompt(guide: Any, season: Any | None, stages: dict | None = None) -> str:
     parts: list[str] = []
     parts.append(f"# 빌드: {guide.name}")
     parts.append("\n## 시즌 맥락")
@@ -407,6 +485,10 @@ def build_prompt(guide: Any, season: Any | None) -> str:
             parts.append("- 당시 대표 메타: " + ", ".join(season.meta))
     parts.append("\n## PoB 파싱 자료")
     parts.extend(_guide_lines(guide))
+    stage_map = stages if stages is not None else pob_stages.build(
+        guide, source_url=str(getattr(guide, "source_url", "") or ""))
+    parts.append("")
+    parts.extend(pob_stages.prompt_lines(stage_map))
     parts.append("\n## 스킬 세트")
     parts.extend(_skill_lines(guide) or ["  - (PoB에 스킬 세트가 없음)"])
     parts.append("\n## 장비 세트")
@@ -418,10 +500,14 @@ def build_prompt(guide: Any, season: Any | None) -> str:
     if guide.notes:
         parts.append("\n## 제작자 PoB 메모(원문 일부)")
         parts.append(guide.notes[:MAX_NOTES])
+    parts.append("\n" + _glossary_spec())
     parts.append("\n" + SECTION_SPEC)
+    parts.append("\n" + pob_stages.prompt_rules())
     text = "\n".join(parts)
-    if len(text) > 26000:
-        text = text[:26000] + "\n(자료가 길어 일부를 줄였습니다. 주어진 범위 안에서만 쓴다.)"
+    if len(text) > MAX_PROMPT:
+        head = text[: int(MAX_PROMPT * 0.6)]
+        tail = text[-int(MAX_PROMPT * 0.4):]
+        text = head + "\n(자료가 길어 중간의 일부를 줄였습니다. 주어진 범위 안에서만 쓴다.)\n" + tail
     return text
 
 
@@ -442,6 +528,9 @@ def load_cached(build_id: str, season: str) -> Generation | None:
     try:
         data = json.loads(cache_path(build_id, season).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
+        return None
+    if int(data.get("prompt_version") or 0) != PROMPT_VERSION:
+        # v2.0.0 양식(6절)으로 만든 캐시는 v2.1.0 양식처럼 보여 주지 않는다.
         return None
     content = str(data.get("content") or "")
     if not content:
@@ -467,6 +556,7 @@ def _save_cache(generation: Generation, prompt_hash: str) -> None:
         "model": generation.model,
         "created_at": generation.created_at,
         "prompt_hash": prompt_hash,
+        "prompt_version": PROMPT_VERSION,
         "app_version": __version__,
         "content": generation.content,
     }
@@ -485,7 +575,7 @@ def clear_cached(build_id: str, season: str) -> bool:
 
 
 def generate(guide: Any, season: Any | None, *, api_key: str | None = None, model: str | None = None,
-             regenerate: bool = False) -> Generation:
+             regenerate: bool = False, stages: dict | None = None) -> Generation:
     """가이드 하나로 AI 문서를 만든다. 캐시가 있으면 그대로 돌려준다."""
     build_id = str(getattr(guide, "build_id", "") or "")
     season_id = str(getattr(season, "id", "") if season is not None else "")
@@ -503,7 +593,7 @@ def generate(guide: Any, season: Any | None, *, api_key: str | None = None, mode
     chosen = model or cfg["model"]
     if chosen not in MODEL_CHOICES:
         raise AIError("지원하지 않는 모델입니다.")
-    prompt = build_prompt(guide, season)
+    prompt = build_prompt(guide, season, stages)
     prompt_hash = hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:16]
     attempts = [chosen] + [m for m in FALLBACK_MODELS if m != chosen]
     last: AIError | None = None
@@ -754,3 +844,38 @@ def export_html(generation: Generation, out_dir: Path | None = None) -> Path:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(render_html(generation), encoding="utf-8")
     return target
+
+
+# ---------------------------------------------------------------------------
+# Google Docs 업로드용 HTML (v2.1.0)
+#
+# 드라이브 변환은 화면용 다크 테마 CSS 를 버리고 제목·표·굵게·목록만 남긴다.
+# Google Docs 는 h1~h6 를 문서 제목/머리말 스타일로, <table> 을 표로 가져간다.
+# ---------------------------------------------------------------------------
+
+def docs_title(generation: Generation) -> str:
+    season = f"[{generation.season}] " if generation.season else ""
+    name = generation.build_name or "빌드"
+    return f"{season}{name} — PoE AI 가이드"[:180]
+
+
+def render_docs_html(generation: Generation) -> str:
+    body = markdown_to_html(generation.content)
+    created = (generation.created_at or "").replace("T", " ")
+    meta = " · ".join(x for x in (
+        f"시즌 {generation.season}" if generation.season else "",
+        f"모델 {generation.model}" if generation.model else "",
+        f"생성 {created}" if created else "",
+    ) if x)
+    note = (
+        f"PoB 파싱 자료와 시즌 정보를 바탕으로 {APP_NAME} v{__version__} 가 제미나이로 생성한 문서입니다. "
+        "가격·수치는 리그 초 시세 기준 추정이며, 아이템 획득 전에 게임 안에서 한 번 더 확인하세요."
+    )
+    return (
+        '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8">'
+        f"<title>{html.escape(docs_title(generation))}</title></head><body>\n"
+        f"<h1>{html.escape(docs_title(generation))}</h1>\n"
+        f"<p>{html.escape(meta)}</p>\n"
+        f"<hr>\n{body}\n<hr>\n<p>{html.escape(note)}</p>\n"
+        "</body></html>"
+    )

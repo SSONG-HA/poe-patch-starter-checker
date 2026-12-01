@@ -33,6 +33,7 @@ from . import (
     ceiling_report,
     ceiling_roadmap,
     datafiles,
+    gdrive,
     guide as guide_mod,
     korean,
     library as library_mod,
@@ -40,11 +41,16 @@ from . import (
     news,
     patchnotes,
     pob,
+    pob_stages,
     recommend,
     report,
     seasons as seasons_mod,
     startup,
 )
+from .pob_stages import STAGE_HINTS as _STAGE_HINTS
+from .pob_stages import STAGE_LABELS as _STAGE_LABELS
+from .pob_stages import STAGE_ORDER as _STAGE_ORDER
+from .pob_stages import stage_for
 
 WEB_DIR = datafiles.DATA_DIR / "web"
 _TOKEN_PLACEHOLDER = "__APP_TOKEN__"
@@ -66,30 +72,7 @@ NEWS_WAIT_REFRESH = 25.0
 _SOCKET_COLORS = {"strength": "red", "dexterity": "green", "intelligence": "blue"}
 
 # 가이드 스킬/장비/트리 세트 → 빌드업 단계 (v1.6.1: 액트 1~3 / 액트 4~10 / 캠페인 / 초반 맵핑 / 엔드게임)
-_STAGE_ORDER = ("act1", "act2", "campaign", "mapping", "endgame", "basic")
-_STAGE_LABELS = {
-    "act1": "액트 1~3",
-    "act2": "액트 4~10",
-    "campaign": "캠페인 전체",
-    "mapping": "초반 맵핑",
-    "endgame": "엔드게임",
-    "basic": "기본 구성",
-}
-_STAGE_HINTS = {
-    "act1": "액트 1~3 구간",
-    "act2": "액트 4~10 구간",
-    "campaign": "액트 1~10 전체를 하나로 둔 세트",
-    "mapping": "지도 입문·자본 축적 구간",
-    "endgame": "엔드게임 구성",
-    "basic": "PoB에 한 가지 구성만 있음",
-}
-_LEVEL_RE = re.compile(r"(?:lvl|level|레벨)\s*(\d{1,3})", re.I)
-_LEVEL_RANGE_RE = re.compile(r"(\d{1,3})\s*[-~]\s*(\d{1,3})")
-_ACT_NUM_RE = re.compile(r"\bacts?\s*(\d{1,2})\s*(?:[-~]\s*(\d{1,2}))?", re.I)
-_ACT_SHORT_RE = re.compile(r"(?:^|[\s\[({])a\s*(\d{1,2})(?![0-9])", re.I)
-_ACT_WORDS = ("leveling", "levelling", "starter", "스타터", "초반", "액트")
-_EARLY_MAP_WORDS = ("early map", "early maps", "starting map", "first map", "white map", "yellow map")
-_END_WORDS = ("endgame", "end game", "min-max", "minmax", "cluster", "엔드", "최종")
+# v2.1.0 부터 규칙은 `pob_stages` 에 있고, 여기서는 화면 페이로드용 이름만 가져다 쓴다.
 
 
 class ApiError(RuntimeError):
@@ -133,63 +116,6 @@ def _socket_color(tags) -> str:
         if key in tags:
             return color
     return "white"
-
-
-def _act_span(low: str) -> tuple[int, int] | None:
-    """제목에서 액트 범위를 찾는다. `Act 3`, `Acts 4-5`, `A1`, `Act 10 Kitava`."""
-    for match in _ACT_NUM_RE.finditer(low):
-        start = int(match.group(1))
-        end = int(match.group(2) or start)
-        if 1 <= start <= 10:
-            return start, min(10, max(start, end))
-    short = _ACT_SHORT_RE.search(low)
-    if short:
-        value = int(short.group(1))
-        if 1 <= value <= 10:
-            return value, value
-    return None
-
-
-def _level_value(low: str) -> int | None:
-    """레벨 표기를 찾는다. `Lvl 90`, `Level 1-12`(범위는 끝 값), `lv 67+`."""
-    best: int | None = None
-    for match in _LEVEL_RE.finditer(low):
-        value = int(match.group(1))
-        best = value if best is None else max(best, value)
-    for match in _LEVEL_RANGE_RE.finditer(low):
-        value = max(int(match.group(1)), int(match.group(2)))
-        best = value if best is None else max(best, value)
-    return best
-
-
-def stage_for(title: str, *, index: int = 0, total: int = 1) -> str:
-    """세트 제목으로 빌드업 단계를 정한다(액트 1~3 / 4~10 / 캠페인 / 초반 맵핑 / 엔드게임)."""
-    low = (title or "").lower()
-    span = _act_span(low)
-    if span:
-        return "act1" if span[0] <= 3 else "act2"
-    if "campaign" in low or "캠페인" in low:
-        return "campaign"
-    level = _level_value(low)
-    if level is not None:
-        if level <= 32:
-            return "act1"
-        if level <= 67:
-            return "act2"
-        if level < 95:
-            return "mapping"
-        return "endgame"
-    if any(word in low for word in _EARLY_MAP_WORDS):
-        return "mapping"
-    if any(word in low for word in _ACT_WORDS):
-        return "act1"
-    if any(word in low for word in _END_WORDS):
-        return "endgame"
-    if total <= 1:
-        return "basic"
-    if index == 0:
-        return "mapping"
-    return "endgame"
 
 
 def _hit_score(hit) -> float:
@@ -1289,8 +1215,49 @@ class AppState:
             "season": season_key,
             "season_label": season.label if season else "",
             "guide": cached.as_dict() if cached else None,
+            "stages": self._ai_stages(build),
+            "google": gdrive.status(),
             "settings": ai_guide.public_settings(),
         }
+
+    # -- 구간별 PoB 지도 (v2.1.0) -----------------------------------------
+    def _ceiling_link(self, build: library_mod.BuildEntry, info) -> str:
+        """고점 PoB 를 PoB 프로그램에서 열 수 있는 주소(없으면 빈 문자열)."""
+        if info is None:
+            return ""
+        if str(getattr(info, "kind", "")) in ("internal", "same"):
+            return build.source if str(build.source or "").startswith("http") else ""
+        target = self.library.get(str(getattr(info, "source", "") or ""))
+        if target is not None and str(target.source or "").startswith("http"):
+            return target.source
+        return ""
+
+    def _ai_stages(self, build: library_mod.BuildEntry) -> dict:
+        """가이드(스타터) + 고점 PoB → 구간별 세트 지도. 실패해도 가이드 화면은 열린다."""
+        try:
+            made = guide_mod.build_guide(build)
+        except Exception:  # noqa: BLE001 - PoB 를 못 읽으면 지도 없이 진행
+            return {}
+        info = ceiling_pob.info(build.id)
+        ceiling = None
+        if info is not None:
+            try:
+                ceiling = ceiling_pob.guide_for(build.id)
+            except Exception:  # noqa: BLE001
+                ceiling = None
+        try:
+            return pob_stages.build(
+                made,
+                source_url=build.source,
+                ceiling=ceiling,
+                ceiling_link=self._ceiling_link(build, info),
+                ceiling_kind=str(getattr(info, "kind", "") or ""),
+                ceiling_label=str(getattr(info, "kind_label", "") or ""),
+                ceiling_note=str(getattr(info, "note", "") or ""),
+                ceiling_set_title=str(getattr(info, "set_title", "") or ""),
+            )
+        except Exception:  # noqa: BLE001
+            return {}
 
     def ai_guide_generate(self, build_id: str, *, regenerate: bool = False) -> dict:
         build, season = self._ai_build(build_id)
@@ -1301,7 +1268,8 @@ class AppState:
         except Exception as exc:  # noqa: BLE001
             raise ApiError(f"PoB를 읽지 못해 AI 가이드를 만들 수 없습니다: {exc}", status=500) from exc
         try:
-            generation = ai_guide.generate(made, season, regenerate=regenerate)
+            generation = ai_guide.generate(made, season, regenerate=regenerate,
+                                          stages=self._ai_stages(build))
         except ai_guide.AIError as exc:
             raise ApiError(str(exc), status=exc.status) from exc
         return {
@@ -1310,6 +1278,8 @@ class AppState:
             "season": str(season.id if season else build.season),
             "season_label": season.label if season else "",
             "guide": generation.as_dict(),
+            "stages": self._ai_stages(build),
+            "google": gdrive.status(),
             "settings": ai_guide.public_settings(),
         }
 
@@ -1341,6 +1311,53 @@ class AppState:
         build, season = self._ai_build(build_id)
         season_key = str(season.id if season else build.season)
         return {"build_id": build.id, "cleared": ai_guide.clear_cached(build.id, season_key)}
+
+    # -- Google Drive (v2.1.0) -------------------------------------------
+    def google_status(self) -> dict:
+        return gdrive.status()
+
+    def save_google_client(self, payload: dict) -> dict:
+        try:
+            gdrive.save_client(
+                text=str(payload.get("client_json") or ""),
+                client_id=str(payload.get("client_id") or ""),
+                client_secret=str(payload.get("client_secret") or ""),
+            )
+        except gdrive.DriveError as exc:
+            raise ApiError(str(exc), status=exc.status) from exc
+        return gdrive.status()
+
+    def google_connect(self) -> dict:
+        try:
+            gdrive.connect()
+        except gdrive.DriveError as exc:
+            raise ApiError(str(exc), status=exc.status) from exc
+        return gdrive.status()
+
+    def google_disconnect(self) -> dict:
+        try:
+            gdrive.clear_token(revoke=True)
+        except gdrive.DriveError:
+            pass
+        return gdrive.status()
+
+    def ai_guide_upload_drive(self, build_id: str, folder_name: str = "") -> dict:
+        """캐시된 AI 가이드를 Google Docs 로 만든다."""
+        build, season = self._ai_build(build_id)
+        season_key = str(season.id if season else build.season)
+        generation = ai_guide.load_cached(build.id, season_key)
+        if generation is None:
+            raise ApiError("먼저 AI 가이드를 생성해 주세요.", status=409)
+        generation.build_name = build.name
+        if not generation.season:
+            generation.season = season_key
+        title = ai_guide.docs_title(generation)
+        try:
+            made = gdrive.upload_html(title, ai_guide.render_docs_html(generation),
+                                      folder_name=str(folder_name or "").strip())
+        except gdrive.DriveError as exc:
+            raise ApiError(str(exc), status=exc.status) from exc
+        return {"build_id": build.id, "title": title, **made, "google": gdrive.status()}
 
     def export_guide_html(self, build_id: str, variant: str = "") -> Path:
         with self.lock:
@@ -1463,6 +1480,18 @@ def _redact_secret(text: str) -> str:
         key = ""
     if key and len(key) >= 8:
         text = text.replace(key, "***")
+    try:
+        secret = gdrive.load_client().get("client_secret") or ""
+    except Exception:  # noqa: BLE001
+        secret = ""
+    if secret and len(secret) >= 8:
+        text = text.replace(secret, "***")
+    try:
+        token = gdrive.load_token().get("access_token") or ""
+    except Exception:  # noqa: BLE001
+        token = ""
+    if token and len(token) >= 16:
+        text = text.replace(token, "***")
     return text
 
 
@@ -1555,6 +1584,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": True, **state.seasons_payload(query.get("game"))})
         if path == "/api/settings":
             return self._json({"ok": True, "settings": state.ai_settings(), "version": __version__})
+        if path == "/api/google":
+            return self._json({"ok": True, "google": state.google_status()})
         if path == "/api/ai-guide":
             return self._json({"ok": True, **state.ai_guide_get(query.get("build_id", ""), query.get("season", ""))})
         if path == "/api/ai-guide/html":
@@ -1670,6 +1701,15 @@ class Handler(BaseHTTPRequestHandler):
                 open_it=bool(payload.get("open")))})
         if path == "/api/ai-guide/clear":
             return self._json({"ok": True, **state.ai_guide_clear(payload.get("build_id", ""))})
+        if path == "/api/google/client":
+            return self._json({"ok": True, "google": state.save_google_client(payload)})
+        if path == "/api/google/connect":
+            return self._json({"ok": True, "google": state.google_connect()})
+        if path == "/api/google/disconnect":
+            return self._json({"ok": True, "google": state.google_disconnect()})
+        if path == "/api/ai-guide/drive":
+            return self._json({"ok": True, **state.ai_guide_upload_drive(
+                payload.get("build_id", ""), str(payload.get("folder") or ""))})
         if path == "/api/analyze":
             return self._json({"ok": True, **state.analyze(payload)})
         if path == "/api/patch/text":
