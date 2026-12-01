@@ -83,8 +83,8 @@
   },
   "poison-holy-relic-necro": {
    "kind": "cross",
-   "label": "CoC 금단의 의식 어쌔신 (전직 변경 후)",
-   "note": "큐레이션이 정한 전환 목표. 전직을 오컬티스트에서 어쌔신으로 바꾸는 경로다.",
+   "label": "CoC 금단의 의식 어쌔신 (새 그림자 캐릭터)",
+   "note": "전환 목표. 93레벨 어쌔신 구성이라 마녀(네크로맨서)에서 전직으로 갈 수 없다 — 그림자 캐릭터를 새로 키우는 목표다.",
    "source": "coc-forbidden-rite-assassin",
    "set_title": "",
    "code_file": "ceiling/poison-holy-relic-necro.txt",
