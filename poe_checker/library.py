@@ -18,6 +18,7 @@ KINDS = {
     "ceiling": "고점 목표(전환 전용)",
     "poe2": "PoE2 스타터",
     "custom": "직접 추가",
+    "archive": "시즌 대표 빌드",
 }
 
 
@@ -46,6 +47,7 @@ class BuildEntry:
     note: str = ""
     code_file: str = ""
     code: str = ""
+    season: str = ""
 
     @property
     def kind_label(self) -> str:
@@ -80,6 +82,8 @@ class BuildEntry:
             out["code_file"] = self.code_file
         if self.code:
             out["code"] = self.code
+        if self.season:
+            out["season"] = self.season
         return out
 
     @classmethod
@@ -96,6 +100,7 @@ class BuildEntry:
             note=data.get("note", ""),
             code_file=data.get("code_file", ""),
             code=data.get("code", ""),
+            season=str(data.get("season") or ""),
         )
 
 
@@ -237,7 +242,7 @@ class BuildLibrary:
         return f"{base}-{index}"
 
     def add(self, source: str, *, name: str = "", kind: str = "custom", note: str = "",
-            game: str | None = None) -> BuildEntry:
+            game: str | None = None, season: str = "") -> BuildEntry:
         """pobb.in URL·PoB 코드·XML 파일을 검사한 뒤 라이브러리에 추가한다."""
         source = (source or "").strip()
         if not source:
@@ -260,6 +265,7 @@ class BuildLibrary:
             source=source if source.startswith("http") else "직접 입력",
             note=note,
             code=stored,
+            season=str(season or ""),
         )
         self.builds.append(entry)
         self._profiles[entry.id] = profile
@@ -300,6 +306,7 @@ class BuildLibrary:
                         "level": profile.level or "",
                         "main": ", ".join(profile.main_skill_names[:2]),
                         "tree": profile.tree_version,
+                        "season": build.season,
                         "error": "",
                     }
                 )
@@ -315,6 +322,7 @@ class BuildLibrary:
                         "level": "",
                         "main": "",
                         "tree": "",
+                        "season": build.season,
                         "error": str(exc),
                     }
                 )

@@ -25,6 +25,7 @@ from . import (
     APP_NAME,
     APP_TITLE,
     __version__,
+    ai_guide,
     analysis,
     catalog,
     ceiling,
@@ -41,6 +42,7 @@ from . import (
     pob,
     recommend,
     report,
+    seasons as seasons_mod,
     startup,
 )
 
@@ -548,8 +550,13 @@ class ServerHandle:
 class AppState:
     """UI 가 쓰는 단일 상태(라이브러리·현재 결과·패치노트 피드)."""
 
-    def __init__(self, library: library_mod.BuildLibrary | None = None):
+    def __init__(self, library: library_mod.BuildLibrary | None = None,
+                 archive: seasons_mod.Archive | None = None):
         self.library = library if library is not None else _load_library_safely()
+        self.archive = archive if archive is not None else seasons_mod.Archive()
+        self.season_choice: dict[str, str] = {
+            game: seasons_mod.current_id(game) for game in datafiles.GAMES
+        }
         self.game = datafiles.GAME_POE1
         self.result: analysis.AnalysisResult | None = None
         self.feed: news.NewsFeed | None = None
@@ -577,6 +584,51 @@ class AppState:
     def set_game(self, game: str) -> str:
         self.game = datafiles.normalize_game(game)
         return self.game
+
+    # -- 시즌 -------------------------------------------------------------
+    def selected_season(self, game: str | None = None) -> str:
+        target = datafiles.normalize_game(game or self.game)
+        season_id = self.season_choice.get(target) or seasons_mod.current_id(target)
+        if seasons_mod.find(target, season_id) is None:
+            season_id = seasons_mod.current_id(target)
+            self.season_choice[target] = season_id
+        return season_id
+
+    def set_season(self, season_id: str, game: str | None = None) -> str:
+        target = datafiles.normalize_game(game or self.game)
+        if seasons_mod.find(target, season_id) is None:
+            raise ApiError("이 게임에 없는 시즌입니다.")
+        self.season_choice[target] = season_id
+        return season_id
+
+    def season_counts(self, game: str) -> dict[str, int]:
+        target = datafiles.normalize_game(game)
+        current = seasons_mod.current_id(target)
+        counts: dict[str, int] = {}
+        for season in seasons_mod.seasons(target):
+            if season.id == current:
+                counts[season.id] = len(self._library_for_season(target, current))
+            else:
+                counts[season.id] = self.archive.count(target, season.id)
+        return counts
+
+    def seasons_payload(self, game: str | None = None) -> dict:
+        target = datafiles.normalize_game(game or self.game)
+        counts = self.season_counts(target)
+        rows = [season.as_dict(builds=counts.get(season.id, 0))
+                for season in seasons_mod.seasons(target)]
+        return {
+            "game": target,
+            "current": seasons_mod.current_id(target),
+            "selected": self.selected_season(target),
+            "seasons": rows,
+        }
+
+    def _library_for_season(self, game: str, season_id: str) -> list[library_mod.BuildEntry]:
+        current = seasons_mod.current_id(game)
+        rows = [b for b in self.library.builds_for(game)
+                if (b.season or current) == season_id]
+        return rows
 
     def _library_counts(self) -> dict:
         rows = self.library.builds
@@ -627,6 +679,9 @@ class AppState:
                     for game in datafiles.GAMES
                 ],
                 "game": self.game,
+                "season": self.selected_season(),
+                "seasons": self.seasons_payload(),
+                "ai": ai_guide.public_settings(),
                 "library": {
                     "path": str(self.library.path),
                     "counts": self._library_counts(),
@@ -636,66 +691,106 @@ class AppState:
             }
 
     # -- 빌드 -------------------------------------------------------------
-    def builds(self, game: str | None = None) -> dict:
+    def builds(self, game: str | None = None, season_id: str | None = None) -> dict:
         target = datafiles.normalize_game(game) if game else self.game
+        season = seasons_mod.resolve(target, season_id or self.selected_season(target))
+        season_key = season.id if season else ""
+        current = seasons_mod.current_id(target)
+        archived = bool(season_key and season_key != current)
         custom_ids = {b.id for b in self.library.builds if b.kind == "custom"}
         mine_ids = {b.id for b in self.library.builds if b.kind in ("custom", "character")}
-        rows = []
-        for row in self.library.rows(target):
-            row = dict(row)
-            row["custom"] = row["id"] in custom_ids
-            row["mine"] = row["id"] in mine_ids
-            entry = self.library.get(row["id"])
-            row["origin"] = entry.origin if entry else ""
-            row["note"] = entry.note if entry else ""
-            row["source"] = entry.source if entry else ""
-            row["has_code"] = bool(entry and entry.code)
-            game = datafiles.normalize_game(row.get("game_key") or target)
-            row["class_ko"] = korean.translate_name(game, row.get("class") or "")
-            row["main_ko"] = ", ".join(
-                korean.translate_name(game, name)
-                for name in (row.get("main") or "").split(", ")
-                if name
-            )
-            plan = ceiling.plan_for(row["id"])
-            row["plan"] = plan.as_dict() if plan else {}
-            # 카드 겉면(v1.6.1): 코어템 거래소 배지·예상 자본·체크리스트 총수
-            row["surface"] = ceiling_report.surface(row["id"])
-            high = ceiling_pob.info(row["id"])
-            row["ceiling"] = (
-                {
-                    "available": True,
-                    "label": high.label,
-                    "kind": high.kind,
-                    "kind_label": high.kind_label,
-                    "stats_valid": high.stats_valid,
-                    "level": high.level,
-                }
-                if high
-                else {"available": False}
-            )
-            rows.append(row)
+        if archived:
+            rows = self.archive.rows(target, season_key)
+            season_builds = self._library_for_season(target, season_key)
+            lib_rows = ({row["id"]: dict(row) for row in self.library.rows(target)}
+                        if season_builds else {})
+            for entry in season_builds:
+                row = lib_rows.get(entry.id)
+                if row is None:
+                    continue
+                row["custom"] = row["id"] in custom_ids
+                row["mine"] = row["id"] in mine_ids
+                row["archived"] = False
+                row["origin"] = entry.origin
+                row["note"] = entry.note
+                row["source"] = entry.source
+                row["has_code"] = bool(entry.code)
+                row["class_ko"] = korean.translate_name(target, row.get("class") or "")
+                row["main_ko"] = ", ".join(
+                    korean.translate_name(target, name)
+                    for name in (row.get("main") or "").split(", ")
+                    if name
+                )
+                rows.append(row)
+        else:
+            rows = []
+            for row in self.library.rows(target):
+                row = dict(row)
+                if (row.get("season") or current) != current:
+                    continue
+                row["season"] = current
+                row["archived"] = False
+                row["custom"] = row["id"] in custom_ids
+                row["mine"] = row["id"] in mine_ids
+                entry = self.library.get(row["id"])
+                row["origin"] = entry.origin if entry else ""
+                row["note"] = entry.note if entry else ""
+                row["source"] = entry.source if entry else ""
+                row["has_code"] = bool(entry and entry.code)
+                game_key = datafiles.normalize_game(row.get("game_key") or target)
+                row["class_ko"] = korean.translate_name(game_key, row.get("class") or "")
+                row["main_ko"] = ", ".join(
+                    korean.translate_name(game_key, name)
+                    for name in (row.get("main") or "").split(", ")
+                    if name
+                )
+                plan = ceiling.plan_for(row["id"])
+                row["plan"] = plan.as_dict() if plan else {}
+                # 카드 겉면(v1.6.1): 코어템 거래소 배지·예상 자본·체크리스트 총수
+                row["surface"] = ceiling_report.surface(row["id"])
+                high = ceiling_pob.info(row["id"])
+                row["ceiling"] = (
+                    {
+                        "available": True,
+                        "label": high.label,
+                        "kind": high.kind,
+                        "kind_label": high.kind_label,
+                        "stats_valid": high.stats_valid,
+                        "level": high.level,
+                    }
+                    if high
+                    else {"available": False}
+                )
+                rows.append(row)
         builtin = 0
         bundled = self.library._read_bundled() if hasattr(self.library, "_read_bundled") else None
         if bundled:
-            builtin = len([b for b in bundled.get("builds", []) if datafiles.normalize_game(b.get("game")) == target])
+            builtin = len([b for b in bundled.get("builds", [])
+                           if datafiles.normalize_game(b.get("game")) == target
+                           and (b.get("season") or current) == current])
         return {
             "game": target,
+            "season": season.as_dict() if season else None,
+            "season_id": season_key,
+            "archived": archived,
             "builds": rows,
             "count": len(rows),
             "builtin": builtin,
-            "custom": len([r for r in rows if r["custom"]]),
+            "custom": len([r for r in rows if r.get("custom")]),
             "library_path": str(self.library.path),
         }
 
     def add_build(self, source: str, *, name: str = "", game: str | None = None,
-                  kind: str = "custom") -> dict:
+                  kind: str = "custom", season_id: str | None = None) -> dict:
         source = (source or "").strip()
         if not source:
             raise ApiError("PoB 코드나 pobb.in 주소를 입력해 주세요.")
         with self.lock:
+            target_game = datafiles.normalize_game(game or self.game)
+            season_key = seasons_mod.resolve(target_game, season_id or self.selected_season(target_game))
             try:
-                entry = self.library.add(source, name=name, kind=kind, game=game)
+                entry = self.library.add(source, name=name, kind=kind, game=game,
+                                         season=season_key.id if season_key else "")
             except (pob.PobError, library_mod.LibraryError) as exc:
                 raise ApiError(str(exc)) from exc
             except Exception as exc:  # noqa: BLE001 - 네트워크·디코딩 오류
@@ -708,6 +803,7 @@ class AppState:
             "name": entry.name,
             "game": entry.game,
             "kind": entry.kind_label,
+            "season": entry.season,
         }
 
     def remove_build(self, build_id: str) -> dict:
@@ -1063,6 +1159,8 @@ class AppState:
             raise ApiError("빌드를 골라 주세요.")
         build = self.library.get(build_id)
         if build is None:
+            build = self.archive.get(build_id)
+        if build is None:
             raise ApiError("라이브러리에 없는 빌드입니다.", status=404)
         if str(variant).lower() in ("high", "ceiling"):
             made = ceiling_pob.guide_for(build_id)
@@ -1070,14 +1168,29 @@ class AppState:
                 raise ApiError("이 빌드에는 고점 PoB가 없습니다.", status=404)
             return made
         try:
-            return guide_mod.build_guide(build, result=self.result)
+            made = guide_mod.build_guide(build, result=self.result)
         except Exception as exc:  # noqa: BLE001
             raise ApiError(f"가이드를 만들지 못했습니다: {exc}", status=500) from exc
+        if str(build.season or "") and str(build.season) != seasons_mod.current_id(build.game):
+            # 과거 시즌 빌드에 현재 시즌 패치 판정을 붙이면 오해를 준다(아카이브에는 패치 배너 없음).
+            made.patch = None
+            made.fit_reason = ""
+        return made
 
     def guide(self, build_id: str, variant: str = "") -> dict:
         with self.lock:
             made = self._guide(build_id, variant)
             data = guide_payload(made)
+            build = self.library.get(build_id) or self.archive.get(build_id)
+            season = seasons_mod.resolve(made.game, build.season if build else "")
+            if season is not None:
+                if season.id != seasons_mod.current_id(made.game):
+                    # 과거 시즌 빌드에 현재 버전 라벨("PoE1 3.30")을 붙이지 않는다.
+                    data["game_label"] = datafiles.GAME_LABELS.get(made.game, made.game)
+                data["season"] = season.id
+                data["season_label"] = season.label
+                data["season_summary"] = season.summary
+                data["archived"] = season.id != seasons_mod.current_id(made.game)
             if str(variant).lower() in ("high", "ceiling"):
                 info = ceiling_pob.info(build_id)
                 data["variant"] = "high"
@@ -1123,8 +1236,111 @@ class AppState:
     def guide_source(self, build_id: str) -> str:
         build = self.library.get((build_id or "").strip())
         if build is None:
+            build = self.archive.get((build_id or "").strip())
+        if build is None:
             raise ApiError("라이브러리에 없는 빌드입니다.", status=404)
         return build.source or ""
+
+    # -- AI 가이드 (제미나이) ---------------------------------------------
+    def _ai_build(self, build_id: str) -> tuple[library_mod.BuildEntry, seasons_mod.Season | None]:
+        build_id = (build_id or "").strip()
+        if not build_id:
+            raise ApiError("빌드를 골라 주세요.")
+        build = self.library.get(build_id) or self.archive.get(build_id)
+        if build is None:
+            raise ApiError("라이브러리에 없는 빌드입니다.", status=404)
+        season = seasons_mod.resolve(build.game, build.season or self.selected_season(build.game))
+        return build, season
+
+    def ai_settings(self) -> dict:
+        return ai_guide.public_settings()
+
+    def save_ai_settings(self, payload: dict) -> dict:
+        api_key = payload.get("api_key")
+        model = payload.get("model")
+        try:
+            ai_guide.save_config(
+                api_key=None if api_key is None else str(api_key).strip(),
+                model=None if model is None else str(model).strip(),
+            )
+        except ai_guide.AIError as exc:
+            raise ApiError(str(exc)) from exc
+        return ai_guide.public_settings()
+
+    def test_ai(self, payload: dict) -> dict:
+        api_key = payload.get("api_key")
+        model = payload.get("model")
+        try:
+            result = ai_guide.test_connection(
+                api_key=None if api_key is None else str(api_key).strip(),
+                model=None if model is None else str(model).strip(),
+            )
+        except ai_guide.AIError as exc:
+            raise ApiError(str(exc), status=exc.status) from exc
+        return result
+
+    def ai_guide_get(self, build_id: str, season_id: str = "") -> dict:
+        build, season = self._ai_build(build_id)
+        season_key = str(season.id if season else (season_id or ""))
+        cached = ai_guide.load_cached(build.id, season_key)
+        return {
+            "build_id": build.id,
+            "build_name": build.name,
+            "season": season_key,
+            "season_label": season.label if season else "",
+            "guide": cached.as_dict() if cached else None,
+            "settings": ai_guide.public_settings(),
+        }
+
+    def ai_guide_generate(self, build_id: str, *, regenerate: bool = False) -> dict:
+        build, season = self._ai_build(build_id)
+        try:
+            made = self._guide(build.id)
+        except ApiError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            raise ApiError(f"PoB를 읽지 못해 AI 가이드를 만들 수 없습니다: {exc}", status=500) from exc
+        try:
+            generation = ai_guide.generate(made, season, regenerate=regenerate)
+        except ai_guide.AIError as exc:
+            raise ApiError(str(exc), status=exc.status) from exc
+        return {
+            "build_id": build.id,
+            "build_name": build.name,
+            "season": str(season.id if season else build.season),
+            "season_label": season.label if season else "",
+            "guide": generation.as_dict(),
+            "settings": ai_guide.public_settings(),
+        }
+
+    def ai_guide_export(self, build_id: str, fmt: str = "html", *, open_it: bool = False) -> dict:
+        build, season = self._ai_build(build_id)
+        season_key = str(season.id if season else build.season)
+        generation = ai_guide.load_cached(build.id, season_key)
+        if generation is None:
+            raise ApiError("먼저 AI 가이드를 생성해 주세요.", status=409)
+        generation.build_name = build.name
+        fmt = (fmt or "html").lower()
+        if fmt in ("md", "markdown", "txt"):
+            path = ai_guide.export_markdown(generation)
+            kind = "markdown"
+        else:
+            path = ai_guide.export_html(generation)
+            kind = "html"
+        opened = False
+        if open_it:
+            try:
+                import webbrowser
+
+                opened = webbrowser.open(path.resolve().as_uri())
+            except Exception:  # noqa: BLE001
+                opened = False
+        return {"path": str(path), "format": kind, "opened": bool(opened), "build_id": build.id}
+
+    def ai_guide_clear(self, build_id: str) -> dict:
+        build, season = self._ai_build(build_id)
+        season_key = str(season.id if season else build.season)
+        return {"build_id": build.id, "cleared": ai_guide.clear_cached(build.id, season_key)}
 
     def export_guide_html(self, build_id: str, variant: str = "") -> Path:
         with self.lock:
@@ -1237,6 +1453,19 @@ def _json_bytes(data) -> bytes:
     return json.dumps(_clean_numbers(data), ensure_ascii=False, allow_nan=False).encode("utf-8")
 
 
+def _redact_secret(text: str) -> str:
+    """오류 문구에 API 키·키가 들어간 URL 이 남지 않게 한다."""
+    text = str(text or "")
+    text = re.sub(r"([?&]key=)[^&\s\"']+", r"\1***", text)
+    try:
+        key = ai_guide.load_config().get("api_key") or ""
+    except Exception:  # noqa: BLE001
+        key = ""
+    if key and len(key) >= 8:
+        text = text.replace(key, "***")
+    return text
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = f"PoE-Starter-Checker/{__version__}"
     protocol_version = "HTTP/1.1"
@@ -1259,11 +1488,11 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):  # pragma: no cover
             pass
 
+    def _error(self, message: str, status: int = 400) -> None:
+        self._json({"ok": False, "error": _redact_secret(message)}, status)
+
     def _json(self, data, status: int = 200) -> None:
         self._send(status, _json_bytes(data), "application/json; charset=utf-8")
-
-    def _error(self, message: str, status: int = 400) -> None:
-        self._json({"ok": False, "error": message}, status)
 
     # -- 공통 ------------------------------------------------------------
     @property
@@ -1321,7 +1550,24 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/state":
             return self._json({"ok": True, **state.state()})
         if path == "/api/builds":
-            return self._json({"ok": True, **state.builds(query.get("game"))})
+            return self._json({"ok": True, **state.builds(query.get("game"), query.get("season"))})
+        if path == "/api/seasons":
+            return self._json({"ok": True, **state.seasons_payload(query.get("game"))})
+        if path == "/api/settings":
+            return self._json({"ok": True, "settings": state.ai_settings(), "version": __version__})
+        if path == "/api/ai-guide":
+            return self._json({"ok": True, **state.ai_guide_get(query.get("build_id", ""), query.get("season", ""))})
+        if path == "/api/ai-guide/html":
+            payload = state.ai_guide_get(query.get("build_id", ""), query.get("season", ""))
+            guide = payload.get("guide")
+            if not guide:
+                raise ApiError("먼저 AI 가이드를 생성해 주세요.", status=409)
+            generation = ai_guide.Generation(
+                content=guide.get("content", ""), model=guide.get("model", ""),
+                created_at=guide.get("created_at", ""), build_id=payload["build_id"],
+                season=payload.get("season", ""), build_name=payload.get("build_name", ""),
+            )
+            return self._json({"ok": True, "html": ai_guide.render_html(generation)})
         if path == "/api/news":
             refresh = str(query.get("refresh", "")).lower() in ("1", "true", "yes")
             return self._json({"ok": True, **state.news(game=query.get("game"), refresh=refresh)})
@@ -1405,6 +1651,25 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/game":
             game = state.set_game(payload.get("game") or datafiles.GAME_POE1)
             return self._json({"ok": True, "game": game, "state": state.state()})
+        if path == "/api/season":
+            game = datafiles.normalize_game(payload.get("game") or state.game)
+            season_id = state.set_season(payload.get("season") or payload.get("id") or "", game)
+            return self._json({"ok": True, "game": game, "season": season_id,
+                               "seasons": state.seasons_payload(game),
+                               "builds": state.builds(game, season_id)})
+        if path == "/api/settings":
+            return self._json({"ok": True, "settings": state.save_ai_settings(payload)})
+        if path == "/api/settings/test":
+            return self._json({"ok": True, **state.test_ai(payload), "settings": state.ai_settings()})
+        if path == "/api/ai-guide/generate":
+            return self._json({"ok": True, **state.ai_guide_generate(
+                payload.get("build_id", ""), regenerate=bool(payload.get("regenerate")))})
+        if path == "/api/ai-guide/export":
+            return self._json({"ok": True, **state.ai_guide_export(
+                payload.get("build_id", ""), payload.get("format", "html"),
+                open_it=bool(payload.get("open")))})
+        if path == "/api/ai-guide/clear":
+            return self._json({"ok": True, **state.ai_guide_clear(payload.get("build_id", ""))})
         if path == "/api/analyze":
             return self._json({"ok": True, **state.analyze(payload)})
         if path == "/api/patch/text":
@@ -1417,6 +1682,7 @@ class Handler(BaseHTTPRequestHandler):
                 name=payload.get("name", ""),
                 game=payload.get("game") or None,
                 kind=payload.get("kind") or "custom",
+                season_id=payload.get("season") or None,
             )})
         if path == "/api/library/remove":
             return self._json({"ok": True, **state.remove_build(payload.get("id", ""))})

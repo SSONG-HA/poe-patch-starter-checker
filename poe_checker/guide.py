@@ -41,7 +41,8 @@ SLOT_ORDER = [
 
 _COLOR_RE = re.compile(r"\^(?:x[0-9A-Fa-f]{6}|.)")
 _AFFIX_TAG_RE = re.compile(r"\{[^}]*\}")
-_PLACEHOLDER_NAMES = {"new item", "new item (copy)", "new item (copy 2)"}
+_PLACEHOLDER_NAMES = {"new item", "new item (copy)", "new item (copy 2)",
+                      "campaign", "campaign quiver from vendor", "ring a", "ring b"}
 _RULE_RE = re.compile(r"^[\s~=*_\-]{3,}$")
 # PoB 가 아이템 본문에 끼워 넣는 내부 키 — 화면에 보여 줄 게 아니라서 버린다.
 _META_PREFIXES = (
@@ -871,11 +872,18 @@ def parse_item_text(text: str, *, slot: str = "", item_id: str = "",
         found_en, found_ko = korean_mod.find_base(game, name)
         if found_en:
             base = found_en
+    # PoB 아이템 이름에 붙은 세트 표기("(ACT 6+) Hrimsorrow", "0.4 Buffed Hyrri's Ire")는
+    # 아이템 이름이 아니므로 떼어 낸다(표시 품질).
+    name = re.sub(r"^(?:\([^)]*\)\s*)+", "", name).strip() or name
+    name = re.sub(r"^\d+(?:\.\d+)?\s+Buffed\s+", "", name, flags=re.I).strip() or name
     name_ko = ""
     if kind in ("unique", "relic"):
         # 고유 아이템은 사전에 넣은 이름 표를 먼저 본다(변형 접두어·별명 대응).
         name_ko = korean(game, "uniques", name) or korean_mod.translate_name(game, name)
     base_ko = korean_mod.translate(game, base) if base else ""
+    if not base_ko and base:
+        # "Two-Stone Ring (Fire/Cold)" 처럼 괄호 설명이 붙은 베이스는 괄호를 떼고 다시 본다.
+        base_ko = korean_mod.translate(game, re.sub(r"\s*\([^)]*\)\s*$", "", base).strip())
     return ItemInfo(
         slot=slot,
         rarity=rarity,

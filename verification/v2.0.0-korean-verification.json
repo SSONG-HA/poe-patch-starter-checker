@@ -1,0 +1,1027 @@
+{
+  "tool": "PoE-Patch-Starter-Checker",
+  "version": "2.0.0",
+  "builds": [
+    {
+      "id": "rf-chieftain-current",
+      "name": "작열 광선 RF 치프틴 (내 캐릭터 · 최신)",
+      "game": "poe1",
+      "total": 580,
+      "korean": 580,
+      "archived": false
+    },
+    {
+      "id": "rf-chieftain-330",
+      "name": "작열 광선 RF 치프틴 (내 캐릭터 · 11-24)",
+      "game": "poe1",
+      "total": 567,
+      "korean": 567,
+      "archived": false
+    },
+    {
+      "id": "rf-chieftain-pohx",
+      "name": "RF 치프틴 (Pohx SRI)",
+      "game": "poe1",
+      "total": 838,
+      "korean": 838,
+      "archived": false
+    },
+    {
+      "id": "poison-holy-relic-necro",
+      "name": "중독 신성한 유물 네크로맨서 (Bula)",
+      "game": "poe1",
+      "total": 259,
+      "korean": 259,
+      "archived": false
+    },
+    {
+      "id": "dominating-blow-guardian",
+      "name": "지배의 맹타 가디언 (ArminYou)",
+      "game": "poe1",
+      "total": 1498,
+      "korean": 1498,
+      "archived": false
+    },
+    {
+      "id": "tornado-inquisitor",
+      "name": "회오리 인퀴지터 (BalorMage)",
+      "game": "poe1",
+      "total": 877,
+      "korean": 877,
+      "archived": false
+    },
+    {
+      "id": "eviscerate-elementalist",
+      "name": "내장 적출 점화 엘리멘탈리스트 (Desmo Saze)",
+      "game": "poe1",
+      "total": 1827,
+      "korean": 1827,
+      "archived": false
+    },
+    {
+      "id": "static-strike-guardian",
+      "name": "정전기 타격 가디언 (Alohaa)",
+      "game": "poe1",
+      "total": 841,
+      "korean": 841,
+      "archived": false
+    },
+    {
+      "id": "poison-concoction-pathfinder",
+      "name": "독성 혼합물 패스파인더 (DapperDD)",
+      "game": "poe1",
+      "total": 326,
+      "korean": 326,
+      "archived": false
+    },
+    {
+      "id": "bladefall-impaling-pathfinder",
+      "name": "꿰뚫기의 칼날비 패스파인더 (DapperDD 교체)",
+      "game": "poe1",
+      "total": 449,
+      "korean": 449,
+      "archived": false
+    },
+    {
+      "id": "cold-dot-spellslinger-elementalist",
+      "name": "냉기 도트 스펠슬링어 엘리멘탈리스트 (Jungroan)",
+      "game": "poe1",
+      "total": 709,
+      "korean": 709,
+      "archived": false
+    },
+    {
+      "id": "stormburst-totem-hierophant",
+      "name": "폭풍 점사 토템 하이로펀트 (aer0)",
+      "game": "poe1",
+      "total": 1440,
+      "korean": 1440,
+      "archived": false
+    },
+    {
+      "id": "incinerate-venting-elementalist",
+      "name": "소각 분출 엘리멘탈리스트 (smokie_777)",
+      "game": "poe1",
+      "total": 619,
+      "korean": 619,
+      "archived": false
+    },
+    {
+      "id": "animate-weapon-ranged-necromancer",
+      "name": "무기 소환 원거리 네크로맨서 (3.30)",
+      "game": "poe1",
+      "total": 306,
+      "korean": 306,
+      "archived": false
+    },
+    {
+      "id": "generals-cry-lacerate-champion",
+      "name": "장군의 함성 절단 챔피언 (3.30)",
+      "game": "poe1",
+      "total": 247,
+      "korean": 247,
+      "archived": false
+    },
+    {
+      "id": "static-strike-slayer",
+      "name": "정전기 타격 슬레이어 (3.30)",
+      "game": "poe1",
+      "total": 233,
+      "korean": 233,
+      "archived": false
+    },
+    {
+      "id": "smite-armor-stacker-luminary",
+      "name": "강타 방어구 중첩 루미너리 (3.30)",
+      "game": "poe1",
+      "total": 630,
+      "korean": 630,
+      "archived": false
+    },
+    {
+      "id": "arc-crab-totems-reliquarian",
+      "name": "연쇄 번개 게 토템 렐리쿼리언 (3.30)",
+      "game": "poe1",
+      "total": 264,
+      "korean": 264,
+      "archived": false
+    },
+    {
+      "id": "explosive-arrow-ballista-hierophant",
+      "name": "폭발 화살 발리스타 하이로펀트 (3.30)",
+      "game": "poe1",
+      "total": 490,
+      "korean": 490,
+      "archived": false
+    },
+    {
+      "id": "boneshatter-juggernaut",
+      "name": "뼈 분쇄 저거넛 (Zizaran)",
+      "game": "poe1",
+      "total": 720,
+      "korean": 720,
+      "archived": false
+    },
+    {
+      "id": "luminary-merc-aurabit",
+      "name": "오라 지원형 루미너리 (3.30)",
+      "game": "poe1",
+      "total": 2978,
+      "korean": 2978,
+      "archived": false
+    },
+    {
+      "id": "static-strike-assassin-sogl",
+      "name": "정전기 타격 어쌔신 리그 스타터 (Zish SSoGL)",
+      "game": "poe1",
+      "total": 583,
+      "korean": 583,
+      "archived": false
+    },
+    {
+      "id": "coc-forbidden-rite-assassin",
+      "name": "CoC 금단의 의식 어쌔신 (MrJim 저예산)",
+      "game": "poe1",
+      "total": 239,
+      "korean": 239,
+      "archived": false
+    },
+    {
+      "id": "impending-doom-elementalist",
+      "name": "멸망 폭발 엘리멘탈리스트 (Doom Blast)",
+      "game": "poe1",
+      "total": 278,
+      "korean": 278,
+      "archived": false
+    },
+    {
+      "id": "dual-strike-gladiator",
+      "name": "쌍수 타격 글래디에이터 (Ephemeral Edge)",
+      "game": "poe1",
+      "total": 270,
+      "korean": 270,
+      "archived": false
+    },
+    {
+      "id": "poe2-spark-stormweaver",
+      "name": "전기불꽃 스톰위버 (animeprincess)",
+      "game": "poe2",
+      "total": 327,
+      "korean": 327,
+      "archived": false
+    },
+    {
+      "id": "poe2-permafrost-witchhunter",
+      "name": "영구 결빙 볼트 위치헌터 (Chem)",
+      "game": "poe2",
+      "total": 810,
+      "korean": 810,
+      "archived": false
+    },
+    {
+      "id": "poe2-explosive-grenade-witchhunter",
+      "name": "폭발 유탄 위치헌터 (0.5)",
+      "game": "poe2",
+      "total": 292,
+      "korean": 292,
+      "archived": false
+    },
+    {
+      "id": "poe2-martial-artist-monk",
+      "name": "마셜 아티스트 몽크 레벨링 (Ghost Activity)",
+      "game": "poe2",
+      "total": 542,
+      "korean": 542,
+      "archived": false
+    },
+    {
+      "id": "poe2-falling-thunder-monk",
+      "name": "떨어지는 천둥 마셜 아티스트 몽크 (Spraahz)",
+      "game": "poe2",
+      "total": 346,
+      "korean": 346,
+      "archived": false
+    },
+    {
+      "id": "poe2-ice-strike-amazon",
+      "name": "얼음 타격 아마존 (Taaki)",
+      "game": "poe2",
+      "total": 469,
+      "korean": 469,
+      "archived": false
+    },
+    {
+      "id": "poe2-chaos-flicker-chayula",
+      "name": "점멸 타격 애컬라이트 오브 차율라 (0.5)",
+      "game": "poe2",
+      "total": 414,
+      "korean": 414,
+      "archived": false
+    },
+    {
+      "id": "poe2-pathfinder-spark",
+      "name": "전기불꽃 패스파인더 (0.5)",
+      "game": "poe2",
+      "total": 300,
+      "korean": 300,
+      "archived": false
+    },
+    {
+      "id": "poe2-twister-gemling",
+      "name": "돌개바람 젬링 리저네어 (snoobae85)",
+      "game": "poe2",
+      "total": 316,
+      "korean": 316,
+      "archived": false
+    },
+    {
+      "id": "poe2-gemling-twister",
+      "name": "돌개바람 젬링 리저네어 (mwExile)",
+      "game": "poe2",
+      "total": 288,
+      "korean": 288,
+      "archived": false
+    },
+    {
+      "id": "poe2-minion-infernalist",
+      "name": "소환수 인퍼널리스트 (Thyworm SSF)",
+      "game": "poe2",
+      "total": 3036,
+      "korean": 3036,
+      "archived": false
+    },
+    {
+      "id": "poe2-lightning-spear-tactician",
+      "name": "번개 창 택티션 (Snap)",
+      "game": "poe2",
+      "total": 210,
+      "korean": 210,
+      "archived": false
+    },
+    {
+      "id": "holy-flame-totem-hiero-329",
+      "name": "신성한 화염 토템 하이로펀트 (aer0)",
+      "game": "poe1",
+      "total": 235,
+      "korean": 235,
+      "archived": true
+    },
+    {
+      "id": "holy-relic-necro-329",
+      "name": "신념의 신성한 유물 네크로맨서 (3.29)",
+      "game": "poe1",
+      "total": 478,
+      "korean": 474,
+      "archived": true
+    },
+    {
+      "id": "winter-orb-elem-329",
+      "name": "겨울 보주 엘리멘탈리스트 (Fubgun)",
+      "game": "poe1",
+      "total": 602,
+      "korean": 596,
+      "archived": true
+    },
+    {
+      "id": "spark-luminary-329",
+      "name": "전기불꽃 루미너리 (Tanjar)",
+      "game": "poe1",
+      "total": 106,
+      "korean": 105,
+      "archived": true
+    },
+    {
+      "id": "kinetic-fusillade-hiero-328",
+      "name": "역학 일제 사격 발리스타 하이로펀트 (Palsteron · Zizaran)",
+      "game": "poe1",
+      "total": 488,
+      "korean": 488,
+      "archived": true
+    },
+    {
+      "id": "bl-orbiting-hiero-328",
+      "name": "공전의 구형 번개 하이로펀트 (PlayerNo7)",
+      "game": "poe1",
+      "total": 212,
+      "korean": 212,
+      "archived": true
+    },
+    {
+      "id": "rf-chieftain-328",
+      "name": "정의의 화염 치프틴 (Pohx)",
+      "game": "poe1",
+      "total": 101,
+      "korean": 101,
+      "archived": true
+    },
+    {
+      "id": "ek-massacre-elem-328",
+      "name": "도륙의 천상의 단도 엘리멘탈리스트 (Kankar)",
+      "game": "poe1",
+      "total": 317,
+      "korean": 302,
+      "archived": true
+    },
+    {
+      "id": "lightning-arrow-elementalist-327",
+      "name": "번개 화살 엘리멘탈리스트 (DapanoTv)",
+      "game": "poe1",
+      "total": 107,
+      "korean": 106,
+      "archived": true
+    },
+    {
+      "id": "reap-trickster-327",
+      "name": "낫질 트릭스터 (FearlessDumb0)",
+      "game": "poe1",
+      "total": 126,
+      "korean": 122,
+      "archived": true
+    },
+    {
+      "id": "kb-clustering-necro-327",
+      "name": "군집의 역학 폭발 네크로맨서 (jungroan)",
+      "game": "poe1",
+      "total": 130,
+      "korean": 130,
+      "archived": true
+    },
+    {
+      "id": "ground-slam-slayer-327",
+      "name": "지동의 대지 강타 슬레이어 (PhazePlays)",
+      "game": "poe1",
+      "total": 640,
+      "korean": 625,
+      "archived": true
+    },
+    {
+      "id": "bladestorm-gladiator-326",
+      "name": "불확실성의 칼날 폭풍 글래디에이터 (lifewithoutpants)",
+      "game": "poe1",
+      "total": 503,
+      "korean": 502,
+      "archived": true
+    },
+    {
+      "id": "popcorn-srs-necro-326",
+      "name": "격노의 유령 폭발 네크로맨서 (Vashthalas)",
+      "game": "poe1",
+      "total": 116,
+      "korean": 114,
+      "archived": true
+    },
+    {
+      "id": "cold-bv-elementalist-326",
+      "name": "냉기 칼날 소용돌이 엘리멘탈리스트 (Chronic_Painless)",
+      "game": "poe1",
+      "total": 617,
+      "korean": 604,
+      "archived": true
+    },
+    {
+      "id": "volcanic-fissure-berserker-326",
+      "name": "구불거림의 화산 균열 버서커 (Crouching_Tuna)",
+      "game": "poe1",
+      "total": 105,
+      "korean": 103,
+      "archived": true
+    },
+    {
+      "id": "explosive-grenade-deadeye-04",
+      "name": "폭발 유탄 데드아이 (Lolcohol)",
+      "game": "poe2",
+      "total": 310,
+      "korean": 310,
+      "archived": true
+    },
+    {
+      "id": "poisonburst-amazon-04",
+      "name": "독 폭발 화살 아마존 (Definitiv)",
+      "game": "poe2",
+      "total": 708,
+      "korean": 698,
+      "archived": true
+    },
+    {
+      "id": "spark-stormweaver-04",
+      "name": "전기불꽃 스톰위버 (0.4)",
+      "game": "poe2",
+      "total": 140,
+      "korean": 140,
+      "archived": true
+    },
+    {
+      "id": "oil-grenade-witchhunter-04",
+      "name": "기름 유탄 위치헌터 (jungroan)",
+      "game": "poe2",
+      "total": 141,
+      "korean": 141,
+      "archived": true
+    },
+    {
+      "id": "reap-bloodmage-03",
+      "name": "낫질 블러드 메이지 (Lolcohol)",
+      "game": "poe2",
+      "total": 155,
+      "korean": 153,
+      "archived": true
+    },
+    {
+      "id": "lightning-arrow-deadeye-03",
+      "name": "번개 화살 + 피뢰침 데드아이 (Empyrian)",
+      "game": "poe2",
+      "total": 142,
+      "korean": 139,
+      "archived": true
+    },
+    {
+      "id": "flame-wall-titan-03",
+      "name": "화염 벽 타이탄 (PoE 포럼 빌드 오브 더 위크)",
+      "game": "poe2",
+      "total": 127,
+      "korean": 125,
+      "archived": true
+    },
+    {
+      "id": "whirling-slash-ritualist-02",
+      "name": "소용돌이 베기 리추얼리스트 (Perra Gaming)",
+      "game": "poe2",
+      "total": 111,
+      "korean": 104,
+      "archived": true
+    },
+    {
+      "id": "artillery-gemling-02",
+      "name": "포대 쇠뇌 젬링 리저네어 (0.2)",
+      "game": "poe2",
+      "total": 116,
+      "korean": 103,
+      "archived": true
+    },
+    {
+      "id": "perfect-strike-smith-02",
+      "name": "완벽한 타격 키타바의 대장장이 (0.2)",
+      "game": "poe2",
+      "total": 155,
+      "korean": 145,
+      "archived": true
+    },
+    {
+      "id": "ember-fusillade-bloodmage-02",
+      "name": "불씨 일제 사격 블러드 메이지 (Goratha)",
+      "game": "poe2",
+      "total": 94,
+      "korean": 89,
+      "archived": true
+    },
+    {
+      "id": "spark-deadeye-01",
+      "name": "전기불꽃 데드아이 (Macdri)",
+      "game": "poe2",
+      "total": 73,
+      "korean": 67,
+      "archived": true
+    },
+    {
+      "id": "ice-strike-invoker-01",
+      "name": "얼음 타격 인보커 (Sarge2)",
+      "game": "poe2",
+      "total": 113,
+      "korean": 98,
+      "archived": true
+    },
+    {
+      "id": "spark-infernalist-01",
+      "name": "악마 형상 전기불꽃 인퍼널리스트 (Starlight)",
+      "game": "poe2",
+      "total": 116,
+      "korean": 95,
+      "archived": true
+    }
+  ],
+  "total": 32812,
+  "korean": 32654,
+  "rate": 99.518,
+  "residual": [
+    {
+      "where": "gem",
+      "text": "Arcane Tempo",
+      "count": 7
+    },
+    {
+      "where": "item-mod",
+      "text": "Currently has 0 Charges",
+      "count": 5
+    },
+    {
+      "where": "gem",
+      "text": "Martial Tempo",
+      "count": 5
+    },
+    {
+      "where": "gem",
+      "text": "Magnified Effect",
+      "count": 5
+    },
+    {
+      "where": "gem",
+      "text": "Primal Armament",
+      "count": 4
+    },
+    {
+      "where": "gem",
+      "text": "Herald of the Hive",
+      "count": 3
+    },
+    {
+      "where": "item-title",
+      "text": "Spiking Uulgraft",
+      "count": 3
+    },
+    {
+      "where": "item-mod",
+      "text": "Skills used by this Graft deal 185% increased Damage",
+      "count": 3
+    },
+    {
+      "where": "item-title",
+      "text": "Molten Xophgraft",
+      "count": 3
+    },
+    {
+      "where": "item-mod",
+      "text": "Damaging Ailments deal damage 11% faster",
+      "count": 3
+    },
+    {
+      "where": "item-mod",
+      "text": "Skills used by this Graft have 35% increased Cooldown Recovery Rate",
+      "count": 3
+    },
+    {
+      "where": "item-mod",
+      "text": "Quality (Life Modifiers): +20%",
+      "count": 3
+    },
+    {
+      "where": "gem",
+      "text": "Cannibalism",
+      "count": 3
+    },
+    {
+      "where": "gem",
+      "text": "Overabundance",
+      "count": 3
+    },
+    {
+      "where": "gem",
+      "text": "Strip Away",
+      "count": 3
+    },
+    {
+      "where": "gem",
+      "text": "Scattershot",
+      "count": 3
+    },
+    {
+      "where": "gem",
+      "text": "Aspect of the Crab",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "(3-5)% increased Elemental Damage per Power charge",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "50% increased damage with hits against chilled enemies",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Your Maximum Frenzy Charges is equal to your Maximum Power Charges",
+      "count": 2
+    },
+    {
+      "where": "gem",
+      "text": "Summon Void Spawn",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Flask effect is not removed when Unreserved Mana is Filled",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Flask effect does not Queue",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Curse Enemies with Socketed Hex Curse Gem on Hit",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Adds 1 to 5 Lightning damage to Attacks",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Gain (10-15) Mana per Enemy Killed",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "(200-250)% Increased Evasion Rating",
+      "count": 2
+    },
+    {
+      "where": "gem",
+      "text": "Nova Projectiles",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Excess Life Recovery added as Guard for 10 seconds",
+      "count": 2
+    },
+    {
+      "where": "gem",
+      "text": "Reach",
+      "count": 2
+    },
+    {
+      "where": "gem",
+      "text": "Cold Infusion",
+      "count": 2
+    },
+    {
+      "where": "gem",
+      "text": "Lightning Infusion",
+      "count": 2
+    },
+    {
+      "where": "gem",
+      "text": "Conduction",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Consumes 10 of 75 Charges on use",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "Currently has 75 Charges",
+      "count": 2
+    },
+    {
+      "where": "item-mod",
+      "text": "+(100-150) to Ward",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Gain 3 Charge when you are Hit by an Enemy",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "All Damage from Critical Strikes can apply Cold Ailments during effect",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Quality (Physical and Chaos Damage Modifiers): +20%",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Nearby Enemies have -12% to Fire Resistance",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Currently has 45 Charges",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Currently has 65 Charges",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Currently has 50 Charges",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Recover 3% of Energy Shield when you Kill an Enemy during Effect",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "+37% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Shriveled Knuckle",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Charred Husk",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Skills used by this Graft deal 153% increased Damage",
+      "count": 1
+    },
+    {
+      "where": "gem",
+      "text": "Thirst for Blood",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Consumes Socketed Support Gems when they reach Maximum Level",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Can Consume 4 Support Gems",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "13% increased Movement Speed during Flask effect",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "19% chance to Freeze, Shock and Ignite during Flask effect",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "20% Increased Global Critical Strike Chance",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "30% of Physical Damage from Hits taken as Cold Damage during Flask effect",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "20% of Physical Damage from Hits taken as Cold Damage during Flask effect",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "(10-15)% of Physical Damage from Hits taken as Cold Damage during Flask effect",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "14% increased Movement Speed during Flask effect",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "+60% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Damage penetrates Fire Resistance equal to your overcapped Fire Resistance",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Reflects opposite Ring",
+      "count": 1
+    },
+    {
+      "where": "item-flag",
+      "text": "Mirrored",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "This item gains bonuses from Socketed Items as though it was a Body Armour",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Possessed by Spirit Of The Bear for (10-20) seconds on use",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "+112 to Maximum Life",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Possessed by Spirit Of The Cat for 19 seconds on use",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "You have no Elemental Resistances",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Enemies in your Presence have no Elemental Resistances",
+      "count": 1
+    },
+    {
+      "where": "gem",
+      "text": "Fast Forward",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Gain 209 Guard during Effect",
+      "count": 1
+    },
+    {
+      "where": "gem",
+      "text": "Defy",
+      "count": 1
+    },
+    {
+      "where": "gem",
+      "text": "Enraged Warcry",
+      "count": 1
+    },
+    {
+      "where": "gem",
+      "text": "Overpower",
+      "count": 1
+    },
+    {
+      "where": "gem",
+      "text": "Brink",
+      "count": 1
+    },
+    {
+      "where": "gem",
+      "text": "Chaos Infusion",
+      "count": 1
+    },
+    {
+      "where": "gem",
+      "text": "Wildshards",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Expert Tribal Mask",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Expert Waxed Jacket",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Expert Hunting Shoes",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "(40-80)% increased bonuses gained from Equipped Rings",
+      "count": 1
+    },
+    {
+      "where": "gem",
+      "text": "Profusion",
+      "count": 1
+    },
+    {
+      "where": "gem",
+      "text": "Pin",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Corruption Cry",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Dragon Shelter",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Plague Suit",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Domination Trail",
+      "count": 1
+    },
+    {
+      "where": "gem",
+      "text": "Impetus",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Phoenix Halo",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Eagle Clutches",
+      "count": 1
+    },
+    {
+      "where": "item-title",
+      "text": "Plague League",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Lasts 3.90 Seconds",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Consumes 80 of 119 Charges on use",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Currently has 119 Charges",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Grants Immunity to Freeze",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Recovers 369 Life over 5 Seconds",
+      "count": 1
+    },
+    {
+      "where": "item-mod",
+      "text": "Recovers 529 Mana over 3 Seconds",
+      "count": 1
+    }
+  ]
+}

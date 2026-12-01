@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "game": "poe2",
+  "season": "0.2",
+  "builds": [
+    {
+      "id": "whirling-slash-ritualist-02",
+      "name": "소용돌이 베기 리추얼리스트 (Perra Gaming)",
+      "kind": "starter",
+      "game": "poe2",
+      "season": "0.2",
+      "origin": "Perra Gaming · 0.2",
+      "source": "https://pobb.in/JRM_JzYr625Y",
+      "note": "0.2 사냥의 서막 스타터. 소용돌이 베기로 창을 돌리며 격노를 쌓아 밀어붙이는 리추얼리스트 구성이다.",
+      "code_file": "archive/builds/whirling-slash-ritualist-02.txt",
+      "class": "Huntress",
+      "ascendancy": "Ritualist",
+      "level": 90,
+      "main": [
+        "Whirling Slash",
+        "Berserk"
+      ],
+      "tree": "0_2"
+    },
+    {
+      "id": "artillery-gemling-02",
+      "name": "포대 쇠뇌 젬링 리저네어 (0.2)",
+      "kind": "archive",
+      "game": "poe2",
+      "season": "0.2",
+      "origin": "0.2 대표 빌드",
+      "source": "https://pobb.in/Q9Nq4tZX_WqG",
+      "note": "0.2 대표 원거리 빌드. 포대 쇠뇌를 여러 개 깔아 화력을 겹치는 젬링 리저네어 구성이다.",
+      "code_file": "archive/builds/artillery-gemling-02.txt",
+      "class": "Mercenary",
+      "ascendancy": "Gemling Legionnaire",
+      "level": 95,
+      "main": [
+        "Artillery Ballista",
+        "Frost Bomb"
+      ],
+      "tree": "0_2"
+    },
+    {
+      "id": "perfect-strike-smith-02",
+      "name": "완벽한 타격 키타바의 대장장이 (0.2)",
+      "kind": "starter",
+      "game": "poe2",
+      "season": "0.2",
+      "origin": "ExiledRatLord · 0.2",
+      "source": "https://pobb.in/__u3raLLBHxx",
+      "note": "0.2 사냥의 서막 근접 스타터. 완벽한 타격과 뼈 분쇄를 번갈아 넣는 키타바의 대장장이 구성이다.",
+      "code_file": "archive/builds/perfect-strike-smith-02.txt",
+      "class": "Warrior",
+      "ascendancy": "Smith of Kitava",
+      "level": 94,
+      "main": [
+        "Perfect Strike",
+        "Boneshatter",
+        "Orb of Storms"
+      ],
+      "tree": "0_2"
+    },
+    {
+      "id": "ember-fusillade-bloodmage-02",
+      "name": "불씨 일제 사격 블러드 메이지 (Goratha)",
+      "kind": "archive",
+      "game": "poe2",
+      "season": "0.2",
+      "origin": "Goratha · 0.2",
+      "source": "https://pobb.in/9UcQp5KupZ00",
+      "note": "0.2 대표 주문 빌드. 불씨 일제 사격을 혈마법사의 생명력 소모로 연사하는 구성이다.",
+      "code_file": "archive/builds/ember-fusillade-bloodmage-02.txt",
+      "class": "Witch",
+      "ascendancy": "Blood Mage",
+      "level": 95,
+      "main": [
+        "Ember Fusillade"
+      ],
+      "tree": "0_2"
+    }
+  ]
+}

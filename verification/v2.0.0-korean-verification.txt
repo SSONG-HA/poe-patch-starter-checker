@@ -1,0 +1,83 @@
+========================================================================================
+ PoE 패치노트 스타터 검증기 v2.0.0 — 게임 용어 한국어화 실측
+========================================================================================
+현재 시즌 빌드 37개 · 표시 문자열 25418줄
+  한국어 표기: 25418줄 (100.00%)
+과거 시즌 아카이브 30개 · 표시 문자열 7384줄
+  한국어 표기: 7226줄 (97.86%) — 옛 PoE2 젬·고유 모드 영문 표기는 원문 유지
+전체 67개 · 32812줄 · 99.52%
+영문 잔여: 158줄 / 서로 다른 문장 96개
+
+[번역률 낮은 빌드 10]
+   81.90%    95/116   악마 형상 전기불꽃 인퍼널리스트 (Starlight) (poe2)
+   86.73%    98/113   얼음 타격 인보커 (Sarge2) (poe2)
+   88.79%   103/116   포대 쇠뇌 젬링 리저네어 (0.2) (poe2)
+   91.78%    67/73    전기불꽃 데드아이 (Macdri) (poe2)
+   93.55%   145/155   완벽한 타격 키타바의 대장장이 (0.2) (poe2)
+   93.69%   104/111   소용돌이 베기 리추얼리스트 (Perra Gaming) (poe2)
+   94.68%    89/94    불씨 일제 사격 블러드 메이지 (Goratha) (poe2)
+   95.27%   302/317   도륙의 천상의 단도 엘리멘탈리스트 (Kankar) (poe1)
+   96.83%   122/126   낫질 트릭스터 (FearlessDumb0) (poe1)
+   97.66%   625/640   지동의 대지 강타 슬레이어 (PhazePlays) (poe1)
+
+[영문 잔여 상위 60]
+     7× [gem] Arcane Tempo
+     5× [item-mod] Currently has 0 Charges
+     5× [gem] Martial Tempo
+     5× [gem] Magnified Effect
+     4× [gem] Primal Armament
+     3× [gem] Herald of the Hive
+     3× [item-title] Spiking Uulgraft
+     3× [item-mod] Skills used by this Graft deal 185% increased Damage
+     3× [item-title] Molten Xophgraft
+     3× [item-mod] Damaging Ailments deal damage 11% faster
+     3× [item-mod] Skills used by this Graft have 35% increased Cooldown Recovery Rate
+     3× [item-mod] Quality (Life Modifiers): +20%
+     3× [gem] Cannibalism
+     3× [gem] Overabundance
+     3× [gem] Strip Away
+     3× [gem] Scattershot
+     2× [gem] Aspect of the Crab
+     2× [item-mod] (3-5)% increased Elemental Damage per Power charge
+     2× [item-mod] 50% increased damage with hits against chilled enemies
+     2× [item-mod] Your Maximum Frenzy Charges is equal to your Maximum Power Charges
+     2× [gem] Summon Void Spawn
+     2× [item-mod] Flask effect is not removed when Unreserved Mana is Filled
+     2× [item-mod] Flask effect does not Queue
+     2× [item-mod] Curse Enemies with Socketed Hex Curse Gem on Hit
+     2× [item-mod] Adds 1 to 5 Lightning damage to Attacks
+     2× [item-mod] Gain (10-15) Mana per Enemy Killed
+     2× [item-mod] (200-250)% Increased Evasion Rating
+     2× [gem] Nova Projectiles
+     2× [item-mod] Excess Life Recovery added as Guard for 10 seconds
+     2× [gem] Reach
+     2× [gem] Cold Infusion
+     2× [gem] Lightning Infusion
+     2× [gem] Conduction
+     2× [item-mod] Consumes 10 of 75 Charges on use
+     2× [item-mod] Currently has 75 Charges
+     1× [item-mod] +(100-150) to Ward
+     1× [item-mod] Gain 3 Charge when you are Hit by an Enemy
+     1× [item-mod] All Damage from Critical Strikes can apply Cold Ailments during effect
+     1× [item-mod] Quality (Physical and Chaos Damage Modifiers): +20%
+     1× [item-mod] Nearby Enemies have -12% to Fire Resistance
+     1× [item-mod] Currently has 45 Charges
+     1× [item-mod] Currently has 65 Charges
+     1× [item-mod] Currently has 50 Charges
+     1× [item-mod] Recover 3% of Energy Shield when you Kill an Enemy during Effect
+     1× [item-mod] +37% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby
+     1× [item-title] Shriveled Knuckle
+     1× [item-title] Charred Husk
+     1× [item-mod] Skills used by this Graft deal 153% increased Damage
+     1× [gem] Thirst for Blood
+     1× [item-mod] Consumes Socketed Support Gems when they reach Maximum Level
+     1× [item-mod] Can Consume 4 Support Gems
+     1× [item-mod] 13% increased Movement Speed during Flask effect
+     1× [item-mod] 19% chance to Freeze, Shock and Ignite during Flask effect
+     1× [item-mod] 20% Increased Global Critical Strike Chance
+     1× [item-mod] 30% of Physical Damage from Hits taken as Cold Damage during Flask effect
+     1× [item-mod] 20% of Physical Damage from Hits taken as Cold Damage during Flask effect
+     1× [item-mod] (10-15)% of Physical Damage from Hits taken as Cold Damage during Flask effect
+     1× [item-mod] 14% increased Movement Speed during Flask effect
+     1× [item-mod] +60% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby
+     1× [item-mod] Damage penetrates Fire Resistance equal to your overcapped Fire Resistance

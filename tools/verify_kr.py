@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from poe_checker import __version__, ceiling_pob, ceiling_roadmap, guide, korean, library  # noqa: E402
+from poe_checker import __version__, ceiling_pob, ceiling_roadmap, datafiles, guide, korean, library, seasons  # noqa: E402
 
 _ALPHA = re.compile(r"[A-Za-z]")
 
@@ -58,7 +58,17 @@ def scan(limit: int | None = None) -> tuple[Counter2, list[dict]]:
     lib = library.BuildLibrary.load()
     counter = Counter2()
     rows: list[dict] = []
-    builds = lib.builds[:limit] if limit else lib.builds
+    builds = list(lib.builds)
+    archived_ids: set[str] = set()
+    archive = seasons.Archive()
+    for game in datafiles.GAMES:
+        for season in seasons.seasons(game):
+            counter.add(season.label, "season")
+            if not season.current:
+                entries = archive.builds(game, season.id)
+                archived_ids.update(entry.id for entry in entries)
+                builds.extend(entries)
+    builds = builds[:limit] if limit else builds
     for entry in builds:
         before_total, before_ko = counter.total, counter.korean
         try:
@@ -129,6 +139,7 @@ def scan(limit: int | None = None) -> tuple[Counter2, list[dict]]:
                 "game": game,
                 "total": counter.total - before_total,
                 "korean": counter.korean - before_ko,
+                "archived": entry.id in archived_ids,
             }
         )
     return counter, rows
@@ -139,8 +150,21 @@ def report_text(counter: Counter2, rows: list[dict]) -> str:
     out.append("=" * 88)
     out.append(f" PoE 패치노트 스타터 검증기 v{__version__} — 게임 용어 한국어화 실측")
     out.append("=" * 88)
-    out.append(f"대상 빌드: {len(rows)}개 · 표시 문자열 {counter.total}줄")
-    out.append(f"한국어 표기: {counter.korean}줄 ({counter.rate:.2f}%)")
+    current_rows = [r for r in rows if not r.get("archived") and not r.get("error")]
+    archive_rows = [r for r in rows if r.get("archived") and not r.get("error")]
+
+    def _rate(subset):
+        total = sum(r["total"] for r in subset)
+        ko = sum(r["korean"] for r in subset)
+        return total, ko, (ko / total * 100.0 if total else 100.0)
+
+    c_total, c_ko, c_rate = _rate(current_rows)
+    a_total, a_ko, a_rate = _rate(archive_rows)
+    out.append(f"현재 시즌 빌드 {len(current_rows)}개 · 표시 문자열 {c_total}줄")
+    out.append(f"  한국어 표기: {c_ko}줄 ({c_rate:.2f}%)")
+    out.append(f"과거 시즌 아카이브 {len(archive_rows)}개 · 표시 문자열 {a_total}줄")
+    out.append(f"  한국어 표기: {a_ko}줄 ({a_rate:.2f}%) — 옛 PoE2 젬·고유 모드 영문 표기는 원문 유지")
+    out.append(f"전체 {len(rows)}개 · {counter.total}줄 · {counter.rate:.2f}%")
     residual = sum(counter.english.values())
     out.append(f"영문 잔여: {residual}줄 / 서로 다른 문장 {len(counter.english)}개")
     out.append("")
@@ -166,8 +190,8 @@ def report_text(counter: Counter2, rows: list[dict]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--json", default=str(ROOT / "verification" / "v1.6.1-korean-verification.json"))
-    parser.add_argument("--text", default=str(ROOT / "verification" / "v1.6.1-korean-verification.txt"))
+    parser.add_argument("--json", default=str(ROOT / "verification" / "v2.0.0-korean-verification.json"))
+    parser.add_argument("--text", default=str(ROOT / "verification" / "v2.0.0-korean-verification.txt"))
     parser.add_argument("--limit", type=int, default=None, help="빌드 수 제한(빠른 확인용)")
     args = parser.parse_args(argv)
 

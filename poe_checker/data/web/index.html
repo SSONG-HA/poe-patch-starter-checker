@@ -30,6 +30,8 @@
   <symbol id="i-clipboard" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M8 4h8v3H8zM6 6h2M16 6h2v15H6V6"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 11h6M9 15h6"/></symbol>
   <symbol id="i-diamond" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 2.8 21 9l-9 12.2L3 9l9-6.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6" d="M3 9h18M8.5 2.8 6 9l6 12.2M15.5 2.8 18 9l-6 12.2"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="m19.4 13.5 1.6 1.2-1.8 3.1-1.9-.7a7.7 7.7 0 0 1-2.2 1.3l-.3 2h-3.6l-.3-2a7.7 7.7 0 0 1-2.2-1.3l-1.9.7-1.8-3.1 1.6-1.2a7.8 7.8 0 0 1 0-2.6L3 9.7l1.8-3.1 1.9.7A7.7 7.7 0 0 1 8.9 6l.3-2h3.6l.3 2a7.7 7.7 0 0 1 2.2 1.3l1.9-.7 1.8 3.1-1.6 1.2a7.8 7.8 0 0 1 0 2.6Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.4l1.9 5.8 5.8 1.9-5.8 1.9L12 17.8l-1.9-5.8L4.3 10l5.8-1.9L12 2.4Z"/><path fill="currentColor" opacity=".55" d="M18.6 15.2l.9 2.7 2.7.9-2.7.9-.9 2.7-.9-2.7-2.7-.9 2.7-.9.9-2.7Z"/></symbol>
 </svg>
 
 <div class="progress-line" id="progress-line"></div>
@@ -44,7 +46,7 @@
           <h1>PoE 패치노트 스타터 검증기</h1>
           <div class="brand-sub">
             <span class="ver">v__APP_VERSION__</span>
-            <span>Day 1 · poe.ninja 없이 패치노트만으로 생존·상향 확인</span>
+            <span>Day 1 패치 검증 · 5시즌 아카이브 · AI 가이드</span>
           </div>
         </div>
       </div>
@@ -63,11 +65,17 @@
         <button class="btn subtle" id="btn-save" title="검사 결과를 Markdown/JSON/TXT 로 저장">
           <svg><use href="#i-save"/></svg><span>결과 저장</span>
         </button>
+        <button class="btn subtle icon" id="btn-settings" title="설정 · Gemini API 키">
+          <svg><use href="#i-gear"/></svg>
+        </button>
       </div>
     </div>
 
     <div class="toolbar-row">
       <div class="segmented" id="game-switch" role="tablist" aria-label="게임 선택"></div>
+      <div class="season-select">
+        <select id="season-select" aria-label="시즌 선택" title="시즌(리그) 선택"></select>
+      </div>
       <div class="patch-select">
         <select id="patch-select" aria-label="공식 패치노트 선택">
           <option value="">패치노트 목록을 불러오는 중…</option>
@@ -137,7 +145,19 @@
 
         <div class="kpi-grid" id="kpi-grid"></div>
 
-        <div class="panel">
+        <div class="panel archive-panel" id="archive-panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h3 id="archive-title">시즌 아카이브</h3>
+              <p class="sub" id="archive-sub">과거 시즌 대표 스타터와 실제 PoB 코드를 그대로 열어 봅니다.</p>
+            </div>
+            <span class="pill" id="archive-count">0개</span>
+          </div>
+          <div class="season-note" id="archive-note"></div>
+          <div class="rec-grid" id="archive-grid"></div>
+        </div>
+
+        <div class="panel" id="rec-panel">
           <div class="panel-head">
             <div>
               <h3>추천 스타터 TOP</h3>
@@ -202,6 +222,9 @@
           </div>
           <div class="head-actions">
             <span class="mini" id="guide-summary"></span>
+            <button class="btn ai" id="btn-ai-guide" title="이 빌드의 PoB 자료로 제미나이 가이드 문서를 만듭니다">
+              <svg><use href="#i-spark"/></svg><span>AI 가이드 문서 생성</span>
+            </button>
           </div>
         </div>
         <div class="split">

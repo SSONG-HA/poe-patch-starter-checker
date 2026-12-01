@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "game": "poe2",
+  "season": "0.4",
+  "builds": [
+    {
+      "id": "explosive-grenade-deadeye-04",
+      "name": "폭발 유탄 데드아이 (Lolcohol)",
+      "kind": "starter",
+      "game": "poe2",
+      "season": "0.4",
+      "origin": "Lolcohol · 0.4",
+      "source": "https://pobb.in/Iud7HPyPdg6O",
+      "note": "0.4 바알의 운명 SSF 스타터. 폭발 유탄과 섬광 유탄을 깔고 기본 사격으로 터뜨리는 수류탄 데드아이 구성이다.",
+      "code_file": "archive/builds/explosive-grenade-deadeye-04.txt",
+      "class": "Ranger",
+      "ascendancy": "Deadeye",
+      "level": 95,
+      "main": [
+        "Explosive Grenade",
+        "Cluster Grenade",
+        "Flash Grenade"
+      ],
+      "tree": "0_3"
+    },
+    {
+      "id": "poisonburst-amazon-04",
+      "name": "독 폭발 화살 아마존 (Definitiv)",
+      "kind": "starter",
+      "game": "poe2",
+      "season": "0.4",
+      "origin": "Definitiv · 0.4",
+      "source": "https://pobb.in/FZroxvm_MBql",
+      "note": "0.4 리그 스타터. 독 폭발 화살과 맹독 성장으로 중독을 겹치는 아마존 구성이며 패스파인더로도 운용할 수 있다.",
+      "code_file": "archive/builds/poisonburst-amazon-04.txt",
+      "class": "Huntress",
+      "ascendancy": "Amazon",
+      "level": 88,
+      "main": [
+        "Poisonburst Arrow",
+        "Toxic Growth",
+        "Gas Arrow"
+      ],
+      "tree": "0_3"
+    },
+    {
+      "id": "spark-stormweaver-04",
+      "name": "전기불꽃 스톰위버 (0.4)",
+      "kind": "archive",
+      "game": "poe2",
+      "season": "0.4",
+      "origin": "0.4 대표 빌드",
+      "source": "https://pobb.in/q-oLmzM5-NT_",
+      "note": "0.4 바알의 운명 시즌 전기불꽃 스톰위버. 폭풍의 구슬과 전기불꽃을 함께 굴리는 원소 주문 구성이다.",
+      "code_file": "archive/builds/spark-stormweaver-04.txt",
+      "class": "Sorceress",
+      "ascendancy": "Stormweaver",
+      "level": 97,
+      "main": [
+        "Spark",
+        "Orb of Storms",
+        "Comet"
+      ],
+      "tree": "0_4"
+    },
+    {
+      "id": "oil-grenade-witchhunter-04",
+      "name": "기름 유탄 위치헌터 (jungroan)",
+      "kind": "archive",
+      "game": "poe2",
+      "season": "0.4",
+      "origin": "jungroan · 0.4",
+      "source": "https://pobb.in/cYTZTyW1eL5H",
+      "note": "0.4 대표 석궁 빌드. 기름 유탄과 석궁 사격을 조합해 화상을 겹치는 위치헌터 구성이다.",
+      "code_file": "archive/builds/oil-grenade-witchhunter-04.txt",
+      "class": "Mercenary",
+      "ascendancy": "Witchhunter",
+      "level": 96,
+      "main": [
+        "Crossbow Shot",
+        "Oil Grenade",
+        "Incinerate"
+      ],
+      "tree": "0_4"
+    }
+  ]
+}

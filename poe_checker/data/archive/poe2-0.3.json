@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "game": "poe2",
+  "season": "0.3",
+  "builds": [
+    {
+      "id": "reap-bloodmage-03",
+      "name": "낫질 블러드 메이지 (Lolcohol)",
+      "kind": "starter",
+      "game": "poe2",
+      "season": "0.3",
+      "origin": "Lolcohol · 0.3",
+      "source": "https://pobb.in/VAGAQ4QdtLIP",
+      "note": "0.3 떠오르는 심연 리그 스타터. 낫질로 회복하며 버티고 뼈 우리로 적을 묶는 혈마법사 구성이다.",
+      "code_file": "archive/builds/reap-bloodmage-03.txt",
+      "class": "Witch",
+      "ascendancy": "Blood Mage",
+      "level": 95,
+      "main": [
+        "Reap",
+        "Bone Cage",
+        "Sigil of Power"
+      ],
+      "tree": "0_3"
+    },
+    {
+      "id": "lightning-arrow-deadeye-03",
+      "name": "번개 화살 + 피뢰침 데드아이 (Empyrian)",
+      "kind": "starter",
+      "game": "poe2",
+      "season": "0.3",
+      "origin": "Empyrian · 0.3",
+      "source": "https://pobb.in/z8jK5SGP1tCA",
+      "note": "0.3 리그 스타터. 번개 화살로 피뢰침을 터뜨려 단일 피해를 뽑는 데드아이 구성이다.",
+      "code_file": "archive/builds/lightning-arrow-deadeye-03.txt",
+      "class": "Ranger",
+      "ascendancy": "Deadeye",
+      "level": 99,
+      "main": [
+        "Lightning Arrow",
+        "Lightning Rod",
+        "Tornado Shot"
+      ],
+      "tree": "0_3"
+    },
+    {
+      "id": "flame-wall-titan-03",
+      "name": "화염 벽 타이탄 (PoE 포럼 빌드 오브 더 위크)",
+      "kind": "archive",
+      "game": "poe2",
+      "season": "0.3",
+      "origin": "Path of Exile · 0.3",
+      "source": "https://pobb.in/53p4yf2fSxPK",
+      "note": "0.3 빌드 오브 더 위크로 소개된 타이탄. 화염 벽·서리 폭탄·폭풍의 구슬을 조합해 화력을 겹친다.",
+      "code_file": "archive/builds/flame-wall-titan-03.txt",
+      "class": "Warrior",
+      "ascendancy": "Titan",
+      "level": 99,
+      "main": [
+        "Flame Wall",
+        "Frost Bomb",
+        "Orb of Storms"
+      ],
+      "tree": "0_3"
+    }
+  ]
+}

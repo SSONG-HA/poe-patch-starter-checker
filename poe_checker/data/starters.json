@@ -9,7 +9,8 @@
       "origin": "내 빌드 · 2026-11-27",
       "source": "https://pobb.in/OWo-55L1tWbA",
       "note": "정우 님 95레벨 치프틴 최신 PoB(2026-11-27 15:27 점검본). 제물의 작열 광선 토템 + RF.",
-      "code_file": "builds/rf-chieftain-current.txt"
+      "code_file": "builds/rf-chieftain-current.txt",
+      "season": "3.30"
     },
     {
       "id": "rf-chieftain-330",
@@ -19,7 +20,8 @@
       "origin": "내 빌드 · 2026-11-24",
       "source": "https://pobb.in/5VPv477qQmkr",
       "note": "2026-11-24 갱신본. 제웅 4부위, 방패 Hate Ward, 3.30 트리.",
-      "code_file": "builds/rf-chieftain-330.txt"
+      "code_file": "builds/rf-chieftain-330.txt",
+      "season": "3.30"
     },
     {
       "id": "rf-chieftain-pohx",
@@ -29,7 +31,8 @@
       "origin": "Pohx · 3.30",
       "source": "https://pobb.in/Y6jHZomP3qPi",
       "note": "Pohx의 3.30 RF 로드아웃. 코드 저장 시점 트리 표기는 3_29.",
-      "code_file": "builds/rf-chieftain-pohx.txt"
+      "code_file": "builds/rf-chieftain-pohx.txt",
+      "season": "3.30"
     },
     {
       "id": "poison-holy-relic-necro",
@@ -39,7 +42,8 @@
       "origin": "Bula · 3.30",
       "source": "https://pobb.in/Na035hGPLxLx",
       "note": "중독 신성한 유물 + 강철의 창. 트리 표기 3_29.",
-      "code_file": "builds/poison-holy-relic-necro.txt"
+      "code_file": "builds/poison-holy-relic-necro.txt",
+      "season": "3.30"
     },
     {
       "id": "dominating-blow-guardian",
@@ -49,7 +53,8 @@
       "origin": "ArminYou · 3.30",
       "source": "https://pobb.in/1oDia2RSD4ku",
       "note": "Dominating Blow of Inspiring + 소환수. 트리 표기 3_29.",
-      "code_file": "builds/dominating-blow-guardian.txt"
+      "code_file": "builds/dominating-blow-guardian.txt",
+      "season": "3.30"
     },
     {
       "id": "tornado-inquisitor",
@@ -59,7 +64,8 @@
       "origin": "BalorMage · 3.30",
       "source": "https://pobb.in/GtWMZtty-7o2",
       "note": "Tornado of Elemental Turbulence + Rathpith. 트리 표기 3_29.",
-      "code_file": "builds/tornado-inquisitor.txt"
+      "code_file": "builds/tornado-inquisitor.txt",
+      "season": "3.30"
     },
     {
       "id": "eviscerate-elementalist",
@@ -69,7 +75,8 @@
       "origin": "Desmo Saze · 3.30",
       "source": "https://pobb.in/EaARfgbK7QYl",
       "note": "Eviscerate 점화, Ephemeral Edge. 트리 표기 3_29.",
-      "code_file": "builds/eviscerate-elementalist.txt"
+      "code_file": "builds/eviscerate-elementalist.txt",
+      "season": "3.30"
     },
     {
       "id": "static-strike-guardian",
@@ -79,7 +86,8 @@
       "origin": "Alohaa · 3.30",
       "source": "https://pobb.in/0rKXrao_8pGM",
       "note": "Static Strike + Shockwave 가디언. 3.29 트리로 저장된 3.30 가이드 PoB.",
-      "code_file": "builds/static-strike-guardian.txt"
+      "code_file": "builds/static-strike-guardian.txt",
+      "season": "3.30"
     },
     {
       "id": "poison-concoction-pathfinder",
@@ -89,7 +97,8 @@
       "origin": "DapperDD · 3.30",
       "source": "https://pobb.in/Pb1QziUGW5SQ",
       "note": "Poisonous Concoction of Bouncing 리그 스타터.",
-      "code_file": "builds/poison-concoction-pathfinder.txt"
+      "code_file": "builds/poison-concoction-pathfinder.txt",
+      "season": "3.30"
     },
     {
       "id": "bladefall-impaling-pathfinder",
@@ -99,7 +108,8 @@
       "origin": "DapperDD · 3.30",
       "source": "https://pobb.in/Vt2dSIJuurwn",
       "note": "Bladefall of Impaling 우버 보스용 교체 로드아웃.",
-      "code_file": "builds/bladefall-impaling-pathfinder.txt"
+      "code_file": "builds/bladefall-impaling-pathfinder.txt",
+      "season": "3.30"
     },
     {
       "id": "cold-dot-spellslinger-elementalist",
@@ -109,7 +119,8 @@
       "origin": "Jungroan · 3.30",
       "source": "https://pobb.in/AadCGMhml9fa",
       "note": "Creeping Frost of Floes + Vortex 냉기 도트. 트리 표기 3_28.",
-      "code_file": "builds/cold-dot-spellslinger-elementalist.txt"
+      "code_file": "builds/cold-dot-spellslinger-elementalist.txt",
+      "season": "3.30"
     },
     {
       "id": "stormburst-totem-hierophant",
@@ -119,7 +130,8 @@
       "origin": "aer0 / Palsteron · 3.30",
       "source": "https://pobb.in/4SpZG4IzZogq",
       "note": "Storm Burst 토템 + Singularity. 트리 표기 3_29.",
-      "code_file": "builds/stormburst-totem-hierophant.txt"
+      "code_file": "builds/stormburst-totem-hierophant.txt",
+      "season": "3.30"
     },
     {
       "id": "incinerate-venting-elementalist",
@@ -129,7 +141,8 @@
       "origin": "smokie_777 · 3.30",
       "source": "https://pobb.in/WBamNpUW03yL",
       "note": "Incinerate of Venting SSF 우버 대응 빌드. 트리 표기 3_29.",
-      "code_file": "builds/incinerate-venting-elementalist.txt"
+      "code_file": "builds/incinerate-venting-elementalist.txt",
+      "season": "3.30"
     },
     {
       "id": "animate-weapon-ranged-necromancer",
@@ -139,7 +152,8 @@
       "origin": "3.30 인기 스타터 · poe.ninja 5위",
       "source": "https://pobb.in/rtTLjTEh1ky0",
       "note": "Animate Weapon of Ranged Arms + Feeding Frenzy.",
-      "code_file": "builds/animate-weapon-ranged-necromancer.txt"
+      "code_file": "builds/animate-weapon-ranged-necromancer.txt",
+      "season": "3.30"
     },
     {
       "id": "generals-cry-lacerate-champion",
@@ -149,7 +163,8 @@
       "origin": "3.30 검증 스타터",
       "source": "https://pobb.in/1TONbRrNbM-w",
       "note": "General's Cry + Lacerate of Butchering 챔피언.",
-      "code_file": "builds/generals-cry-lacerate-champion.txt"
+      "code_file": "builds/generals-cry-lacerate-champion.txt",
+      "season": "3.30"
     },
     {
       "id": "static-strike-slayer",
@@ -159,7 +174,8 @@
       "origin": "3.30 가이드 (트리 3_28)",
       "source": "https://pobb.in/OJJy1ScEuDhH",
       "note": "Static Strike 슬레이어 리그 스타터.",
-      "code_file": "builds/static-strike-slayer.txt"
+      "code_file": "builds/static-strike-slayer.txt",
+      "season": "3.30"
     },
     {
       "id": "smite-armor-stacker-luminary",
@@ -169,7 +185,8 @@
       "origin": "3.30 검증 스타터",
       "source": "https://pobb.in/dx239avt6A-O",
       "note": "Smite + 방어구 중첩 루미너리(Scion).",
-      "code_file": "builds/smite-armor-stacker-luminary.txt"
+      "code_file": "builds/smite-armor-stacker-luminary.txt",
+      "season": "3.30"
     },
     {
       "id": "arc-crab-totems-reliquarian",
@@ -179,7 +196,8 @@
       "origin": "3.30 신 전직 스타터",
       "source": "https://pobb.in/ZBb8nQQsiT7O",
       "note": "Reliquarian + Arc 토템(3.30 신규 전직).",
-      "code_file": "builds/arc-crab-totems-reliquarian.txt"
+      "code_file": "builds/arc-crab-totems-reliquarian.txt",
+      "season": "3.30"
     },
     {
       "id": "explosive-arrow-ballista-hierophant",
@@ -189,7 +207,8 @@
       "origin": "POEGuy · 3.30",
       "source": "https://pobb.in/zY5__MKcIUfb",
       "note": "Explosive Arrow + Ballista Totem.",
-      "code_file": "builds/explosive-arrow-ballista-hierophant.txt"
+      "code_file": "builds/explosive-arrow-ballista-hierophant.txt",
+      "season": "3.30"
     },
     {
       "id": "boneshatter-juggernaut",
@@ -199,7 +218,8 @@
       "origin": "Zizaran · 3.30",
       "source": "https://pobb.in/qRFk_VlQJyRx",
       "note": "Boneshatter of Complex Trauma 저거넛. 트리 표기 3_29.",
-      "code_file": "builds/boneshatter-juggernaut.txt"
+      "code_file": "builds/boneshatter-juggernaut.txt",
+      "season": "3.30"
     },
     {
       "id": "luminary-merc-aurabit",
@@ -209,7 +229,8 @@
       "origin": "3.30 검증 스타터",
       "source": "https://pobb.in/ebkcWV8iQUgW",
       "note": "Luminary(Scion) 오라 지원 + Flame Link.",
-      "code_file": "builds/luminary-merc-aurabit.txt"
+      "code_file": "builds/luminary-merc-aurabit.txt",
+      "season": "3.30"
     },
     {
       "id": "static-strike-assassin-sogl",
@@ -219,7 +240,8 @@
       "origin": "Zish · 3.30 SSoGL",
       "source": "https://pobb.in/K_mS_CBHgnGn",
       "note": "Shadow Assassin 리그 스타터. PoB 안에 액트1~10 트리와 캠페인·1일차 85·1주차 95·엔드게임 100 세트가 따로 들어 있다(트리 표기 3_29).",
-      "code_file": "builds/static-strike-assassin-sogl.txt"
+      "code_file": "builds/static-strike-assassin-sogl.txt",
+      "season": "3.30"
     },
     {
       "id": "coc-forbidden-rite-assassin",
@@ -229,7 +251,8 @@
       "origin": "MrJim · 3.30",
       "source": "builds/coc-forbidden-rite-assassin.txt",
       "note": "CoC Forbidden Rite of Soul Sacrifice CHEAP(93레벨). 스타터가 아니라 전환 목표 빌드다 — 「정전기 타격 어쌔신」·「중독 신성한 유물」 스타터가 이 구성으로 넘어간다. 트리 3_30.",
-      "code_file": "builds/coc-forbidden-rite-assassin.txt"
+      "code_file": "builds/coc-forbidden-rite-assassin.txt",
+      "season": "3.30"
     },
     {
       "id": "impending-doom-elementalist",
@@ -239,7 +262,8 @@
       "origin": "직접 제작 PoB",
       "source": "builds/impending-doom-elementalist.xml",
       "note": "Foulborn Doedre's Scorn + Impending Doom 30레벨.",
-      "code_file": "builds/impending-doom-elementalist.xml"
+      "code_file": "builds/impending-doom-elementalist.xml",
+      "season": "3.30"
     },
     {
       "id": "dual-strike-gladiator",
@@ -249,7 +273,8 @@
       "origin": "직접 제작 PoB",
       "source": "builds/dual-strike-gladiator.xml",
       "note": "Dual Strike of Ambidexterity + Ephemeral Edge.",
-      "code_file": "builds/dual-strike-gladiator.xml"
+      "code_file": "builds/dual-strike-gladiator.xml",
+      "season": "3.30"
     },
     {
       "id": "poe2-spark-stormweaver",
@@ -259,7 +284,8 @@
       "origin": "animeprincess · PoE2 0.5",
       "source": "https://pobb.in/lvfQVOByE12P",
       "note": "Spark + Orb of Storms + CoC Comet 스톰위버 리그 스타터.",
-      "code_file": "builds/poe2-spark-stormweaver.txt"
+      "code_file": "builds/poe2-spark-stormweaver.txt",
+      "season": "0.5"
     },
     {
       "id": "poe2-permafrost-witchhunter",
@@ -269,7 +295,8 @@
       "origin": "Chem · PoE2 0.5",
       "source": "https://pobb.in/0jY6QStgCiF7",
       "note": "Permafrost Bolts + Fragmentation Rounds 위치헌터(석궁).",
-      "code_file": "builds/poe2-permafrost-witchhunter.txt"
+      "code_file": "builds/poe2-permafrost-witchhunter.txt",
+      "season": "0.5"
     },
     {
       "id": "poe2-explosive-grenade-witchhunter",
@@ -279,7 +306,8 @@
       "origin": "Hayura / 0.5 수류탄 스타터",
       "source": "https://pobb.in/_ZU_HFdera9X",
       "note": "Explosive Grenade + Explosive Shot 수류탄 위치헌터.",
-      "code_file": "builds/poe2-explosive-grenade-witchhunter.txt"
+      "code_file": "builds/poe2-explosive-grenade-witchhunter.txt",
+      "season": "0.5"
     },
     {
       "id": "poe2-martial-artist-monk",
@@ -289,7 +317,8 @@
       "origin": "Ghost Activity · PoE2 0.5",
       "source": "https://pobb.in/ttCJAV3WX9bn",
       "note": "Whirling Assault → Falling Thunder 마셜 아티스트 몽크 레벨링 플랜.",
-      "code_file": "builds/poe2-martial-artist-monk.txt"
+      "code_file": "builds/poe2-martial-artist-monk.txt",
+      "season": "0.5"
     },
     {
       "id": "poe2-falling-thunder-monk",
@@ -299,7 +328,8 @@
       "origin": "Spraahz · PoE2 0.5",
       "source": "https://pobb.in/pKT6y4260FdA",
       "note": "Ice Strike + Falling Thunder 하이브리드 크리 무술가.",
-      "code_file": "builds/poe2-falling-thunder-monk.txt"
+      "code_file": "builds/poe2-falling-thunder-monk.txt",
+      "season": "0.5"
     },
     {
       "id": "poe2-ice-strike-amazon",
@@ -309,7 +339,8 @@
       "origin": "Taaki · PoE2 0.5",
       "source": "https://pobb.in/OKQOruaZYWcX",
       "note": "Ice Strike + Shattering Palm 아마존 리그 스타터.",
-      "code_file": "builds/poe2-ice-strike-amazon.txt"
+      "code_file": "builds/poe2-ice-strike-amazon.txt",
+      "season": "0.5"
     },
     {
       "id": "poe2-chaos-flicker-chayula",
@@ -319,7 +350,8 @@
       "origin": "PoE2 0.5 차율라 몽크",
       "source": "https://pobb.in/atwLUF9Q_GEo",
       "note": "Flicker Strike + Tempest Bell 혼돈 전환 아콜라이트 오브 차율라.",
-      "code_file": "builds/poe2-chaos-flicker-chayula.txt"
+      "code_file": "builds/poe2-chaos-flicker-chayula.txt",
+      "season": "0.5"
     },
     {
       "id": "poe2-pathfinder-spark",
@@ -329,7 +361,8 @@
       "origin": "PoE2 0.5 패스파인더 스파크",
       "source": "https://pobb.in/k1_vEjHL-zZO",
       "note": "Spark + CoC Comet + Spellslinger 패스파인더.",
-      "code_file": "builds/poe2-pathfinder-spark.txt"
+      "code_file": "builds/poe2-pathfinder-spark.txt",
+      "season": "0.5"
     },
     {
       "id": "poe2-twister-gemling",
@@ -339,7 +372,8 @@
       "origin": "snoobae85 · PoE2 0.5",
       "source": "https://pobb.in/e-WNTOnCq5EC",
       "note": "Twister + Whirling Slash 보석병 군단병.",
-      "code_file": "builds/poe2-twister-gemling.txt"
+      "code_file": "builds/poe2-twister-gemling.txt",
+      "season": "0.5"
     },
     {
       "id": "poe2-gemling-twister",
@@ -349,7 +383,8 @@
       "origin": "mwExile · PoE2 0.5",
       "source": "https://pobb.in/rPuAWBzQfEgX",
       "note": "Twister 보석병 군단병 두 번째 로드아웃.",
-      "code_file": "builds/poe2-gemling-twister.txt"
+      "code_file": "builds/poe2-gemling-twister.txt",
+      "season": "0.5"
     },
     {
       "id": "poe2-minion-infernalist",
@@ -359,7 +394,8 @@
       "origin": "Thyworm · PoE2 0.5",
       "source": "https://pobb.in/_hUlac12nFNX",
       "note": "Summon Infernal Hound + Skeletal Warrior 소환수 SSF 스타터.",
-      "code_file": "builds/poe2-minion-infernalist.txt"
+      "code_file": "builds/poe2-minion-infernalist.txt",
+      "season": "0.5"
     },
     {
       "id": "poe2-lightning-spear-tactician",
@@ -369,8 +405,9 @@
       "origin": "Snap · PoE2 0.5",
       "source": "https://pobb.in/PbvuVbm_kQdL",
       "note": "Lightning Spear + Armour Break 택티션.",
-      "code_file": "builds/poe2-lightning-spear-tactician.txt"
+      "code_file": "builds/poe2-lightning-spear-tactician.txt",
+      "season": "0.5"
     }
   ],
-  "bundled_updated": "2026-12-01-v1.6.1"
+  "bundled_updated": "2026-12-01-v2.0.0"
 }

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "poe-patch-starter-checker"
-version = "1.6.1"
+version = "2.0.0"
 description = "PoE 패치노트로 리그 스타터 생존 여부와 대폭 상향된 스킬을 검사하는 데스크톱 도구"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,7 +14,7 @@ dependencies = ["pywebview>=5.0"]
 packages = ["poe_checker"]
 
 [tool.setuptools.package-data]
-poe_checker = ["data/*.json", "data/builds/*", "data/ceiling/*", "data/web/*"]
+poe_checker = ["data/*.json", "data/builds/*", "data/ceiling/*", "data/archive/*", "data/archive/builds/*", "data/web/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

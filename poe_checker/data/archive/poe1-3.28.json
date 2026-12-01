@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "game": "poe1",
+  "season": "3.28",
+  "builds": [
+    {
+      "id": "kinetic-fusillade-hiero-328",
+      "name": "역학 일제 사격 발리스타 하이로펀트 (Palsteron · Zizaran)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.28",
+      "origin": "Palsteron / Zizaran · 3.28",
+      "source": "https://pobb.in/MpDjiqpnP2sV",
+      "note": "3.28 허상 리그 TOP 3 스타터로 소개된 구성. 역학 일제 사격을 발리스타 토템으로 깔아 지속 사격을 넣는다.",
+      "code_file": "archive/builds/kinetic-fusillade-hiero-328.txt",
+      "class": "Templar",
+      "ascendancy": "Hierophant",
+      "level": 94,
+      "main": [
+        "Kinetic Fusillade"
+      ],
+      "tree": "3_27"
+    },
+    {
+      "id": "bl-orbiting-hiero-328",
+      "name": "공전의 구형 번개 하이로펀트 (PlayerNo7)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.28",
+      "origin": "PlayerNo7 · 3.28",
+      "source": "https://pobb.in/KvDU-ISlVM4a",
+      "note": "3.28 허상 리그 저자본 스타터. 마나 중첩 + 대마법사로 공전의 구형 번개를 돌리는 하이로펀트 구성이다.",
+      "code_file": "archive/builds/bl-orbiting-hiero-328.txt",
+      "class": "Templar",
+      "ascendancy": "Hierophant",
+      "level": 97,
+      "main": [
+        "Ball Lightning of Orbiting"
+      ],
+      "tree": "3_27"
+    },
+    {
+      "id": "rf-chieftain-328",
+      "name": "정의의 화염 치프틴 (Pohx)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.28",
+      "origin": "Pohx · 3.28",
+      "source": "https://pobb.in/-rMQH0lm2FN1",
+      "note": "3.28 허상 리그 정의의 화염 치프틴. 히네코라 폭발 확률이 두 배가 된 패치를 반영한 리그 스타터 계열 구성이다.",
+      "code_file": "archive/builds/rf-chieftain-328.txt",
+      "class": "Marauder",
+      "ascendancy": "Chieftain",
+      "level": 99,
+      "main": [
+        "Righteous Fire"
+      ],
+      "tree": "3_28"
+    },
+    {
+      "id": "ek-massacre-elem-328",
+      "name": "도륙의 천상의 단도 엘리멘탈리스트 (Kankar)",
+      "kind": "archive",
+      "game": "poe1",
+      "season": "3.28",
+      "origin": "Kankar · 3.28",
+      "source": "https://pobb.in/T5mF2lvxa7WG",
+      "note": "3.28 대표 점화 빌드. 도륙의 천상의 단도로 화면을 덮고 점화 확산으로 정리하는 엘리멘탈리스트 구성이다.",
+      "code_file": "archive/builds/ek-massacre-elem-328.txt",
+      "class": "Witch",
+      "ascendancy": "Elementalist",
+      "level": 98,
+      "main": [
+        "Ethereal Knives of the Massacre"
+      ],
+      "tree": "3_28"
+    }
+  ]
+}

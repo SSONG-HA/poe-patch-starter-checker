@@ -28,7 +28,13 @@
     "Spectre: Powered Zealot": "망령: 강화된 맹신자",
     "Spectre: Vaal Guard": "망령: 바알 수호병",
     "Verisium Cuffs": "베리시움 수갑",
-    "Gemling Legionnaire": "젬링 리저네어"
+    "Gemling Legionnaire": "젬링 리저네어",
+    "Split": "분할",
+    "Campaign": "캠페인",
+    "Ring A": "반지 A",
+    "Ring B": "반지 B",
+    "Weapon": "무기",
+    "Offhand": "보조 장비"
   },
   "bases": {
     "Verisium Cuffs": "베리시움 수갑"

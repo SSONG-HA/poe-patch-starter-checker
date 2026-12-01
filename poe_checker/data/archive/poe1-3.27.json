@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "game": "poe1",
+  "season": "3.27",
+  "builds": [
+    {
+      "id": "lightning-arrow-elementalist-327",
+      "name": "번개 화살 엘리멘탈리스트 (DapanoTv)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.27",
+      "origin": "DapanoTv · 3.27",
+      "source": "https://pobb.in/0We79HigP3HD",
+      "note": "3.27 불길의 수호자들 리그 스타트 구성. 원소 약화와 골렘 버프를 얹은 번개 화살로 캠페인부터 맵핑까지 이어간다.",
+      "code_file": "archive/builds/lightning-arrow-elementalist-327.txt",
+      "class": "Witch",
+      "ascendancy": "Elementalist",
+      "level": 98,
+      "main": [
+        "Lightning Arrow"
+      ],
+      "tree": "3_26"
+    },
+    {
+      "id": "reap-trickster-327",
+      "name": "낫질 트릭스터 (FearlessDumb0)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.27",
+      "origin": "FearlessDumb0 · 3.27",
+      "source": "https://pobb.in/JuseSbVerjHt",
+      "note": "3.27 리그 스타터. 낫질·엑생귀네이트를 광산(마인)으로 운용해 지속 피해를 겹쳐 넣는 트릭스터 구성이다.",
+      "code_file": "archive/builds/reap-trickster-327.txt",
+      "class": "Shadow",
+      "ascendancy": "Trickster",
+      "level": 95,
+      "main": [
+        "Reap"
+      ],
+      "tree": "3_27"
+    },
+    {
+      "id": "kb-clustering-necro-327",
+      "name": "군집의 역학 폭발 네크로맨서 (jungroan)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.27",
+      "origin": "jungroan · 3.27",
+      "source": "https://pobb.in/vKq4V3UxSNVD",
+      "note": "3.27 리그 스타트 가이드. 군집의 역학 폭발을 네크로맨서의 시체 소모·주문 피해로 밀어 올리는 원거리 구성이다.",
+      "code_file": "archive/builds/kb-clustering-necro-327.txt",
+      "class": "Witch",
+      "ascendancy": "Necromancer",
+      "level": 94,
+      "main": [
+        "Kinetic Blast of Clustering"
+      ],
+      "tree": "3_27"
+    },
+    {
+      "id": "ground-slam-slayer-327",
+      "name": "지동의 대지 강타 슬레이어 (PhazePlays)",
+      "kind": "archive",
+      "game": "poe1",
+      "season": "3.27",
+      "origin": "PhazePlays · 3.27",
+      "source": "https://pobb.in/P4a1m9-ZbGME",
+      "note": "3.27 대표 출혈 강타 빌드. 지동의 대지 강타로 넓게 때리고 출혈을 터뜨리는 슬레이어 구성이다.",
+      "code_file": "archive/builds/ground-slam-slayer-327.txt",
+      "class": "Duelist",
+      "ascendancy": "Slayer",
+      "level": 100,
+      "main": [
+        "Vaal Ground Slam of Earthshaking",
+        "Static Strike"
+      ],
+      "tree": "3_27"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "game": "poe1",
+  "season": "3.29",
+  "builds": [
+    {
+      "id": "holy-flame-totem-hiero-329",
+      "name": "신성한 화염 토템 하이로펀트 (aer0)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.29",
+      "origin": "aer0 · 3.29",
+      "source": "https://pobb.in/SA6Lvy43S9yx",
+      "note": "3.29 올플레임의 저주 저자본 스타터. 1액트부터 장비 없이 굴러가고, 군단 개편 이후 군단 파밍에 강하다.",
+      "code_file": "archive/builds/holy-flame-totem-hiero-329.txt",
+      "class": "Templar",
+      "ascendancy": "Hierophant",
+      "level": 96,
+      "main": [
+        "Holy Flame Totem"
+      ],
+      "tree": "3_28"
+    },
+    {
+      "id": "holy-relic-necro-329",
+      "name": "신념의 신성한 유물 네크로맨서 (3.29)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.29",
+      "origin": "3.29 리그 스타터 · PoB",
+      "source": "https://pobb.in/a2xd4fVo1bTS",
+      "note": "3.29 신성한 유물 스타터. 강철의 창 질풍으로 유물의 재사용 대기시간을 돌리며 중독 피해를 얹는 구성이다.",
+      "code_file": "archive/builds/holy-relic-necro-329.txt",
+      "class": "Witch",
+      "ascendancy": "Necromancer",
+      "level": 100,
+      "main": [
+        "Summon Holy Relic of Conviction",
+        "Lancing Steel of Spraying"
+      ],
+      "tree": "3_28"
+    },
+    {
+      "id": "winter-orb-elem-329",
+      "name": "겨울 보주 엘리멘탈리스트 (Fubgun)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.29",
+      "origin": "Fubgun · 3.29",
+      "source": "https://pobb.in/4R1ZDnZMe5kz",
+      "note": "3.29에서 기본 투사체가 3개로 늘어난 겨울 보주 스타터. 골렘과 감전으로 화력과 생존을 함께 챙긴다.",
+      "code_file": "archive/builds/winter-orb-elem-329.txt",
+      "class": "Witch",
+      "ascendancy": "Elementalist",
+      "level": 95,
+      "main": [
+        "Winter Orb"
+      ],
+      "tree": "3_28"
+    },
+    {
+      "id": "spark-luminary-329",
+      "name": "전기불꽃 루미너리 (Tanjar)",
+      "kind": "archive",
+      "game": "poe1",
+      "season": "3.29",
+      "origin": "Tanjar · 3.29",
+      "source": "https://pobb.in/f0rzi2fJHg_d",
+      "note": "3.29에 추가된 사이온 루미너리 전직을 쓴 전기불꽃 구성. 오라·소환수 지원을 받아 화력을 올린다.",
+      "code_file": "archive/builds/spark-luminary-329.txt",
+      "class": "Scion",
+      "ascendancy": "Luminary",
+      "level": 97,
+      "main": [
+        "Spark",
+        "Animate Guardian",
+        "Raise Spectre"
+      ],
+      "tree": "3_29"
+    }
+  ]
+}

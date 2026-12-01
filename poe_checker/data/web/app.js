@@ -60,6 +60,8 @@
     preset: 'ceiling',
     survival: { filter: 'all', q: '', id: null },
     guide: { id: null, data: null, stage: null, itemSet: null, q: '', variant: 'starter' },
+    season: { id: '', current: '', list: [], data: null, archived: false, loaded: false },
+    ai: { settings: null, buildId: null, data: null, loading: false },
     ceil: {},              // build_id → /api/ceiling 페이로드
     ceilOpen: {},          // 펼친 카드
     buffs: { min: 3, top: 15, kind: '', selected: 0 },
@@ -261,6 +263,102 @@
     $('#foot-library').textContent = `스타터 ${num(meta.count || 0)}개 · 내 빌드 ${num(meta.custom || 0)}개`;
     $('#foot-path').textContent = meta.library_path || (S.library && S.library.path) || '';
     $('#manage-count').textContent = `내 빌드 ${num(meta.custom || 0)}`;
+    const season = S.season.data;
+    if (season) {
+      const base = game ? game.short : S.game;
+      $('#foot-game').textContent = `${base} · ${season.label}`;
+    }
+  }
+
+  // ------------------------------------------------------------------ seasons
+  function renderSeasons() {
+    const sel = $('#season-select');
+    if (!sel) return;
+    if (!S.season.list.length) {
+      sel.innerHTML = '<option value="">시즌 –</option>';
+      return;
+    }
+    sel.innerHTML = S.season.list
+      .map((s) => `<option value="${esc(s.id)}">${esc(s.label)}${typeof s.builds === 'number' ? ` (${s.builds})` : ''}</option>`)
+      .join('');
+    sel.value = S.season.id;
+    sel.classList.toggle('past', !!S.season.archived);
+    sel.title = S.season.data
+      ? `${S.season.data.label}${S.season.data.period ? `\n${S.season.data.period}` : ''}${S.season.data.summary ? `\n${S.season.data.summary}` : ''}`
+      : '시즌(리그) 선택';
+  }
+
+  async function loadSeasons() {
+    try {
+      const data = await api(`/api/seasons?game=${encodeURIComponent(S.game)}`);
+      S.season.list = data.seasons || [];
+      S.season.current = data.current || '';
+      S.season.id = data.selected || data.current || '';
+      S.season.data = S.season.list.find((x) => x.id === S.season.id) || null;
+      S.season.archived = !!S.season.id && S.season.id !== S.season.current;
+      S.season.loaded = true;
+      renderSeasons();
+      renderMeta();
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  }
+
+  async function selectSeason(seasonId) {
+    if (!seasonId || seasonId === S.season.id) return;
+    busy(true, '시즌을 바꾸는 중…');
+    try {
+      const data = await api('/api/season', { game: S.game, season: seasonId });
+      S.season.id = data.season;
+      if (data.seasons) {
+        S.season.list = data.seasons.seasons || S.season.list;
+        S.season.current = data.seasons.current || S.season.current;
+      }
+      S.season.data = S.season.list.find((x) => x.id === S.season.id) || null;
+      S.season.archived = !!S.season.id && S.season.id !== S.season.current;
+      applyBuildsPayload(data.builds);
+      if (S.season.archived) {
+        S.guide.id = S.builds.length ? S.builds[0].id : null;
+        S.guide.data = null;
+        S.guide.variant = 'starter';
+        if (S.guide.id) await selectGuide(S.guide.id, 'starter');
+        showView('dashboard');
+        ticker(`${S.season.data ? S.season.data.label : S.season.id} 아카이브 — ${num(S.builds.length)}개 빌드. 패치 생존 검증은 현재 시즌에서 합니다.`);
+      } else {
+        S.guide.data = null;
+        renderDashboard();
+        renderGuideList();
+        renderGuide();
+        ticker('현재 시즌으로 돌아왔습니다.');
+      }
+      renderSeasons();
+      renderMeta();
+      renderDashboard();
+      renderSurvival();
+      renderBuffs();
+      renderGuideList();
+      updateNavCounts();
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      busy(false);
+    }
+  }
+
+  function applyBuildsPayload(data) {
+    if (!data) return;
+    S.builds = data.builds || [];
+    S.buildsMeta = {
+      count: data.count || 0,
+      builtin: data.builtin || 0,
+      custom: data.custom || 0,
+      library_path: data.library_path || '',
+    };
+    if (data.season) S.season.data = data.season;
+    if (data.season_id) S.season.id = data.season_id;
+    if (typeof data.archived === 'boolean') S.season.archived = data.archived;
+    renderMeta();
+    updateNavCounts();
   }
 
   function renderSyncBadge() {
@@ -341,23 +439,17 @@
   // ------------------------------------------------------------------ builds
   async function loadBuilds() {
     try {
-      const data = await api(`/api/builds?game=${encodeURIComponent(S.game)}`);
-      S.builds = data.builds || [];
-      S.buildsMeta = {
-        count: data.count || 0,
-        builtin: data.builtin || 0,
-        custom: data.custom || 0,
-        library_path: data.library_path || '',
-      };
-      renderMeta();
+      const season = S.season.id ? `&season=${encodeURIComponent(S.season.id)}` : '';
+      const data = await api(`/api/builds?game=${encodeURIComponent(S.game)}${season}`);
+      applyBuildsPayload(data);
       renderGuideList();
       renderCustomList();
-      updateNavCounts();
       if (!S.guide.id && S.builds.length) {
         const preferred = S.builds.find((b) => b.custom) || S.builds[0];
         S.guide.id = preferred.id;
       }
       renderGuideList();
+      renderDashboard();
     } catch (err) {
       toast(err.message, 'error');
     }
@@ -366,6 +458,10 @@
   // ------------------------------------------------------------------ analyze
   async function analyze(textOverride) {
     if (S.busy > 0) return;
+    if (S.season.archived) {
+      // 패치노트 분석은 현재 시즌 기준이다 — 과거 시즌을 보다가 누르면 먼저 현재 시즌으로 돌린다.
+      await selectSeason(S.season.current);
+    }
     const body = { game: S.game, top: 15, min_buff: 3 };
     if (textOverride) {
       body.text = textOverride;
@@ -436,7 +532,20 @@
 
   // ------------------------------------------------------------------ dashboard
   function renderDashboard() {
+    const view = document.querySelector('.view[data-view="dashboard"]');
+    const archived = !!S.season.archived;
+    if (view) view.classList.toggle('archived', archived);
+    const rec = $('#rec-panel');
+    if (rec) rec.hidden = archived;
+    const columns = document.querySelector('.view[data-view="dashboard"] .dash-columns');
+    if (columns) columns.hidden = archived;
+    const panel = $('#archive-panel');
+    if (panel) panel.hidden = !archived;
     renderKpi();
+    if (archived) {
+      renderArchive();
+      return;
+    }
     renderPresets();
     renderRecs();
     renderAlerts();
@@ -445,6 +554,27 @@
 
   function renderKpi() {
     const host = $('#kpi-grid');
+    if (!host) return;
+    if (S.season.archived) {
+      const rows = S.builds || [];
+      const starters = rows.filter((r) => /리그 스타터/.test(r.kind || '')).length;
+      const classes = new Set(rows.map((r) => r.class).filter(Boolean)).size;
+      const season = S.season.data || {};
+      const card = (label, value, cls, foot) => `
+        <div class="kpi" style="--accent:var(--${cls})">
+          <div class="kpi-top"><span>${label}</span><span class="icon-dot"></span></div>
+          <div class="kpi-num">${num(value)}<small>개</small></div>
+          <div class="kpi-foot">${foot}</div>
+          <div class="kpi-bar"><span style="width:100%"></span></div>
+        </div>`;
+      host.innerHTML = [
+        card('📚 시즌 빌드', rows.length, 'gold', esc(season.label || S.season.id)),
+        card('🌱 리그 스타터', starters, 'green', '시즌 초반용으로 확인된 빌드'),
+        card('🧬 전직 종류', classes, 'yellow', '서로 다른 전직 수'),
+        card('✨ AI 가이드', rows.length, 'gold', '빌드마다 문서 생성 가능'),
+      ].join('');
+      return;
+    }
     const k = S.result ? S.result.kpi : null;
     const total = k ? Math.max(1, k.total) : 1;
     const card = (label, value, cls, foot, bar) => `
@@ -460,6 +590,49 @@
       card('🔴 위험', k ? k.red : null, 'red', k ? (k.red ? '핵심 스킬 너프 — 대안 검토' : '핵심 너프 없음') : '분석 대기', k ? (k.red / total) * 100 : 0),
       card('⬆ 상향', k ? k.buffs : null, 'gold', k ? '이번 패치에서 오른 항목' : '분석 대기', k ? Math.min(100, (k.buffs / Math.max(12, total)) * 100) : 0),
     ].join('');
+  }
+
+  // ------------------------------------------------------ 시즌 아카이브(v2.0.0)
+  function archiveCard(row) {
+    const kind = row.kind || '';
+    const cls = row.class_ko || row.class || '';
+    const main = row.main_ko || row.main || '';
+    return `<article class="archive-card" data-id="${esc(row.id)}">
+      <div class="ac-top">
+        <h4>${esc(row.name)}</h4>
+        <span class="ac-kind">${esc(kind)}</span>
+      </div>
+      <div class="ac-line">${esc([cls, main, row.level ? `${row.level}레벨` : ''].filter(Boolean).join(' · '))}</div>
+      ${row.origin ? `<div class="ac-src">${esc(row.origin)}</div>` : ''}
+      <div class="ac-note">${esc(row.note || '')}</div>
+      <div class="ac-actions">
+        <button class="btn small ai" data-action="ai-guide" data-id="${esc(row.id)}">${icon('i-spark', 13)} AI 가이드</button>
+        <button class="btn small" data-action="open-archive-guide" data-id="${esc(row.id)}">${icon('i-book', 13)} PoB 가이드</button>
+        <button class="btn small ghost" data-action="copy-code" data-id="${esc(row.id)}">${icon('i-copy', 13)} 코드</button>
+        ${row.source ? `<button class="btn small ghost" data-action="open-source" data-url="${esc(row.source)}">${icon('i-external', 13)} 원본</button>` : ''}
+      </div>
+    </article>`;
+  }
+
+  function renderArchive() {
+    const season = S.season.data || {};
+    const source = $('#dash-source');
+    if (source) source.textContent = '과거 시즌 아카이브';
+    $('#archive-title').textContent = season.label ? `${season.label} 아카이브` : '시즌 아카이브';
+    $('#archive-sub').textContent = season.expansion && season.expansion !== season.league
+      ? `${season.league} · ${season.expansion} — 시즌 대표 스타터와 실제 PoB 코드`
+      : `${season.league || '과거 시즌'} — 시즌 대표 스타터와 실제 PoB 코드`;
+    const note = $('#archive-note');
+    const meta = (season.meta || []).map((m) => `<span class="tag">${esc(m)}</span>`).join(' ');
+    note.innerHTML = `<strong>${esc(season.summary || '과거 시즌 기록입니다.')}</strong>
+      <div class="meta">${esc(season.period || '')}${season.league ? ` · ${esc(season.league)}` : ''}</div>
+      ${meta ? `<div class="tag-row" style="margin-top:6px">${meta}</div>` : ''}
+      <div class="meta" style="margin-top:6px">과거 시즌에는 패치 생존 검증을 하지 않습니다 — 이 화면은 빌드·PoB·AI 가이드 열람용입니다.</div>`;
+    $('#archive-count').textContent = `${num((S.builds || []).length)}개`;
+    const grid = $('#archive-grid');
+    grid.innerHTML = (S.builds || []).length
+      ? S.builds.map(archiveCard).join('')
+      : emptyState('이 시즌 빌드가 없습니다', '아카이브 데이터를 찾지 못했습니다.', 'i-book');
   }
 
   function renderPresets() {
@@ -940,6 +1113,7 @@
               <div class="rec-reason">${esc(S.preset === 'ease' ? easeReason(entry) : (entry.reasons[S.preset] || entry.reasons.allrounder || ''))}</div>
               <div class="rec-fit">${fitBits}</div>
               <div class="rec-meta" style="margin-top:6px">${tags}</div>
+              <div class="rec-ai"><button class="btn small ai" data-action="ai-guide" data-id="${esc(entry.id)}" title="이 빌드의 AI 가이드 문서 생성">${icon('i-spark', 12)} AI 가이드</button></div>
               ${hint}
               ${detail}
             </div>
@@ -1008,9 +1182,11 @@
     renderSurvivalList();
     renderSurvivalDetail();
     const sum = $('#survival-summary');
-    sum.textContent = S.result
-      ? `🔴 ${S.result.kpi.red} · 🟡 ${S.result.kpi.yellow} · 🟢 ${S.result.kpi.green}`
-      : '';
+    sum.textContent = S.season.archived
+      ? '과거 시즌 아카이브 — 패치 생존 검증은 현재 시즌에서'
+      : S.result
+        ? `🔴 ${S.result.kpi.red} · 🟡 ${S.result.kpi.yellow} · 🟢 ${S.result.kpi.green}`
+        : '';
   }
 
   function filteredVerdicts() {
@@ -1031,6 +1207,11 @@
 
   function renderSurvivalList() {
     const host = $('#survival-list');
+    if (S.season.archived) {
+      host.innerHTML = emptyState('과거 시즌 아카이브', '과거 시즌 빌드는 패치노트 생존 판정 대신 「PoB 가이드」와 「AI 가이드」로 열람합니다.', 'i-shield');
+      $('#survival-filters').innerHTML = '';
+      return;
+    }
     const filters = $('#survival-filters');
     const k = S.result ? S.result.kpi : null;
     const defs = [
@@ -1074,6 +1255,10 @@
 
   function renderSurvivalDetail() {
     const host = $('#survival-detail');
+    if (S.season.archived) {
+      host.innerHTML = emptyState('과거 시즌 아카이브', '현재 시즌으로 돌아가면 패치노트와 대조한 생존 판정을 볼 수 있습니다.', 'i-shield');
+      return;
+    }
     if (!S.result) {
       host.innerHTML = emptyState('빌드를 선택하세요', '왼쪽 목록에서 빌드를 고르면 적용된 패치 항목과 영향 태그를 보여줍니다.', 'i-shield');
       return;
@@ -1197,10 +1382,13 @@
         (b) => `<div class="row ${S.guide.id === b.id ? 'active' : ''}" data-action="guide-select" data-id="${esc(b.id)}">
           <span class="dot ${verdicts.get(b.id) || ''}"></span>
           <div class="row-main">
-            <div class="row-title">${esc(b.name)}${b.mine ? ' <span class="pill gold" style="height:17px;font-size:9px">내 빌드</span>' : ''}</div>
+            <div class="row-title">${esc(b.name)}${b.mine ? ' <span class="pill gold" style="height:17px;font-size:9px">내 빌드</span>' : ''}${b.archived ? ' <span class="pill" style="height:17px;font-size:9px">아카이브</span>' : ''}</div>
             <div class="row-sub">${esc([b.class_ko || b.class, b.level ? `${b.level}레벨` : '', b.kind].filter(Boolean).join(' · '))}${b.error ? ' · ⚠ 읽기 오류' : ''}</div>
           </div>
-          <div class="row-side"><div class="sc">${esc(b.tree || '')}</div></div>
+          <div class="row-side">
+            <div class="sc">${esc(b.tree || '')}</div>
+            <button class="btn small ai row-ai" data-action="ai-guide" data-id="${esc(b.id)}" title="AI 가이드 문서 생성">${icon('i-spark', 12)}</button>
+          </div>
         </div>`
       )
       .join('');
@@ -1479,12 +1667,14 @@
             <div class="guide-sub" style="margin-top:4px">PoB 코드 ${num(g.pob_code_length)}자${g.source ? ` · <a href="#" data-action="open-source" data-url="${esc(g.source)}">pobb.in 원본</a>` : ''}</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start">
+            ${g.season_label ? `<span class="pill gold">${esc(g.season_label)}</span>` : ''}
             ${g.has_pob_code ? `<span class="pill gold">PoB 코드 포함</span>` : '<span class="pill">코드 없음</span>'}
             ${g.tree_version ? `<span class="pill">트리 ${esc(g.tree_version)}</span>` : ''}
           </div>
         </div>
         <div class="guide-hero-actions">
           <button class="btn primary" data-action="copy-code" data-id="${esc(g.build_id)}">${icon('i-copy')} PoB 코드 복사</button>
+          <button class="btn ai" data-action="ai-guide" data-id="${esc(g.build_id)}">${icon('i-spark')} AI 가이드 문서 생성</button>
           <button class="btn" data-action="open-browser" data-id="${esc(g.build_id)}">${icon('i-external')} 브라우저로 크게 보기</button>
           ${g.source ? `<button class="btn ghost" data-action="open-source" data-url="${esc(g.source)}">pobb.in 열기 ${icon('i-external', 13)}</button>` : ''}
         </div>
@@ -1537,6 +1727,12 @@
 
   function renderBuffs() {
     const host = $('#buff-list');
+    if (S.season.archived) {
+      host.innerHTML = emptyState('과거 시즌 아카이브', '패치 상향 탐지는 현재 시즌에서 돌립니다. 지금은 빌드·PoB·AI 가이드를 열람할 수 있습니다.', 'i-bolt');
+      $('#buff-detail').innerHTML = emptyState('과거 시즌', '왼쪽 시즌 선택에서 현재 시즌으로 돌아가면 패치노트 분석을 쓸 수 있습니다.', 'i-bolt');
+      $('#buff-summary').textContent = '';
+      return;
+    }
     const kinds = ['', ...new Set((S.result ? S.result.buffs : []).map((b) => b.kind))];
     $('#buff-kind').innerHTML = kinds
       .map((k) => `<option value="${esc(k)}" ${S.buffs.kind === k ? 'selected' : ''}>${k || '전체'}</option>`)
@@ -1632,6 +1828,323 @@
         </div>`
       )
       .join('');
+  }
+
+  // ------------------------------------------------------------- AI 가이드(v2.0.0)
+  function buildName(buildId) {
+    const row = (S.builds || []).find((b) => b.id === buildId);
+    return row ? row.name : '빌드';
+  }
+
+  async function refreshAISettings() {
+    try {
+      const data = await api('/api/settings');
+      S.ai.settings = data.settings || null;
+      if (S.ai.settings) S.ai.settings.version = data.version || '';
+    } catch (err) {
+      // 설정을 못 읽어도 가이드 화면은 열린다.
+    }
+    return S.ai.settings;
+  }
+
+  function aiKeyHint(settings) {
+    if (!settings) return '설정을 읽지 못했습니다.';
+    if (!settings.has_key) return '아직 저장된 키가 없습니다.';
+    return `저장된 키: ${settings.key_hint || '••••'} · 이 PC에만 저장되어 있습니다.`;
+  }
+
+  function openSettings(prefillMessage) {
+    const settings = S.ai.settings || {};
+    const models = settings.models && settings.models.length ? settings.models : ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3-flash-preview'];
+    const body = `<div class="settings-form">
+      <div>
+        <label for="gemini-key">Gemini API 키</label>
+        <div class="settings-row">
+          <input type="password" id="gemini-key" autocomplete="off" spellcheck="false"
+            placeholder="${settings.has_key ? '새 키로 바꿀 때만 입력' : 'AIza… 로 시작하는 API 키'}">
+        </div>
+        <div class="hint-line" id="ai-key-hint">${esc(aiKeyHint(settings))}</div>
+      </div>
+      <div>
+        <label for="gemini-model">모델</label>
+        <select id="gemini-model">${models.map((m) => `<option value="${esc(m)}" ${m === settings.model ? 'selected' : ''}>${esc(m)}${m === settings.default_model ? ' (기본)' : ''}</option>`).join('')}</select>
+        <div class="hint-line">기본 <b>gemini-3.5-flash</b>. 404·503 이면 gemini-flash-latest → gemini-3-flash-preview 로 자동 폴백합니다.</div>
+      </div>
+      <div class="settings-row">
+        <button class="btn" data-action="settings-test" id="btn-test-ai">${icon('i-bolt', 13)} 연결 테스트</button>
+        <span class="settings-status" id="ai-status">${prefillMessage ? esc(prefillMessage) : ''}</span>
+      </div>
+      <div class="privacy">
+        키는 소스·<code>.exe</code>·git 에 넣지 않고 <code>${esc(settings.config_path || 'config.json')}</code> 에만 저장합니다.
+        가이드를 만들 때 PoB 파싱 정보(전직·젬 링크·장비·스탯)와 시즌 정보가 제미나이로 전송되며, 결과는 이 PC에 캐시됩니다.
+        키는 화면으로 다시 보여 주지 않습니다.
+      </div>
+    </div>`;
+    openModal({
+      title: '설정 · 제미나이 AI 가이드',
+      body,
+      footer: `<button class="btn ghost" data-action="close-modal">닫기</button>
+               <button class="btn primary" data-action="settings-save">저장</button>`,
+    });
+  }
+
+  async function saveSettings() {
+    const key = ($('#gemini-key') || {}).value ? $('#gemini-key').value.trim() : '';
+    const model = ($('#gemini-model') || {}).value || '';
+    const status = $('#ai-status');
+    const payload = { model };
+    if (key) payload.api_key = key;
+    busy(true, '설정 저장 중…');
+    if (status) { status.className = 'settings-status'; status.textContent = '저장 중…'; }
+    try {
+      const data = await api('/api/settings', payload);
+      S.ai.settings = data.settings;
+      if ($('#gemini-key')) $('#gemini-key').value = '';
+      if ($('#ai-key-hint')) $('#ai-key-hint').textContent = aiKeyHint(data.settings);
+      if (status) status.textContent = data.settings.has_key
+        ? '저장했습니다. 이제 AI 가이드를 만들 수 있습니다.'
+        : '모델을 저장했습니다. AI 가이드를 만들려면 Gemini API 키를 입력해 주세요.';
+      toast('Gemini 설정을 저장했습니다.', 'ok');
+    } catch (err) {
+      if (status) { status.className = 'settings-status err'; status.textContent = err.message; }
+      toast(err.message, 'error');
+    } finally {
+      busy(false);
+    }
+  }
+
+  async function testAI() {
+    const keyInput = $('#gemini-key');
+    const model = ($('#gemini-model') || {}).value || '';
+    const status = $('#ai-status');
+    const payload = { model };
+    if (keyInput && keyInput.value.trim()) payload.api_key = keyInput.value.trim();
+    if (status) { status.className = 'settings-status'; status.textContent = '제미나이에 연결하는 중…'; }
+    busy(true, '연결 테스트 중…');
+    try {
+      const data = await api('/api/settings/test', payload);
+      if (status) status.textContent = `연결됨 · ${data.model} (${data.seconds}초)${data.note ? ` · ${data.note}` : ''}`;
+      if (data.settings) S.ai.settings = data.settings;
+      toast('제미나이 연결에 성공했습니다.', 'ok');
+    } catch (err) {
+      if (status) { status.className = 'settings-status err'; status.textContent = err.message; }
+      toast(err.message, 'error');
+    } finally {
+      busy(false);
+    }
+  }
+
+  function aiMetaHtml(payload, guide) {
+    const parts = [
+      payload.season_label ? `<span><b>시즌</b> ${esc(payload.season_label)}</span>` : '',
+      guide && guide.model ? `<span><b>모델</b> ${esc(guide.model)}</span>` : '',
+      guide && guide.created_at ? `<span><b>생성</b> ${esc(guide.created_at.replace('T', ' '))}</span>` : '',
+      guide && guide.cached ? '<span class="ai-model-chip">캐시</span>' : '',
+    ].filter(Boolean);
+    return `<div class="ai-meta">${parts.join('')}</div>`;
+  }
+
+  function aiActionsHtml(buildId, hasGuide) {
+    return `<div class="ai-actions">
+      ${hasGuide ? `<button class="btn ai" data-action="ai-regenerate" data-regenerate="1" data-id="${esc(buildId)}">${icon('i-spark', 13)} 다시 생성</button>` : `<button class="btn ai" data-action="ai-regenerate" data-regenerate="0" data-id="${esc(buildId)}">${icon('i-spark', 13)} AI 가이드 생성</button>`}
+      ${hasGuide ? `<button class="btn" data-action="ai-export" data-id="${esc(buildId)}" data-format="html">${icon('i-save', 13)} .html 내보내기</button>` : ''}
+      ${hasGuide ? `<button class="btn" data-action="ai-export" data-id="${esc(buildId)}" data-format="md">${icon('i-save', 13)} .md 내보내기</button>` : ''}
+      ${hasGuide ? `<button class="btn ghost" data-action="ai-copy" data-id="${esc(buildId)}">${icon('i-copy', 13)} 복사</button>` : ''}
+      ${!hasGuide && S.ai.settings && !S.ai.settings.has_key ? `<button class="btn" data-action="open-settings">${icon('i-gear', 13)} API 키 설정</button>` : ''}
+    </div>`;
+  }
+
+  function renderAIModal(payload, state, error) {
+    const host = $('#ai-modal-body');
+    if (!host) return;
+    const buildId = payload ? payload.build_id : S.ai.buildId;
+    if (state === 'loading') {
+      host.innerHTML = `<div class="ai-loading"><span class="spinner"></span>
+        <div><b>${esc(buildName(buildId))}</b> 의 AI 가이드를 쓰는 중입니다.</div>
+        <div class="hint">PoB 파싱 정보를 정리해 제미나이에 보냈습니다. 보통 20~60초 걸립니다.</div></div>`;
+      return;
+    }
+    if (error) {
+      host.innerHTML = `<div class="ai-empty"><span class="big">⚠️</span>${esc(error)}
+        <div style="margin-top:14px">${aiActionsHtml(buildId, false)}</div></div>`;
+      return;
+    }
+    const guide = payload && payload.guide;
+    if (!guide) {
+      host.innerHTML = `<div class="ai-empty"><span class="big">✨</span>
+        <b>${esc(payload ? payload.build_name : buildName(buildId))}</b>
+        <div>아직 AI 가이드가 없습니다. PoB의 전직·젬 링크·장비·스탯과 시즌 정보를 묶어
+        자급자족형 가이드 문서(레벨링·맵핑·코어템·고점·금지 모드)를 만듭니다.</div>
+        <div class="hint" style="margin-top:6px">생성한 문서는 이 PC에 캐시되어 다음에 API 호출 없이 열립니다.</div>
+        <div style="margin-top:14px">${aiActionsHtml(buildId, false)}</div></div>`;
+      return;
+    }
+    host.innerHTML = `${aiMetaHtml(payload, guide)}
+      ${guide.warning ? `<div class="ai-warning">⚠ ${esc(guide.warning)}</div>` : ''}
+      <div class="ai-body">${mdToHtml(guide.content || '')}</div>
+      ${aiActionsHtml(buildId, true)}`;
+  }
+
+  async function openAIGuide(buildId) {
+    S.ai.buildId = buildId;
+    if (!S.ai.settings) await refreshAISettings();
+    openModal({
+      title: '✨ AI 가이드 문서',
+      body: `<div id="ai-modal-body"><div class="ai-loading"><span class="spinner"></span>저장된 가이드를 확인하는 중…</div></div>`,
+      footer: `<button class="btn ghost" data-action="close-modal">닫기</button>`,
+    });
+    try {
+      const data = await api(`/api/ai-guide?build_id=${encodeURIComponent(buildId)}&season=${encodeURIComponent(S.season.id || '')}`);
+      S.ai.settings = data.settings || S.ai.settings;
+      renderAIModal(data, data.guide ? 'ready' : 'empty');
+    } catch (err) {
+      renderAIModal({ build_id: buildId, build_name: buildName(buildId) }, 'error', err.message);
+    }
+  }
+
+  async function generateAIGuide(buildId, regenerate) {
+    S.ai.buildId = buildId;
+    const body = $('#ai-modal-body');
+    if (!body) {
+      openModal({
+        title: '✨ AI 가이드 문서',
+        body: `<div id="ai-modal-body"></div>`,
+        footer: `<button class="btn ghost" data-action="close-modal">닫기</button>`,
+      });
+    }
+    renderAIModal({ build_id: buildId, build_name: buildName(buildId) }, 'loading');
+    busy(true, 'AI 가이드 생성 중…');
+    try {
+      const data = await api('/api/ai-guide/generate', {
+        build_id: buildId,
+        regenerate: !!regenerate,
+        season: S.season.id || '',
+      });
+      S.ai.settings = data.settings || S.ai.settings;
+      renderAIModal(data, 'ready');
+      toast(regenerate ? 'AI 가이드를 다시 만들었습니다.' : 'AI 가이드를 만들었습니다.', 'ok');
+    } catch (err) {
+      renderAIModal({ build_id: buildId, build_name: buildName(buildId) }, 'error', err.message);
+      toast(err.message, 'error');
+    } finally {
+      busy(false);
+    }
+  }
+
+  async function exportAIGuide(buildId, format) {
+    busy(true, '가이드를 내보내는 중…');
+    try {
+      const data = await api('/api/ai-guide/export', { build_id: buildId, format });
+      toast(`저장했습니다: ${data.path}`, 'ok', 7000);
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      busy(false);
+    }
+  }
+
+  async function copyAIGuide(buildId) {
+    try {
+      const data = await api(`/api/ai-guide?build_id=${encodeURIComponent(buildId)}&season=${encodeURIComponent(S.season.id || '')}`);
+      if (!data.guide || !data.guide.content) {
+        toast('복사할 AI 가이드가 없습니다.', 'error');
+        return;
+      }
+      await copyText(data.guide.content, 'AI 가이드를');
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  }
+
+  function inlineMd(text) {
+    let s = esc(text);
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/`(.+?)`/g, '<code>$1</code>');
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, label, href) => {
+      const safe = /^https?:\/\//.test(href) ? href.replace(/"/g, '&quot;') : '';
+      return safe ? `<a href="${safe}" target="_blank" rel="noopener">${label}</a>` : label;
+    });
+    return s;
+  }
+
+  // 서버와 같은 규칙의 가벼운 마크다운 렌더러(제목·목록·표·인용·체크리스트).
+  function mdToHtml(markdown) {
+    const lines = String(markdown || '').replace(/\r\n/g, '\n').split('\n');
+    const out = [];
+    let list = '';
+    let table = false;
+    let para = [];
+    let code = false;
+    const flushPara = () => {
+      if (para.length) { out.push(`<p>${para.map(inlineMd).join('<br>')}</p>`); para = []; }
+    };
+    const closeList = () => { if (list) { out.push(`</${list}>`); list = ''; } };
+    const closeTable = () => { if (table) { out.push('</tbody></table>'); table = false; } };
+    for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+      const raw = lines[lineIndex];
+      const line = raw.replace(/\s+$/, '');
+      if (/^```/.test(line)) {
+        flushPara(); closeList(); closeTable();
+        out.push(code ? '</code></pre>' : '<pre><code>');
+        code = !code;
+        continue;
+      }
+      if (code) { out.push(esc(line)); continue; }
+      if (!line.trim()) {
+        flushPara();
+        const following = lines.slice(lineIndex + 1).find((x) => x.trim()) || '';
+        if (list && /^\s*(?:[-*]|\d+[.)])\s+/.test(following)) continue;
+        closeList(); closeTable(); continue;
+      }
+      const h = line.match(/^(#{1,4})\s+(.*)$/);
+      if (h) {
+        flushPara(); closeList(); closeTable();
+        const n = h[1].length;
+        out.push(`<h${n}>${inlineMd(h[2].trim())}</h${n}>`);
+        continue;
+      }
+      if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
+        flushPara(); closeList(); closeTable(); out.push('<hr>'); continue;
+      }
+      if (line.startsWith('>')) {
+        flushPara(); closeList(); closeTable();
+        out.push(`<blockquote>${inlineMd(line.replace(/^>\s?/, '').trim())}</blockquote>`);
+        continue;
+      }
+      if (/^\s*\|.*\|\s*$/.test(line)) {
+        const cells = line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+        if (cells.every((c) => /^:?-{2,}:?$/.test(c))) continue;
+        flushPara(); closeList();
+        if (!table) {
+          out.push(`<table><thead><tr>${cells.map((c) => `<th>${inlineMd(c)}</th>`).join('')}</tr></thead><tbody>`);
+          table = true;
+        } else {
+          out.push(`<tr>${cells.map((c) => `<td>${inlineMd(c)}</td>`).join('')}</tr>`);
+        }
+        continue;
+      }
+      closeTable();
+      const check = line.match(/^\s*[-*]\s+\[([ xX])\]\s+(.*)$/);
+      if (check) {
+        flushPara();
+        if (list !== 'ul') { closeList(); out.push('<ul class="check">'); list = 'ul'; }
+        const mark = check[1].toLowerCase() === 'x' ? '☑' : '☐';
+        out.push(`<li><span class="box">${mark}</span>${inlineMd(check[2])}</li>`);
+        continue;
+      }
+      const bullet = line.match(/^\s*[-*]\s+(.*)$/);
+      const ordered = line.match(/^\s*\d+[.)]\s+(.*)$/);
+      if (bullet || ordered) {
+        flushPara();
+        const want = ordered ? 'ol' : 'ul';
+        if (list !== want) { closeList(); out.push(`<${want}>`); list = want; }
+        out.push(`<li>${inlineMd((bullet || ordered)[1])}</li>`);
+        continue;
+      }
+      para.push(line.trim());
+    }
+    flushPara(); closeList(); closeTable();
+    return out.join('\n');
   }
 
   // ------------------------------------------------------------------ actions
@@ -1870,6 +2383,7 @@
       };
       renderSyncBadge();
       await refreshState();
+      await loadSeasons();
       await loadBuilds();
     } catch (err) {
       errors += 1;
@@ -1916,12 +2430,13 @@
     btn.disabled = true;
     busy(true, '빌드를 확인하고 라이브러리에 추가하는 중…');
     try {
-      const data = await api('/api/library/add', { source, name, game: S.game });
+      const data = await api('/api/library/add', { source, name, game: S.game, season: S.season.id || '' });
       $('#add-source').value = '';
       $('#add-name').value = '';
       toast(`추가했습니다: ${data.name}`, 'ok');
       const hadResult = !!S.result;
       await refreshState();
+      await loadSeasons();
       await loadBuilds();
       S.guide.id = data.id;
       await selectGuide(data.id);
@@ -2001,11 +2516,13 @@
     try {
       await api('/api/game', { game });
     } catch (err) { /* 무시 */ }
+    await loadSeasons();
     await Promise.all([loadNotes(false), loadBuilds()]);
     if (S.builds.length && !S.guide.id) {
       S.guide.id = S.builds[0].id;
       renderGuideList();
     }
+    renderDashboard();
   }
 
   // ------------------------------------------------------------------ events
@@ -2026,6 +2543,48 @@
       }
       if (act === 'set-game') {
         setGame(el.dataset.game);
+        return;
+      }
+      if (act === 'ai-guide') {
+        e.preventDefault();
+        e.stopPropagation();
+        openAIGuide(el.dataset.id);
+        return;
+      }
+      if (act === 'open-archive-guide') {
+        e.preventDefault();
+        selectGuide(el.dataset.id, 'starter');
+        return;
+      }
+      if (act === 'open-settings') {
+        e.preventDefault();
+        openSettings();
+        return;
+      }
+      if (act === 'settings-save') {
+        e.preventDefault();
+        saveSettings();
+        return;
+      }
+      if (act === 'settings-test') {
+        e.preventDefault();
+        testAI();
+        return;
+      }
+      if (act === 'ai-regenerate') {
+        e.preventDefault();
+        e.stopPropagation();
+        generateAIGuide(el.dataset.id, el.dataset.regenerate === '1');
+        return;
+      }
+      if (act === 'ai-export') {
+        e.preventDefault();
+        exportAIGuide(el.dataset.id, el.dataset.format || 'html');
+        return;
+      }
+      if (act === 'ai-copy') {
+        e.preventDefault();
+        copyAIGuide(el.dataset.id);
         return;
       }
       if (act === 'preset') {
@@ -2175,6 +2734,13 @@
     $('#btn-sync').addEventListener('click', syncStarters);
     $('#btn-add-build').addEventListener('click', addBuild);
     $('#btn-pick-build').addEventListener('click', openBuildFile);
+    $('#btn-settings').addEventListener('click', () => openSettings());
+    $('#season-select').addEventListener('change', (e) => selectSeason(e.target.value));
+    $('#btn-ai-guide').addEventListener('click', () => {
+      const id = S.guide.id || (S.builds[0] && S.builds[0].id);
+      if (id) openAIGuide(id);
+      else toast('먼저 빌드를 골라 주세요.', 'error');
+    });
 
     let searchTimer = null;
     $('#survival-search').addEventListener('input', (e) => {
@@ -2225,7 +2791,17 @@
       S.game = st.game || 'poe1';
       S.library = st.library;
       S.sync = st.sync;
+      if (st.seasons) {
+        S.season.list = st.seasons.seasons || [];
+        S.season.current = st.seasons.current || '';
+        S.season.id = st.seasons.selected || st.seasons.current || '';
+        S.season.data = S.season.list.find((x) => x.id === S.season.id) || null;
+        S.season.archived = !!S.season.id && S.season.id !== S.season.current;
+        S.season.loaded = true;
+      }
+      S.ai.settings = st.ai || null;
       renderGames();
+      renderSeasons();
       renderMeta();
       renderSyncBadge();
       if (st.result) {

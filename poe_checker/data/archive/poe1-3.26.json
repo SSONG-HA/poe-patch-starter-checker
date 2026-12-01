@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "game": "poe1",
+  "season": "3.26",
+  "builds": [
+    {
+      "id": "bladestorm-gladiator-326",
+      "name": "불확실성의 칼날 폭풍 글래디에이터 (lifewithoutpants)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.26",
+      "origin": "lifewithoutpants · 3.26",
+      "source": "https://pobb.in/XeGdENRlXdAG",
+      "note": "3.26 아틀라스의 비밀 리그 스타터 가이드. 출혈 칼날 폭풍 + 글래디에이터로 액트 1~10 레벨링 로드아웃을 함께 제공한다.",
+      "code_file": "archive/builds/bladestorm-gladiator-326.txt",
+      "class": "Duelist",
+      "ascendancy": "Gladiator",
+      "level": 96,
+      "main": [
+        "Bladestorm of Uncertainty"
+      ],
+      "tree": "3_25"
+    },
+    {
+      "id": "popcorn-srs-necro-326",
+      "name": "격노의 유령 폭발 네크로맨서 (Vashthalas)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.26",
+      "origin": "Vashthalas · 3.26",
+      "source": "https://pobb.in/6I47t_E-mj21",
+      "note": "3.26 리그 스타터 계획. 소환한 격노의 유령을 폭발시키는 '팝콘 SRS'로 캠페인을 넘기고, 장비가 갖춰지면 독 구성으로 전환한다.",
+      "code_file": "archive/builds/popcorn-srs-necro-326.txt",
+      "class": "Witch",
+      "ascendancy": "Necromancer",
+      "level": 75,
+      "main": [
+        "Summon Raging Spirit",
+        "Animate Guardian"
+      ],
+      "tree": "3_25"
+    },
+    {
+      "id": "cold-bv-elementalist-326",
+      "name": "냉기 칼날 소용돌이 엘리멘탈리스트 (Chronic_Painless)",
+      "kind": "starter",
+      "game": "poe1",
+      "season": "3.26",
+      "origin": "Chronic_Painless · 3.26",
+      "source": "https://pobb.in/NP0xYqQUQ-uO",
+      "note": "3.26 리그 스타터. 스톰블라스트 지뢰로 액트를 넘긴 뒤 흐림소루 장갑으로 물리 피해를 100% 냉기로 전환해 칼날 소용돌이를 돌린다.",
+      "code_file": "archive/builds/cold-bv-elementalist-326.txt",
+      "class": "Witch",
+      "ascendancy": "Elementalist",
+      "level": 91,
+      "main": [
+        "Vaal Blade Vortex"
+      ],
+      "tree": "3_26"
+    },
+    {
+      "id": "volcanic-fissure-berserker-326",
+      "name": "구불거림의 화산 균열 버서커 (Crouching_Tuna)",
+      "kind": "archive",
+      "game": "poe1",
+      "season": "3.26",
+      "origin": "Crouching_Tuna · 3.26",
+      "source": "https://pobb.in/gP3RenBuySWJ",
+      "note": "3.26 대표 근접 빌드. 화산 균열을 지면에 남겨 두고 도끼로 때리는 근접 빌드로, 시즌 중 인기 있던 버서커 구성이다.",
+      "code_file": "archive/builds/volcanic-fissure-berserker-326.txt",
+      "class": "Marauder",
+      "ascendancy": "Berserker",
+      "level": 97,
+      "main": [
+        "Volcanic Fissure of Snaking"
+      ],
+      "tree": "3_26"
+    }
+  ]
+}

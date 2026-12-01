@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "game": "poe2",
+  "season": "0.1",
+  "builds": [
+    {
+      "id": "spark-deadeye-01",
+      "name": "전기불꽃 데드아이 (Macdri)",
+      "kind": "starter",
+      "game": "poe2",
+      "season": "0.1",
+      "origin": "Macdri · 0.1 얼리 액세스",
+      "source": "https://pobb.in/N35v2O4XhP_B",
+      "note": "0.1 얼리 액세스 시기 전기불꽃 데드아이. 과부하한 활과 마나 중첩으로 화면 밖까지 번개를 튕겨 보낸다.",
+      "code_file": "archive/builds/spark-deadeye-01.txt",
+      "class": "Ranger",
+      "ascendancy": "Deadeye",
+      "level": 91,
+      "main": [
+        "Spark"
+      ],
+      "tree": "0_1"
+    },
+    {
+      "id": "ice-strike-invoker-01",
+      "name": "얼음 타격 인보커 (Sarge2)",
+      "kind": "starter",
+      "game": "poe2",
+      "season": "0.1",
+      "origin": "Sarge2 · 0.1 얼리 액세스",
+      "source": "https://pobb.in/XKROFVifAqQV",
+      "note": "0.1 얼리 액세스 대표 근접 스타터. 얼음 타격으로 빙결을 쌓고 폭풍 종으로 단일 피해를 몰아넣는다.",
+      "code_file": "archive/builds/ice-strike-invoker-01.txt",
+      "class": "Monk",
+      "ascendancy": "Invoker",
+      "level": 99,
+      "main": [
+        "Ice Strike",
+        "Tempest Bell",
+        "Charged Staff"
+      ],
+      "tree": "0_1"
+    },
+    {
+      "id": "spark-infernalist-01",
+      "name": "악마 형상 전기불꽃 인퍼널리스트 (Starlight)",
+      "kind": "starter",
+      "game": "poe2",
+      "season": "0.1",
+      "origin": "Starlight · 0.1 얼리 액세스",
+      "source": "https://pobb.in/8ErXSjol91Q-",
+      "note": "0.1 얼리 액세스 전기불꽃 인퍼널리스트. 악마 형상으로 마나를 화력으로 바꿔 쓰는 초기 인기 구성이다.",
+      "code_file": "archive/builds/spark-infernalist-01.txt",
+      "class": "Witch",
+      "ascendancy": "Infernalist",
+      "level": 88,
+      "main": [
+        "Spark",
+        "Demon Form",
+        "Summon Infernal Hound"
+      ],
+      "tree": "0_1"
+    }
+  ]
+}
