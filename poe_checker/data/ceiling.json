@@ -155,9 +155,9 @@
    "code_length": 49591
   },
   "eviscerate-elementalist": {
-   "kind": "internal",
-   "label": "엔드게임 내장 적출 세트",
-   "note": "Desmo Saze가 넣어 둔 endgame eviscerate 세트(100레벨).",
+   "kind": "same",
+   "label": "제작자 최종 구성 (100레벨 내장 적출 엔드게임)",
+   "note": "제작자 PoB가 endgame eviscerate 세트를 이미 활성 상태로 저장했다 — 별도 상위 세트는 없다(액트·레벨 세트는 가이드 빌드업 단계에서 본다).",
    "source": "eviscerate-elementalist",
    "set_title": "endgame eviscerate",
    "code_file": "ceiling/eviscerate-elementalist.txt",
@@ -175,7 +175,7 @@
     "Eviscerate"
    ],
    "keystones": [],
-   "code_length": 26228
+   "code_length": 26235
   },
   "static-strike-guardian": {
    "kind": "internal",
@@ -303,9 +303,9 @@
    "code_length": 46958
   },
   "incinerate-venting-elementalist": {
-   "kind": "internal",
-   "label": "4단계 IoV 치명타 엔드게임 세트",
-   "note": "smokie_777이 넣어 둔 4. IoV Crit Endgame 세트.",
+   "kind": "same",
+   "label": "제작자 최종 구성 (99레벨 IoV 치명타 엔드게임)",
+   "note": "제작자 PoB가 4. IoV Crit Endgame 세트를 이미 활성 상태로 저장했다 — 그보다 상위 세트는 없다.",
    "source": "incinerate-venting-elementalist",
    "set_title": "4. IoV Crit Endgame",
    "code_file": "ceiling/incinerate-venting-elementalist.txt",
@@ -323,7 +323,7 @@
     "Incinerate of Venting"
    ],
    "keystones": [],
-   "code_length": 30060
+   "code_length": 30104
   },
   "animate-weapon-ranged-necromancer": {
    "kind": "cross",
@@ -501,9 +501,9 @@
    "code_length": 21566
   },
   "luminary-merc-aurabit": {
-   "kind": "internal",
-   "label": "엔드게임 4단계 세트",
-   "note": "제작자가 넣어 둔 Aurabot Endgame Part 4 장비·스킬·트리 세트.",
+   "kind": "same",
+   "label": "제작자 최종 구성 (100레벨 엔드게임 4단계 오라봇)",
+   "note": "제작자 PoB가 Aurabot Endgame Part 4 세트를 이미 활성 상태로 저장했다 — 마지막 단계 세트다.",
    "source": "luminary-merc-aurabit",
    "set_title": "Aurabot Endgame Part 4 {9}",
    "code_file": "ceiling/luminary-merc-aurabit.txt",
@@ -523,7 +523,7 @@
     "Tempest Shield"
    ],
    "keystones": [],
-   "code_length": 73148
+   "code_length": 73024
   },
   "static-strike-assassin-sogl": {
    "kind": "cross",
@@ -665,9 +665,9 @@
    "code_length": 11832
   },
   "poe2-permafrost-witchhunter": {
-   "kind": "internal",
-   "label": "붉은 지도 · 현재 장비 세트",
-   "note": "제작자(Chem)가 넣어 둔 Red Maps/Current Gear 세트.",
+   "kind": "same",
+   "label": "제작자 최종 구성 (90레벨 붉은 지도 현재 장비)",
+   "note": "제작자(Chem) PoB가 Red Maps/Current Gear 세트를 이미 활성 상태로 저장했다 — 그 뒤 세트는 없다.",
    "source": "poe2-permafrost-witchhunter",
    "set_title": "Red Maps/Current Gear",
    "code_file": "ceiling/poe2-permafrost-witchhunter.txt",
@@ -687,7 +687,7 @@
     "Thunderstorm"
    ],
    "keystones": [],
-   "code_length": 18071
+   "code_length": 18104
   },
   "poe2-explosive-grenade-witchhunter": {
    "kind": "same",
@@ -767,9 +767,9 @@
    "code_length": 15016
   },
   "poe2-ice-strike-amazon": {
-   "kind": "internal",
-   "label": "95레벨 계보 세팅",
-   "note": "Taaki가 넣어 둔 Endgame Ice Strike(계보) 스킬 세트와 95레벨 트리.",
+   "kind": "same",
+   "label": "제작자 최종 구성 (95레벨 계보 얼음 타격)",
+   "note": "Taaki PoB가 Endgame Ice Strike(계보) 스킬 세트를 이미 활성 상태로 저장했다 — 계보 없는 세트보다 상위 구성이다.",
    "source": "poe2-ice-strike-amazon",
    "set_title": "Default",
    "code_file": "ceiling/poe2-ice-strike-amazon.txt",
@@ -789,7 +789,7 @@
     "Charged Staff"
    ],
    "keystones": [],
-   "code_length": 17246
+   "code_length": 17272
   },
   "poe2-chaos-flicker-chayula": {
    "kind": "same",
@@ -899,9 +899,9 @@
    "code_length": 11672
   },
   "poe2-minion-infernalist": {
-   "kind": "internal",
-   "label": "90레벨 소환수 세트",
-   "note": "Thyworm이 넣어 둔 Lvl 90 장비·스킬·트리 세트.",
+   "kind": "same",
+   "label": "제작자 최종 구성 (90레벨 소환수)",
+   "note": "Thyworm PoB가 Lvl 90 세트를 이미 활성 상태로 저장했다 — 마지막 세트다.",
    "source": "poe2-minion-infernalist",
    "set_title": "Lvl 90",
    "code_file": "ceiling/poe2-minion-infernalist.txt",
@@ -921,7 +921,7 @@
     "Unearth"
    ],
    "keystones": [],
-   "code_length": 28708
+   "code_length": 28712
   },
   "poe2-lightning-spear-tactician": {
    "kind": "same",

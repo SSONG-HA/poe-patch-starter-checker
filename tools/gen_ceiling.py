@@ -66,9 +66,9 @@ CEILINGS: dict[str, dict] = {
         "note": "BalorMage가 넣어 둔 Endgame 장비 세트와 Final Endgame 트리.",
     },
     "eviscerate-elementalist": {
-        "set": ("1", "1", "endgame eviscerate", 100),
-        "label": "엔드게임 내장 적출 세트",
-        "note": "Desmo Saze가 넣어 둔 endgame eviscerate 세트(100레벨).",
+        "same": True,
+        "label": "제작자 최종 구성 (100레벨 내장 적출 엔드게임)",
+        "note": "제작자 PoB가 endgame eviscerate 세트를 이미 활성 상태로 저장했다 — 별도 상위 세트는 없다(액트·레벨 세트는 가이드 빌드업 단계에서 본다).",
     },
     "static-strike-guardian": {
         "set": ("8", "7", "Midgame to Endgame", 100),
@@ -96,9 +96,9 @@ CEILINGS: dict[str, dict] = {
         "note": "aer0이 넣어 둔 Day 4 (bossing) 세트. 리그 4일차 자본 기준 최종본.",
     },
     "incinerate-venting-elementalist": {
-        "set": ("5", "6", "4. IoV Crit Endgame", 99),
-        "label": "4단계 IoV 치명타 엔드게임 세트",
-        "note": "smokie_777이 넣어 둔 4. IoV Crit Endgame 세트.",
+        "same": True,
+        "label": "제작자 최종 구성 (99레벨 IoV 치명타 엔드게임)",
+        "note": "제작자 PoB가 4. IoV Crit Endgame 세트를 이미 활성 상태로 저장했다 — 그보다 상위 세트는 없다.",
     },
     "animate-weapon-ranged-necromancer": {
         "source": "poison-holy-relic-necro",
@@ -136,9 +136,9 @@ CEILINGS: dict[str, dict] = {
         "note": "Zizaran이 넣어 둔 마지막 엔드게임 세트(광기의 혈통).",
     },
     "luminary-merc-aurabit": {
-        "set": ("29", "15", "Aurabot Endgame Part 4", 100),
-        "label": "엔드게임 4단계 세트",
-        "note": "제작자가 넣어 둔 Aurabot Endgame Part 4 장비·스킬·트리 세트.",
+        "same": True,
+        "label": "제작자 최종 구성 (100레벨 엔드게임 4단계 오라봇)",
+        "note": "제작자 PoB가 Aurabot Endgame Part 4 세트를 이미 활성 상태로 저장했다 — 마지막 단계 세트다.",
     },
     "static-strike-assassin-sogl": {
         "source": "coc-forbidden-rite-assassin",
@@ -167,9 +167,9 @@ CEILINGS: dict[str, dict] = {
         "note": "제작자 PoB가 98레벨 최종 구성이다. 이후 투자는 참·장비 교체뿐이다.",
     },
     "poe2-permafrost-witchhunter": {
-        "set": ("5", "5", "Red Maps/Current Gear", 90),
-        "label": "붉은 지도 · 현재 장비 세트",
-        "note": "제작자(Chem)가 넣어 둔 Red Maps/Current Gear 세트.",
+        "same": True,
+        "label": "제작자 최종 구성 (90레벨 붉은 지도 현재 장비)",
+        "note": "제작자(Chem) PoB가 Red Maps/Current Gear 세트를 이미 활성 상태로 저장했다 — 그 뒤 세트는 없다.",
     },
     "poe2-explosive-grenade-witchhunter": {
         "same": True,
@@ -187,9 +187,9 @@ CEILINGS: dict[str, dict] = {
         "note": "제작자 PoB가 95레벨 최종 구성이다. 이후 투자는 무기·참 교체뿐이다.",
     },
     "poe2-ice-strike-amazon": {
-        "set": ("1", "2", "level 95 Lineage Setup", 95),
-        "label": "95레벨 계보 세팅",
-        "note": "Taaki가 넣어 둔 Endgame Ice Strike(계보) 스킬 세트와 95레벨 트리.",
+        "same": True,
+        "label": "제작자 최종 구성 (95레벨 계보 얼음 타격)",
+        "note": "Taaki PoB가 Endgame Ice Strike(계보) 스킬 세트를 이미 활성 상태로 저장했다 — 계보 없는 세트보다 상위 구성이다.",
     },
     "poe2-chaos-flicker-chayula": {
         "same": True,
@@ -212,9 +212,9 @@ CEILINGS: dict[str, dict] = {
         "note": "제작자 PoB가 95레벨 완성형 구성이다.",
     },
     "poe2-minion-infernalist": {
-        "set": ("14", "14", "Lvl 90", 90),
-        "label": "90레벨 소환수 세트",
-        "note": "Thyworm이 넣어 둔 Lvl 90 장비·스킬·트리 세트.",
+        "same": True,
+        "label": "제작자 최종 구성 (90레벨 소환수)",
+        "note": "Thyworm PoB가 Lvl 90 세트를 이미 활성 상태로 저장했다 — 마지막 세트다.",
     },
     "poe2-lightning-spear-tactician": {
         "same": True,
