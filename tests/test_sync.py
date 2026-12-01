@@ -43,7 +43,7 @@ def test_catalog_file_in_repo_covers_bundled_builds():
     ids = [row["id"] for row in starters["builds"]]
     cat_ids = [row["id"] for row in catalog_data["builds"]]
     assert ids == cat_ids
-    assert len(cat_ids) == 36
+    assert len(cat_ids) == 37
     for row in catalog_data["builds"]:
         assert row["pob_code_url"] and row["sha256"]
         payload = (DATA / row["pob_code_url"]).read_text(encoding="utf-8")
@@ -119,7 +119,7 @@ def test_sync_updates_existing_build_and_clears_profile_cache(tmp_path):
     assert not entry.code_file  # 내려받은 코드를 직접 보관
     assert lib.profile(entry).main_skill_names == ["Comet"]
     # 카탈로그에 없는 나머지 빌드는 보존
-    assert len(report.preserved) == 35
+    assert len(report.preserved) == 36
 
 
 def test_sync_skips_download_when_sha_matches(tmp_path):

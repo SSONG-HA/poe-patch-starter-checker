@@ -15,6 +15,7 @@ KINDS = {
     "starter": "리그 스타터",
     "character": "내 캐릭터",
     "seed": "시드/엔드게임",
+    "ceiling": "고점 목표(전환 전용)",
     "poe2": "PoE2 스타터",
     "custom": "직접 추가",
 }

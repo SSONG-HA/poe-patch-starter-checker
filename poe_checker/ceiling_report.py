@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
+
 from . import ceiling, ceiling_pob, ceiling_roadmap, datafiles, guide, library, trade
 
 _SLOT_ORDER = {
@@ -288,6 +289,53 @@ def trade_items(build_id: str, *, game: str | None = None) -> dict:
         "league_id": league.league_id,
         "items": items,
         "extras": extras,
+        "ceiling_label": info.label if info else "",
+    }
+
+
+@lru_cache(maxsize=512)
+def surface(build_id: str) -> dict:
+    """카드 **겉면**(접힌 상태)에 바로 보일 요약 — v1.6.1.
+
+    「고점 상세」를 펼치지 않아도 코어템 거래소 배지·예상 자본·전환 방향·
+    체크리스트 총 개수를 카드에서 누를 수 있어야 한다는 지적을 반영한다.
+    가이드(장비·젬)를 만들지 않고 큐레이션(plan·roadmap)만 읽으므로 목록 응답이
+    느려지지 않는다.
+    """
+    plan = ceiling.plan_for(build_id)
+    info = ceiling_pob.info(build_id)
+    roadmap = ceiling_roadmap.roadmap_for(build_id)
+    starter = _starter(build_id)
+    game = datafiles.normalize_game(starter.game if starter else datafiles.GAME_POE1)
+    league = trade.league_cached(game)
+    costs: dict[str, str] = {}
+    total = 0
+    for stage in roadmap.get("stages", []) or []:
+        total += sum(len(stage.get(key) or ()) for key in ("checks", "conditions", "items"))
+        for item in stage.get("items") or []:
+            if item.get("name") and item.get("cost"):
+                costs.setdefault(item["name"], item["cost"])
+    core = []
+    for text in (plan.core if plan else ()):
+        name = _name_only(text)
+        core.append(
+            {
+                "name": name,
+                "detail": text,
+                "cost": costs.get(text, ""),
+                "url": trade.search_url(league, name, unique=True),
+            }
+        )
+    return {
+        "core": core,
+        "budget": ceiling_roadmap.pretty_cost(plan.budget) if plan else "",
+        "target": plan.target if plan else "",
+        "mode": plan.mode if plan else "",
+        "mode_label": plan.mode_label if plan else "",
+        "diff": plan.diff if plan else "",
+        "checks_total": total,
+        "league": league.label,
+        "ceiling_kind": info.kind if info else "",
         "ceiling_label": info.label if info else "",
     }
 

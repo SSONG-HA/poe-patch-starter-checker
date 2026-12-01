@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PoE 패치노트 스타터 검증기 v1.6.0 — 대시보드 프론트엔드
+   PoE 패치노트 스타터 검증기 v1.6.1 — 대시보드 프론트엔드
    외부 라이브러리 없이 동작하는 바닐라 JS. 로컬 서버(/api/*)와 통신한다.
    ========================================================================== */
 (() => {
@@ -778,6 +778,19 @@
 
   function refreshCeilProgress(card) {
     const buildId = card.dataset.build;
+    const surface = card.querySelector('.cs-progress');
+    if (surface) {
+      // 카드 겉면(v1.6.1): 체크할 때마다 접힌 진행률도 같이 올라간다.
+      const total = Number(surface.dataset.total || 0);
+      const done = Object.keys(ceilChecks(buildId)).length;
+      if (total) {
+        const pct = Math.round((Math.min(done, total) / total) * 100);
+        const bar = surface.querySelector('.cs-bar i');
+        const label = surface.querySelector('span');
+        if (bar) bar.style.width = `${pct}%`;
+        if (label) label.innerHTML = `전환 준비 <b>${pct}%</b> · ${Math.min(done, total)}/${total}`;
+      }
+    }
     const payload = S.ceil[buildId];
     if (!payload) return;
     const prog = ceilProgress(buildId, payload.roadmap || {});
@@ -806,6 +819,38 @@
     } catch (err) {
       toast(err.message, 'error');
     }
+  }
+
+  function ceilSurfaceHtml(entry) {
+    // 카드 겉면(v1.6.1) — 접힌 상태에서도 코어템 거래소·예상 자본·체크 진행률이 보인다.
+    const s = entry.surface || {};
+    const total = Number(s.checks_total) || 0;
+    const core = (s.core || []).filter((row) => row.url);
+    if (!total && !core.length && !s.budget) return '';
+    let done = 0;
+    try {
+      done = Object.keys(JSON.parse(localStorage.getItem(CEIL_STORE) || '{}')[entry.id] || {}).length;
+    } catch (err) {
+      done = 0;
+    }
+    if (total) done = Math.min(done, total);
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const trade = core.length
+      ? `<div class="cs-trade">${core
+          .map(
+            (row) =>
+              `<a class="trade-badge" href="#" data-action="open-source" data-url="${esc(row.url)}" title="${esc(row.detail || row.name)} — 한국 거래소에서 온라인 매물 열기">${esc(row.name)}${row.cost ? `<em>${esc(row.cost)}</em>` : ''}</a>`
+          )
+          .join('')}</div>`
+      : '';
+    return `<div class="ceil-surface">
+      ${total ? `<div class="cs-progress" data-total="${total}" title="고점 상세 체크리스트 ${done}/${total}">
+        <div class="cs-bar"><i style="width:${pct}%"></i></div>
+        <span>전환 준비 <b>${pct}%</b> · ${done}/${total}</span>
+      </div>` : ''}
+      ${trade}
+      ${s.budget ? `<div class="cs-budget">예상 자본 <b>${esc(s.budget)}</b>${s.league ? ` <span class="muted">· 거래소 ${esc(s.league)}</span>` : ''}</div>` : ''}
+    </div>`;
   }
 
   function presetRows() {
@@ -845,7 +890,8 @@
         : S.preset === 'ceiling'
           ? '새로 키우지 않고 상위 빌드로 전환 가능하거나 고점이 높은 스타터 우선'
           : `${preset.label} 적합도 × 이번 패치 보정`;
-    const rows = presetRows().slice(0, 12);
+    // 「고점·전환」은 스타터→고점 경로를 훑는 탭이라 한 화면에 더 많이 보여 준다(v1.6.1).
+    const rows = presetRows().slice(0, S.preset === 'ceiling' ? 18 : 12);
     host.classList.toggle('ceil', S.preset === 'ceiling');
     if (!rows.length) {
       host.innerHTML = emptyState('추천할 빌드가 없습니다', '이 게임의 스타터가 라이브러리에 없거나 모두 읽지 못했습니다.', 'i-alert');
@@ -863,11 +909,11 @@
           ([k, label]) => `<span>${label} ${stars(entry.fit[k] !== undefined ? entry.fit[k] : entry[k])}</span>`
         ).join('');
         const tags = (entry.fit.tags || []).slice(0, 3).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
-        const budgetBit = isCeiling && plan.budget ? `<span>예상 자본 ${esc(plan.budget)}</span>` : '';
         const flow = isCeiling ? ceilFlowHtml(entry.name, plan) : '';
+        const surface = isCeiling ? ceilSurfaceHtml(entry) : '';
         const detail = isCeiling && plan.target
           ? `<div class="ceil-detail-wrap">
-               <button class="ceil-toggle" data-action="toggle-ceil" aria-expanded="false">고점 상세 ${icon('i-chevron', 13)}</button>
+               <button class="btn small primary ceil-toggle" data-action="toggle-ceil" aria-expanded="false">${icon('i-diamond', 13)} 고점 상세 보기 ${icon('i-chevron', 13)}</button>
                <button class="ceil-quick" data-action="ceil-guide" data-id="${esc(entry.id)}" title="고점 PoB 가이드 열기">${icon('i-book', 13)} 고점 가이드</button>
              </div>
              <div class="ceil-detail" hidden data-action="ceiling-hold" data-build="${esc(entry.id)}">
@@ -890,8 +936,9 @@
                 ${entry.origin ? `<span>· ${esc(entry.origin)}</span>` : ''}
               </div>
               ${flow}
+              ${surface}
               <div class="rec-reason">${esc(S.preset === 'ease' ? easeReason(entry) : (entry.reasons[S.preset] || entry.reasons.allrounder || ''))}</div>
-              <div class="rec-fit">${fitBits}${budgetBit}</div>
+              <div class="rec-fit">${fitBits}</div>
               <div class="rec-meta" style="margin-top:6px">${tags}</div>
               ${hint}
               ${detail}
@@ -1203,7 +1250,12 @@
     const g = S.guide.data;
     if (!g) return null;
     const stages = g.stages || [];
-    return stages.find((s) => s.key === S.guide.stage) || stages[0] || null;
+    const found = stages.find((s) => s.key === S.guide.stage);
+    if (found) return found;
+    // 액트 단계처럼 스킬 세트가 없는 단계도 선택할 수 있어야 한다(v1.6.1).
+    const build = (g.build_stages || []).find((s) => s.key === S.guide.stage);
+    if (build) return { key: build.key, label: build.label, sets: [] };
+    return stages[0] || null;
   }
 
   function preferredItemSet() {
@@ -1217,6 +1269,9 @@
       (g.item_sets || []).find((s) => s.id === S.guide.itemSet) ||
       (g.item_sets || []).find((s) => s.id === linked) ||
       (g.item_sets || []).find((s) => stage && s.stage === stage.key) ||
+      (stage && ['act1', 'act2'].includes(stage.key)
+        ? (g.item_sets || []).find((s) => s.stage === 'campaign')
+        : null) ||
       (g.item_sets || [])[0] ||
       {}
     );
@@ -1247,7 +1302,8 @@
     const patch = g.patch;
     const fit = g.fit;
 
-    const stageTabs = stages.length > 1
+    const buildStages = g.build_stages || [];
+    const stageTabs = !buildStages.length && stages.length > 1
       ? `<div class="stage-tabs">${stages
           .map(
             (s) =>
@@ -1257,7 +1313,41 @@
           .join('')}</div>`
       : '';
 
-    const linksHtml = ((stage && stage.sets) || [])
+    // 빌드업 단계(v1.6.1): 액트 1~3 → 액트 4~10 → 초반 맵핑 → 엔드게임을 한줄로 보여 준다.
+    const coverage = g.stage_coverage || {};
+    const stageMeta = buildStages.find((s) => s.key === (stage && stage.key)) || null;
+    const buildStageStrip = buildStages.length
+      ? `<div class="build-stages">
+          <div class="bs-title">${icon('i-chevron', 14)} 빌드업 단계
+            <span class="muted">액트 1~3 → 액트 4~10 → 초반 맵핑 → 엔드게임</span></div>
+          <div class="bs-rows">${buildStages
+            .map(
+              (s) => `<button class="bs-row ${s.key === (stage && stage.key) ? 'active' : ''}" data-action="guide-stage" data-key="${esc(s.key)}">
+                <span class="bs-k">${esc(s.label)}</span>
+                <span class="bs-hint">${esc(s.hint || '')}</span>
+                <span class="bs-counts">${[
+                  s.trees.length ? `트리 ${s.trees.length}` : '',
+                  s.skills.length ? `스킬 ${s.skills.length}` : '',
+                  s.items.length ? `장비 ${s.items.length}` : '',
+                ].filter(Boolean).map((x) => `<em>${esc(x)}</em>`).join('')}</span>
+              </button>`
+            )
+            .join('')}</div>
+          ${coverage.split
+            ? ''
+            : '<div class="hint" style="margin-top:6px">이 PoB에는 액트 1~3·액트 4~10 세트가 따로 나뉘어 있지 않다 — 한 구성으로 캠페인부터 밀고, 이후 투자는 「고점·전환」 로드맵을 따른다.</div>'}
+        </div>`
+      : '';
+    const stageItemIds = new Set(((stageMeta && stageMeta.items) || []).map((row) => row.id));
+    const stageTreeIndexes = new Set(((stageMeta && stageMeta.trees) || []).map((row) => Number(row.index)));
+
+    const stageSkillSets = (stage && stage.sets) || [];
+    const fallbackSkill = (g.skill_sets || []).find((s) => s.stage === 'campaign') || (g.skill_sets || [])[0];
+    const shownSkillSets = stageSkillSets.length ? stageSkillSets : (fallbackSkill ? [fallbackSkill] : []);
+    const skillFallbackHint = stageSkillSets.length || !fallbackSkill
+      ? ''
+      : `<div class="hint" style="margin-bottom:6px">이 단계는 PoB에 스킬 세트가 따로 없다 — 「${esc(fallbackSkill.title || fallbackSkill.name || '기본')}」 세트를 그대로 쓴다.</div>`;
+    const linksHtml = skillFallbackHint + shownSkillSets
       .map((set) => {
         const active = set.active ? ' · 활성 세트' : '';
         const rows = (set.links || [])
@@ -1276,13 +1366,18 @@
       })
       .join('');
 
-    const itemSetChoices = (g.item_sets || []).length > 1
-      ? `<div class="chips" style="margin-bottom:9px">${(g.item_sets || [])
+    const allItemSets = (g.item_sets || []).slice();
+    allItemSets.sort((a, b) => (stageItemIds.has(b.id) ? 1 : 0) - (stageItemIds.has(a.id) ? 1 : 0));
+    const itemSetChoices = allItemSets.length > 1
+      ? `<div class="chips" style="margin-bottom:9px">${allItemSets
           .map(
             (s) =>
-              `<button class="chip ${itemSet.id === s.id ? 'active' : ''}" data-action="guide-itemset" data-id="${esc(s.id)}">${esc(s.title || s.name)}</button>`
+              `<button class="chip ${itemSet.id === s.id ? 'active' : ''}${stageItemIds.has(s.id) ? ' stage' : ''}" data-action="guide-itemset" data-id="${esc(s.id)}" title="${stageItemIds.has(s.id) ? '지금 단계의 장비 세트' : '다른 단계의 장비 세트'}">${esc(s.title || s.name)}</button>`
           )
           .join('')}</div>`
+      : '';
+    const stageItemHint = stageMeta && !stageMeta.items.length
+      ? `<div class="hint" style="margin-bottom:8px">이 단계는 PoB에 장비 세트가 따로 없다 — 가장 가까운 장비 세트를 그대로 쓴다.</div>`
       : '';
 
     const slots = ((itemSet && itemSet.items) || [])
@@ -1305,9 +1400,13 @@
       })
       .join('');
 
-    const specHtml = (g.specs || [])
+    const specRows = (g.specs || []).slice();
+    if (stageTreeIndexes.size) {
+      specRows.sort((a, b) => (stageTreeIndexes.has(Number(b.index)) ? 1 : 0) - (stageTreeIndexes.has(Number(a.index)) ? 1 : 0));
+    }
+    const specHtml = specRows
       .map(
-        (sp) => `<div class="meta-box"><div class="k">${esc(sp.name)}${sp.tree_version ? ` · ${esc(sp.tree_version)}` : ''}</div>
+        (sp) => `<div class="meta-box${stageTreeIndexes.has(Number(sp.index)) ? ' stage' : ''}"><div class="k">${esc(sp.name)}${sp.tree_version ? ` · ${esc(sp.tree_version)}` : ''}</div>
           <div class="v">${sp.nodes ? `${num(sp.nodes)} 노드` : '–'}</div>
           ${(sp.keystones_ko || sp.keystones || []).length ? `<div class="tag-row" style="margin-top:5px">${(sp.keystones_ko || sp.keystones)
             .map((k) => `<span class="tag">${esc(k)}</span>`)
@@ -1394,11 +1493,13 @@
       </div>
       <div class="guide-body">
         ${patchHtml}
+        ${buildStageStrip}
         ${stageTabs}
         ${linksHtml || '<div class="hint">스킬 세트가 없습니다.</div>'}
 
         <div class="section">
           <div class="section-title">장비</div>
+          ${stageItemHint}
           ${itemSetChoices}
           <div class="slots">${slots || '<div class="hint">장비 세트가 없습니다.</div>'}</div>
         </div>

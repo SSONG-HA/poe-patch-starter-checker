@@ -132,6 +132,23 @@ def league(game: str = datafiles.GAME_POE1) -> League:
     return League(key, league_id, label)
 
 
+def league_cached(game: str = datafiles.GAME_POE1) -> League:
+    """저장된 리그 목록만 보고 정한다 — 목록 응답을 네트워크로 늦추지 않는다(v1.6.1).
+
+    카드 겉면의 거래소 배지는 목록 API 한 번에서 만들어야 해서, 캐시가 비었을 때
+    거래소를 부르면 첫 화면이 그만큼 멈춘다. 캐시가 없으면 기본값(현재 시즌 리그)으로
+    링크하고, 상세를 열 때 `league()` 가 목록을 받아 다음부터 정확해진다.
+    """
+    key = datafiles.normalize_game(game)
+    cache = _read_cache()
+    rows = [tuple(row) for row in (cache.get(key) or []) if row]
+    picked = _pick(key, rows)
+    if picked:
+        return League(key, picked[0], picked[1])
+    league_id, label = _FALLBACK.get(key, _FALLBACK[datafiles.GAME_POE1])
+    return League(key, league_id, label)
+
+
 def search_url(league: League, name: str, *, unique: bool = True) -> str:
     """아이템 이름 하나로 거래소 검색 URL 을 만든다.
 

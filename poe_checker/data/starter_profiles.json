@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "스타터 콘텐츠 적합도(1~5). mapping=맵핑, bossing=보스, tankiness=탱킹, budget=저자본(5=저렴), ease=편한 조작. tags=대표 특화.",
- "updated": "2026-11-27",
+ "updated": "2026-12-01",
  "builds": {
   "rf-chieftain-current": {
    "mapping": 3,
@@ -470,6 +470,19 @@
     "보스"
    ],
    "note": "번개 창 택티션. 보스·맵핑 균형형."
+  },
+  "static-strike-assassin-sogl": {
+   "mapping": 5,
+   "bossing": 3,
+   "tankiness": 4,
+   "budget": 4,
+   "ease": 3,
+   "tags": [
+    "근접",
+    "번개",
+    "치명타"
+   ],
+   "note": "정전기 타격 어쌔신 리그 스타터. 액트1~10 트리와 캠페인·1일차·1주차·엔드게임 세트가 PoB에 나뉘어 있다. 지도 파밍이 안정적이고 장비 요구가 낮다."
   }
  }
 }

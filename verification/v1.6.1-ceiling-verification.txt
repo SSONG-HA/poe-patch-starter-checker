@@ -1,0 +1,73 @@
+====================================================================================================
+ PoE 패치노트 스타터 검증기 v1.6.1 — 스타터 PoB ↔ 고점 PoB 전수 점검 (37개 빌드)
+====================================================================================================
+생성: tools/gen_ceiling.py 재실행 결과 · ceiling.json / ceiling/*.txt 기준
+
+build                                    kind       고점방식      동일    장비     스킬     트리    액트단계
+----------------------------------------------------------------------------------------------------
+rf-chieftain-current                     character  cross     다름    1      1      1     basic
+rf-chieftain-330                         character  cross     다름    1      1      1     basic
+rf-chieftain-pohx                        starter    internal  다름    4      4      4     mapping/endgame
+poison-holy-relic-necro                  starter    cross     다름    1      1      1     basic
+dominating-blow-guardian                 starter    internal  다름    17     16     16    act1/act2/mapping/endgame
+tornado-inquisitor                       starter    internal  다름    5      7      10    act1/act2/mapping/endgame
+eviscerate-elementalist                  starter    internal  다름    8      8      8     act1/act2/mapping/endgame
+static-strike-guardian                   starter    internal  다름    8      8      8     act1/act2/mapping/endgame
+poison-concoction-pathfinder             starter    cross     다름    1      7      10    act1/act2/mapping/basic
+bladefall-impaling-pathfinder            starter    same      동일    3      1      1     mapping/endgame/basic
+cold-dot-spellslinger-elementalist       starter    internal  다름    7      7      7     act1/act2/mapping/endgame
+stormburst-totem-hierophant              starter    internal  다름    6      7      15    act1/act2/campaign/mapping/endgame
+incinerate-venting-elementalist          starter    internal  다름    5      5      5     act1/mapping/endgame
+animate-weapon-ranged-necromancer        starter    cross     다름    2      1      1     mapping/endgame/basic
+generals-cry-lacerate-champion           starter    same      동일    1      1      1     basic
+static-strike-slayer                     starter    same      동일    1      1      2     mapping/endgame/basic
+smite-armor-stacker-luminary             starter    same      동일    4      4      4     act1/endgame
+arc-crab-totems-reliquarian              starter    same      동일    1      1      1     basic
+explosive-arrow-ballista-hierophant      starter    internal  다름    3      6      7     act1/campaign/mapping/endgame
+boneshatter-juggernaut                   starter    internal  다름    3      8      12    act1/act2/mapping/endgame
+luminary-merc-aurabit                    starter    internal  다름    29     18     23    act1/act2/mapping/endgame
+static-strike-assassin-sogl              starter    cross     다름    4      4      16    act1/act2/campaign/mapping/endgame
+coc-forbidden-rite-assassin              ceiling    same      동일    1      1      1     basic
+impending-doom-elementalist              seed       same      다름    1      1      1     basic
+dual-strike-gladiator                    seed       same      다름    1      1      1     basic
+poe2-spark-stormweaver                   poe2       same      동일    1      1      1     basic
+poe2-permafrost-witchhunter              poe2       internal  다름    3      3      3     mapping/endgame
+poe2-explosive-grenade-witchhunter       poe2       same      동일    1      1      1     basic
+poe2-martial-artist-monk                 poe2       internal  다름    2      2      2     mapping/endgame
+poe2-falling-thunder-monk                poe2       same      동일    1      1      1     basic
+poe2-ice-strike-amazon                   poe2       internal  다름    1      4      11    act1/mapping/endgame/basic
+poe2-chaos-flicker-chayula               poe2       same      동일    1      1      3     mapping/endgame/basic
+poe2-pathfinder-spark                    poe2       same      동일    1      1      1     basic
+poe2-twister-gemling                     poe2       cross     다름    1      1      1     basic
+poe2-gemling-twister                     poe2       same      동일    1      1      1     basic
+poe2-minion-infernalist                  poe2       internal  다름    14     14     14    act1/act2/mapping/endgame
+poe2-lightning-spear-tactician           poe2       same      동일    1      1      2     mapping/endgame/basic
+----------------------------------------------------------------------------------------------------
+
+요약
+  · 스타터 PoB ≠ 고점 PoB (서로 다른 파일): 24개
+  · 스타터 PoB = 고점 PoB (제작자 PoB가 단일 구성): 28개
+  · 고점 방식 — internal(내부 세트 활성화) 15 · cross(목표 빌드 고점) 7 · same(최종 구성) 28
+  · 액트 1~3 · 4~10 세트가 따로 있는 빌드: 12개
+
+[v1.6.1 변경]
+  · static-strike-assassin-sogl 신규 (kind=starter, Shadow Assassin, 3.30 SSoGL, pobb.in/K_mS_CBHgnGn)
+      - 액트1~10 트리 16개 스펙 + 캠페인/1일차85/1주차95/엔드게임100 장비·스킬 세트 4개
+      - 고점: cross → coc-forbidden-rite-assassin (93레벨 CoC 금단의 의식)
+  · coc-forbidden-rite-assassin kind=seed → ceiling (고점 목표 · 전환 전용, 스타터 추천에서 제외)
+  · 위 두 빌드는 스타터 PoB(33,459자)와 고점 PoB(15,608자)가 서로 다른 파일이다.
+
+[same 으로 남은 빌드]
+  · bladefall-impaling-pathfinder: 레벨 85 · 장비 3 · 스킬 1 · 트리 1 — PoB 하나뿐
+  · generals-cry-lacerate-champion: 레벨 100 · 장비 1 · 스킬 1 · 트리 1 — PoB 하나뿐
+  · static-strike-slayer: 레벨 100 · 장비 1 · 스킬 1 · 트리 2 — PoB 하나뿐
+  · smite-armor-stacker-luminary: 레벨 86 · 장비 4 · 스킬 4 · 트리 4 — PoB 하나뿐
+  · arc-crab-totems-reliquarian: 레벨 67 · 장비 1 · 스킬 1 · 트리 1 — PoB 하나뿐
+  · coc-forbidden-rite-assassin: 레벨 93 · 장비 1 · 스킬 1 · 트리 1 — PoB 하나뿐
+  · poe2-spark-stormweaver: 레벨 98 · 장비 1 · 스킬 1 · 트리 1 — PoB 하나뿐
+  · poe2-explosive-grenade-witchhunter: 레벨 94 · 장비 1 · 스킬 1 · 트리 1 — PoB 하나뿐
+  · poe2-falling-thunder-monk: 레벨 95 · 장비 1 · 스킬 1 · 트리 1 — PoB 하나뿐
+  · poe2-chaos-flicker-chayula: 레벨 96 · 장비 1 · 스킬 1 · 트리 3 — PoB 하나뿐
+  · poe2-pathfinder-spark: 레벨 96 · 장비 1 · 스킬 1 · 트리 1 — PoB 하나뿐
+  · poe2-gemling-twister: 레벨 95 · 장비 1 · 스킬 1 · 트리 1 — PoB 하나뿐
+  · poe2-lightning-spear-tactician: 레벨 97 · 장비 1 · 스킬 1 · 트리 2 — PoB 하나뿐

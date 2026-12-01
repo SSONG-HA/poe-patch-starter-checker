@@ -319,7 +319,7 @@ def test_guide_payload_from_bundled_catalog(tmp_path):
         assert status == 200, data
         guide = data["guide"]
         keys = [stage["key"] for stage in guide["stages"]]
-        assert keys and set(keys) <= {"act", "mapping", "endgame", "basic"}
+        assert keys and set(keys) <= {"act1", "act2", "campaign", "mapping", "endgame", "basic"}
         assert guide["item_sets"], "장비 세트가 있어야 한다"
         slots = [item["slot"] for item in guide["item_sets"][0]["items"]]
         assert "Body Armour" in slots or "Helmet" in slots
@@ -337,10 +337,19 @@ def test_guide_payload_from_bundled_catalog(tmp_path):
 @pytest.mark.parametrize(
     "title,index,total,expected",
     [
-        ("Act 1 Leveling", 0, 3, "act"),
-        ("초반 스타터", 0, 3, "act"),
-        ("Lvl 60 Budget", 0, 3, "act"),
+        ("Act 1 Leveling", 0, 3, "act1"),
+        ("Act 4 Town", 0, 3, "act2"),
+        ("Acts 4-5", 0, 3, "act2"),
+        ("Act 10 Kitava", 0, 3, "act2"),
+        ("Campaign", 0, 4, "campaign"),
+        ("초반 스타터", 0, 3, "act1"),
+        ("Lvl 32 Lower Prison", 0, 3, "act1"),
+        ("Lvl 60 Budget", 0, 3, "act2"),
         ("Lvl 90 Block Based", 0, 3, "mapping"),
+        ("Day 1 Level 85", 0, 3, "mapping"),
+        ("Level 1-12", 0, 3, "act1"),
+        ("Level 31-38", 0, 3, "act2"),
+        ("Early Maps", 0, 3, "mapping"),
         ("Lvl 98 Endgame", 0, 3, "endgame"),
         ("Endgame min-max", 0, 2, "endgame"),
         ("", 0, 1, "basic"),

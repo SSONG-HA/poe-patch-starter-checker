@@ -52,7 +52,7 @@ def test_every_bundled_build_has_a_ceiling_pob():
     ids = [row["id"] for row in json.loads((DATA / "starters.json").read_text(encoding="utf-8"))["builds"]]
     missing = [build_id for build_id in ids if ceiling_pob.info(build_id) is None]
     assert not missing, missing
-    assert INDEX["count"] == len(ids) == 36
+    assert INDEX["count"] == len(ids) == 37
 
 
 def test_ceiling_codes_parse_with_items_gems_and_tree():

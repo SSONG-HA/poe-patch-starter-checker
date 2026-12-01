@@ -2280,3 +2280,127 @@ textarea { resize: vertical; min-height: 64px; font-family: var(--mono); font-si
   .ct-gems { grid-template-columns: 1fr; }
   .rec-card.open { grid-column: 1 / -1; }
 }
+
+/* ==========================================================================
+   v1.6.1 — 카드 겉면 요약(코어템 거래소·자본·체크 진행률) · 빌드업 단계
+   ========================================================================== */
+
+.ceil-toggle.btn {
+  margin-top: 0;
+  padding: 5px 13px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(200, 170, 110, 0.24), rgba(200, 170, 110, 0.08));
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--gold-bright);
+}
+
+.ceil-toggle.btn:hover {
+  color: #fff3dc;
+  border-color: var(--gold-bright);
+  background: linear-gradient(180deg, rgba(200, 170, 110, 0.34), rgba(200, 170, 110, 0.14));
+}
+
+.ceil-surface {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: rgba(200, 170, 110, 0.035);
+}
+
+.cs-progress { display: flex; align-items: center; gap: 8px; }
+
+.cs-progress .cs-bar {
+  flex: 1 1 auto;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.cs-progress .cs-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright));
+}
+
+.cs-progress span { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.cs-progress b { color: var(--gold-bright); }
+
+.cs-trade { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.ceil-surface .trade-badge { font-size: 10px; padding: 2px 8px; }
+
+.cs-budget { font-size: 10.5px; color: var(--muted); }
+.cs-budget b { color: var(--text-soft); font-weight: 600; }
+
+/* 빌드업 단계 — 가이드 탭 */
+.build-stages {
+  margin: 4px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(200, 170, 110, 0.07), rgba(255, 255, 255, 0.012));
+}
+
+.bs-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--gold-bright);
+  margin-bottom: 8px;
+}
+
+.bs-title .muted { font-weight: 400; font-size: 10px; }
+
+.bs-rows { display: flex; flex-direction: column; gap: 4px; }
+
+.bs-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.018);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bs-row:hover { border-color: var(--line); background: rgba(200, 170, 110, 0.08); }
+
+.bs-row.active {
+  border-color: var(--line-strong);
+  background: rgba(200, 170, 110, 0.13);
+}
+
+.bs-k { font-size: 11.5px; font-weight: 650; color: var(--text); }
+.bs-row.active .bs-k { color: var(--gold-bright); }
+.bs-hint { font-size: 10.5px; color: var(--muted); }
+.bs-counts { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.bs-counts em {
+  font-style: normal;
+  font-size: 9.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.chip.stage { border-color: var(--line-strong); color: var(--gold-bright); }
+.meta-box.stage { border-color: var(--line-strong); background: rgba(200, 170, 110, 0.08); }
+
+@media (max-width: 720px) {
+  .bs-row { grid-template-columns: 1fr; gap: 3px; }
+  .bs-counts { justify-content: flex-start; }
+}

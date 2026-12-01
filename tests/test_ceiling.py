@@ -33,7 +33,7 @@ def _plan_texts(plan: ceiling.CeilingPlan) -> str:
 
 def test_every_bundled_starter_has_a_ceiling_plan():
     ids = _bundled_ids()
-    assert len(ids) == 36
+    assert len(ids) == 37
     missing = [build_id for build_id in ids if ceiling.plan_for(build_id) is None]
     assert not missing, missing
 

@@ -118,12 +118,12 @@ def _library_with(tmp_path, xml: str, *, name: str = "합성 빌드") -> library
 
 
 # ---------------------------------------------------------------------------
-# 내장 36종 전수 검증
+# 내장 37종 전수 검증
 # ---------------------------------------------------------------------------
 
 def test_bundled_codes_are_all_embedded_and_restorable():
     data = json.loads((DATA / "starters.json").read_text(encoding="utf-8"))
-    assert len(data["builds"]) == 36
+    assert len(data["builds"]) == 37
     for row in data["builds"]:
         assert row.get("code_file") or row.get("code"), row["id"]
         path = DATA / row["code_file"]
@@ -139,7 +139,7 @@ def test_bundled_codes_are_all_embedded_and_restorable():
 
 def test_guide_for_every_bundled_build_parses_fully(tmp_path):
     lib = library.BuildLibrary.load(tmp_path / "library.json")
-    assert len(lib.builds) == 36
+    assert len(lib.builds) == 37
     for build in lib.builds:
         made = guide.build_guide(build)
         assert made.code, build.id

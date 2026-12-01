@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "v1.6.0",
- "count": 36,
+ "generated": "v1.6.1",
+ "count": 37,
  "builds": {
   "rf-chieftain-current": {
    "kind": "cross",
@@ -524,6 +524,33 @@
    ],
    "keystones": [],
    "code_length": 73148
+  },
+  "static-strike-assassin-sogl": {
+   "kind": "cross",
+   "label": "CoC 금단의 의식 어쌔신 (같은 전직 · 주력기 교체)",
+   "note": "같은 어쌔신의 93레벨 CoC 금단의 의식 구성을 고점으로 삼는다(전진 변경 없이 주력기만 교체).",
+   "source": "coc-forbidden-rite-assassin",
+   "set_title": "",
+   "code_file": "ceiling/static-strike-assassin-sogl.txt",
+   "level": 93,
+   "ascendancy": "Assassin",
+   "stats_valid": true,
+   "stats": {
+    "dps": 7466988.47,
+    "ehp": 14799.27,
+    "life": 1.0,
+    "es": 3380.0,
+    "armour": 5584.0
+   },
+   "main_skills": [
+    "Forbidden Rite of Soul Sacrifice"
+   ],
+   "keystones": [
+    "Chaos Inoculation",
+    "Pain Attunement",
+    "Zealot's Oath"
+   ],
+   "code_length": 15608
   },
   "coc-forbidden-rite-assassin": {
    "kind": "same",

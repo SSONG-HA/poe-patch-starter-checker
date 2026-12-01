@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 
 from . import ceiling as ceiling_data
-from . import datafiles, pob
+from . import ceiling_report, datafiles, pob
 
 FIELDS = (
     ("mapping", "맵핑"),
@@ -407,6 +407,8 @@ class Recommendation:
     nerfs: int = 0
     error: str = ""
     scores: dict[str, float] = field(default_factory=dict)
+    kind: str = ""          # library kind(ceiling = 고점 목표는 추천하지 않는다)
+    surface: dict = field(default_factory=dict)   # 카드 겉면(v1.6.1)
 
     def score_for(self, category: str) -> float:
         return self.scores.get(category, 0.0)
@@ -461,6 +463,7 @@ class Recommendation:
             "error": self.error,
             "scores": {key: round(value, 2) for key, value in self.scores.items()},
             "reasons": {key: self.reason_for(key) for key in CATEGORY_ORDER},
+            "surface": dict(self.surface),
         }
 
 
@@ -507,6 +510,9 @@ def build_board(result, lib) -> RecommendationBoard:
     verdicts = {verdict.build_id: verdict for verdict in getattr(result, "verdicts", [])}
     board = RecommendationBoard(game=game)
     for build in lib.builds_for(game):
+        # 고점 목표(ceiling)는 스타터가 아니다 — 전환 대상으로만 보여 준다.
+        if getattr(build, "kind", "") == "ceiling":
+            continue
         verdict = verdicts.get(build.id)
         if verdict is None:
             continue
@@ -532,6 +538,8 @@ def build_board(result, lib) -> RecommendationBoard:
                 nerfs=len(verdict.nerf_hits),
                 error=verdict.error,
                 scores=scores,
+                kind=getattr(build, "kind", ""),
+                surface=ceiling_report.surface(build.id),
             )
         )
     return board

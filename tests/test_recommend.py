@@ -40,7 +40,7 @@ def test_profiles_cover_every_bundled_starter():
     starters = json.loads((DATA / "starters.json").read_text(encoding="utf-8"))
     profiles = recommend.load_profiles()
     ids = [row["id"] for row in starters["builds"]]
-    assert len(ids) == 36
+    assert len(ids) == 37
     for build_id in ids:
         fit = profiles[build_id]
         for key in recommend.FIELD_KEYS:
@@ -268,7 +268,7 @@ def test_ceiling_category_is_first_and_labeled():
 
 def test_profiles_have_ceiling_and_transition():
     profiles = recommend.load_profiles()
-    assert len(profiles) == 36
+    assert len(profiles) == 37
     for build_id, fit in profiles.items():
         assert 1 <= fit.ceiling <= 5, build_id
         assert 1 <= fit.transition <= 5, build_id
@@ -296,11 +296,14 @@ def test_ceiling_board_ranks_high_ceiling_no_reroll(tmp_path):
 def test_ceiling_prefers_transition_over_cheap_low_ceiling(tmp_path):
     lib, result = _board(tmp_path)
     board = result.recommendations
-    cheap = board.find("generals-cry-lacerate-champion")   # 저자본이지만 상한 낮음
-    strong = board.find("coc-forbidden-rite-assassin")     # 재육성 없이 갈 수 있는 고점
+    cheap = board.find("generals-cry-lacerate-champion")        # 저자본이지만 상한 낮음
+    strong = board.find("static-strike-assassin-sogl")          # 재육성 없이 CoC 고점으로 전환
     assert cheap is not None and strong is not None
     assert strong.score_for("ceiling") > cheap.score_for("ceiling")
-    assert strong.score_for("budget") < cheap.score_for("budget")
+    # 고점 목표(전환 전용)인 CoC 금단의 의식은 스타터 추천에 올리지 않는다
+    assert board.find("coc-forbidden-rite-assassin") is None
+    assert all(not lib.get(row.build_id) or lib.get(row.build_id).kind != "ceiling"
+               for row in board.entries)
 
 
 def test_ceiling_payload_fields(tmp_path):

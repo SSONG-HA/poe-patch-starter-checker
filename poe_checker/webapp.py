@@ -30,6 +30,7 @@ from . import (
     ceiling,
     ceiling_pob,
     ceiling_report,
+    ceiling_roadmap,
     datafiles,
     guide as guide_mod,
     korean,
@@ -62,16 +63,30 @@ NEWS_WAIT_REFRESH = 25.0
 # 스킬 젬 소켓 도트 색
 _SOCKET_COLORS = {"strength": "red", "dexterity": "green", "intelligence": "blue"}
 
-# 가이드 스킬/장비 세트 → 단계(액트·초반 / 맵핑 / 엔드게임)
-_STAGE_ORDER = ("act", "mapping", "endgame", "basic")
+# 가이드 스킬/장비/트리 세트 → 빌드업 단계 (v1.6.1: 액트 1~3 / 액트 4~10 / 캠페인 / 초반 맵핑 / 엔드게임)
+_STAGE_ORDER = ("act1", "act2", "campaign", "mapping", "endgame", "basic")
 _STAGE_LABELS = {
-    "act": "액트·초반",
-    "mapping": "맵핑",
+    "act1": "액트 1~3",
+    "act2": "액트 4~10",
+    "campaign": "캠페인 전체",
+    "mapping": "초반 맵핑",
     "endgame": "엔드게임",
     "basic": "기본 구성",
 }
+_STAGE_HINTS = {
+    "act1": "액트 1~3 구간",
+    "act2": "액트 4~10 구간",
+    "campaign": "액트 1~10 전체를 하나로 둔 세트",
+    "mapping": "지도 입문·자본 축적 구간",
+    "endgame": "엔드게임 구성",
+    "basic": "PoB에 한 가지 구성만 있음",
+}
 _LEVEL_RE = re.compile(r"(?:lvl|level|레벨)\s*(\d{1,3})", re.I)
-_ACT_WORDS = ("act ", "leveling", "levelling", "early", "starter", "스타터", "초반", "액트")
+_LEVEL_RANGE_RE = re.compile(r"(\d{1,3})\s*[-~]\s*(\d{1,3})")
+_ACT_NUM_RE = re.compile(r"\bacts?\s*(\d{1,2})\s*(?:[-~]\s*(\d{1,2}))?", re.I)
+_ACT_SHORT_RE = re.compile(r"(?:^|[\s\[({])a\s*(\d{1,2})(?![0-9])", re.I)
+_ACT_WORDS = ("leveling", "levelling", "starter", "스타터", "초반", "액트")
+_EARLY_MAP_WORDS = ("early map", "early maps", "starting map", "first map", "white map", "yellow map")
 _END_WORDS = ("endgame", "end game", "min-max", "minmax", "cluster", "엔드", "최종")
 
 
@@ -118,19 +133,54 @@ def _socket_color(tags) -> str:
     return "white"
 
 
+def _act_span(low: str) -> tuple[int, int] | None:
+    """제목에서 액트 범위를 찾는다. `Act 3`, `Acts 4-5`, `A1`, `Act 10 Kitava`."""
+    for match in _ACT_NUM_RE.finditer(low):
+        start = int(match.group(1))
+        end = int(match.group(2) or start)
+        if 1 <= start <= 10:
+            return start, min(10, max(start, end))
+    short = _ACT_SHORT_RE.search(low)
+    if short:
+        value = int(short.group(1))
+        if 1 <= value <= 10:
+            return value, value
+    return None
+
+
+def _level_value(low: str) -> int | None:
+    """레벨 표기를 찾는다. `Lvl 90`, `Level 1-12`(범위는 끝 값), `lv 67+`."""
+    best: int | None = None
+    for match in _LEVEL_RE.finditer(low):
+        value = int(match.group(1))
+        best = value if best is None else max(best, value)
+    for match in _LEVEL_RANGE_RE.finditer(low):
+        value = max(int(match.group(1)), int(match.group(2)))
+        best = value if best is None else max(best, value)
+    return best
+
+
 def stage_for(title: str, *, index: int = 0, total: int = 1) -> str:
-    """스킬/장비 세트 제목으로 진행 단계를 추정한다."""
+    """세트 제목으로 빌드업 단계를 정한다(액트 1~3 / 4~10 / 캠페인 / 초반 맵핑 / 엔드게임)."""
     low = (title or "").lower()
-    if any(word in low for word in _ACT_WORDS):
-        return "act"
-    level = _LEVEL_RE.search(low)
-    if level:
-        value = int(level.group(1))
-        if value < 70:
-            return "act"
-        if value < 95:
+    span = _act_span(low)
+    if span:
+        return "act1" if span[0] <= 3 else "act2"
+    if "campaign" in low or "캠페인" in low:
+        return "campaign"
+    level = _level_value(low)
+    if level is not None:
+        if level <= 32:
+            return "act1"
+        if level <= 67:
+            return "act2"
+        if level < 95:
             return "mapping"
         return "endgame"
+    if any(word in low for word in _EARLY_MAP_WORDS):
+        return "mapping"
+    if any(word in low for word in _ACT_WORDS):
+        return "act1"
     if any(word in low for word in _END_WORDS):
         return "endgame"
     if total <= 1:
@@ -381,6 +431,50 @@ def _stage_groups(stage_sets: list[dict]) -> list[dict]:
     return out
 
 
+def _build_stages(skill_sets: list[dict], item_sets: list[dict], specs: list[dict]) -> list[dict]:
+    """액트 → 초반 맵핑까지 한눈에 보는 단계판(v1.6.1).
+
+    PoB가 액트별로 세트를 나눠 두었으면 그 구간을, 한 가지 구성만 있으면 `basic` 하나를
+    돌려준다. 없는 단계를 지어내지 않는다 — 각 단계에는 그 제목에 실제로 묶인 세트만 담긴다.
+    """
+    buckets: dict[str, dict] = {}
+    for key in _STAGE_ORDER:
+        buckets[key] = {
+            "key": key,
+            "label": _STAGE_LABELS[key],
+            "hint": _STAGE_HINTS[key],
+            "skills": [],
+            "items": [],
+            "trees": [],
+        }
+    for row in skill_sets:
+        buckets[row["stage"]]["skills"].append({"id": row["id"], "title": row.get("title") or row.get("name") or "",
+                                                 "active": bool(row.get("active"))})
+    for row in item_sets:
+        buckets[row["stage"]]["items"].append({"id": row["id"], "title": row.get("title") or row.get("name") or "",
+                                                "active": bool(row.get("active"))})
+    for row in specs:
+        buckets[row["stage"]]["trees"].append({"index": row["index"], "title": row.get("title") or "",
+                                                "nodes": row.get("nodes") or 0})
+    out = [row for row in buckets.values() if row["skills"] or row["items"] or row["trees"]]
+    for row in out:
+        row["count"] = len(row["skills"]) + len(row["items"]) + len(row["trees"])
+    return out
+
+
+def _act_coverage(stage_rows: list[dict]) -> dict:
+    """액트 1~3 · 액트 4~10 단계가 PoB 에 실제로 나뉘어 있는지."""
+    keys = {row["key"] for row in stage_rows}
+    has_act1 = "act1" in keys
+    has_act2 = "act2" in keys or "campaign" in keys
+    return {
+        "has_act1": has_act1,
+        "has_act2": has_act2,
+        "has_early_maps": any(key in keys for key in ("mapping", "endgame")),
+        "split": has_act1 and has_act2,
+    }
+
+
 def guide_payload(made: guide_mod.Guide) -> dict:
     data = made.to_dict()
     data["code"] = made.code
@@ -400,7 +494,14 @@ def guide_payload(made: guide_mod.Guide) -> dict:
         row["linked_items"] = source["id"] if source else (item_sets[0]["id"] if len(item_sets) == 1 and item_sets else "")
     data["skill_sets"] = skill_sets
     data["item_sets"] = item_sets
+    specs = [dict(row) for row in (data.get("specs") or [])]
+    total_specs = len(specs)
+    for index, row in enumerate(specs):
+        row["stage"] = stage_for(row.get("title") or "", index=index, total=total_specs)
+    data["specs"] = specs
     data["stages"] = _stage_groups(skill_sets)
+    data["build_stages"] = _build_stages(skill_sets, item_sets, specs)
+    data["stage_coverage"] = _act_coverage(data["build_stages"])
     data["stats"] = {
         "dps": _rounded(made.stats.get("FullDPS") or made.stats.get("CombinedDPS") or made.stats.get("TotalDPS", 0.0)),
         "dot_dps": _rounded(made.stats.get("TotalDotDPS", 0.0)),
@@ -558,6 +659,8 @@ class AppState:
             )
             plan = ceiling.plan_for(row["id"])
             row["plan"] = plan.as_dict() if plan else {}
+            # 카드 겉면(v1.6.1): 코어템 거래소 배지·예상 자본·체크리스트 총수
+            row["surface"] = ceiling_report.surface(row["id"])
             high = ceiling_pob.info(row["id"])
             row["ceiling"] = (
                 {
@@ -871,7 +974,8 @@ class AppState:
                 for key in recommend.CATEGORY_ORDER:
                     categories[key] = {
                         "label": recommend.CATEGORY_LABELS[key],
-                        "rows": [entry.to_dict() for entry in board.top(key, 12)],
+                        # 「고점·전환」 은 스타터→고점 경로를 훑는 탭이라 한 번에 더 많이 준다(v1.6.1).
+                        "rows": [entry.to_dict() for entry in board.top(key, 18 if key == "ceiling" else 12)],
                     }
             return {
                 "result": {

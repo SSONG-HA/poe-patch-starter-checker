@@ -1,4 +1,4 @@
-"""고점 PoB 생성 (v1.6.0 · 개발용).
+"""고점 PoB 생성 (v1.6.1 · 개발용).
 
 스타터 PoB 하나에서 「고점(엔드게임) 구성」을 골라 **실제로 열리는 PoB 코드**로 만든다.
 
@@ -139,6 +139,11 @@ CEILINGS: dict[str, dict] = {
         "set": ("29", "15", "Aurabot Endgame Part 4", 100),
         "label": "엔드게임 4단계 세트",
         "note": "제작자가 넣어 둔 Aurabot Endgame Part 4 장비·스킬·트리 세트.",
+    },
+    "static-strike-assassin-sogl": {
+        "source": "coc-forbidden-rite-assassin",
+        "label": "CoC 금단의 의식 어쌔신 (같은 전직 · 주력기 교체)",
+        "note": "같은 어쌔신의 93레벨 CoC 금단의 의식 구성을 고점으로 삼는다(전진 변경 없이 주력기만 교체).",
     },
     "coc-forbidden-rite-assassin": {
         "same": True,
@@ -373,7 +378,7 @@ def main(argv: list[str] | None = None) -> int:
             (DATA / rel).write_text(code, encoding="utf-8")
         payload = {
             "schema": 1,
-            "generated": "v1.6.0",
+            "generated": "v1.6.1",
             "count": len(index),
             "builds": index,
         }

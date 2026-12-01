@@ -166,8 +166,8 @@ def report_text(counter: Counter2, rows: list[dict]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--json", default=str(ROOT / "verification" / "v1.6.0-korean-verification.json"))
-    parser.add_argument("--text", default=str(ROOT / "verification" / "v1.6.0-korean-verification.txt"))
+    parser.add_argument("--json", default=str(ROOT / "verification" / "v1.6.1-korean-verification.json"))
+    parser.add_argument("--text", default=str(ROOT / "verification" / "v1.6.1-korean-verification.txt"))
     parser.add_argument("--limit", type=int, default=None, help="빌드 수 제한(빠른 확인용)")
     args = parser.parse_args(argv)
 
