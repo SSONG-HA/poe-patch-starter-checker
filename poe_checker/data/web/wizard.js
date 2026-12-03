@@ -708,11 +708,15 @@
     document.addEventListener('click', (e) => {
       const navBtn = e.target.closest('.nav-item, .tool-link[data-nav]');
       if (navBtn && navBtn.dataset.nav) {
-        showLegacy(navBtn.dataset.nav);
-        if (navBtn.dataset.nav === 'guide') {
-          const id = window.__poeGuideId;
-          if (id) $('[data-action="nav"]');
+        // 상단 보조 탭은 왼쪽 사이드바 버튼을 그대로 눌러 app.js 의 화면 전환·가이드 로딩을 함께 탄다.
+        if (navBtn.classList.contains('tool-link')) {
+          const mirror = document.querySelector(`.nav-item[data-nav="${navBtn.dataset.nav}"]`);
+          if (mirror) {
+            mirror.click();
+            return;
+          }
         }
+        showLegacy(navBtn.dataset.nav);
         return;
       }
       const skillBtn = e.target.closest('[data-skill]');
