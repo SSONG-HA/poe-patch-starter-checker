@@ -505,8 +505,23 @@
     renderGuideList();
     updateTicker();
     updateNavCounts();
-    $('#dash-source').textContent = S.result.title || S.result.source || '패치노트';
+    $('#dash-source').textContent = patchTitleKo(S.result.title || S.result.source || '패치노트');
     $('#dash-source').title = S.result.source || '';
+    // v3.0.0 — 3단계 위자드도 같은 패치노트로 갱신한다.
+    try {
+      window.dispatchEvent(new CustomEvent('app:result', { detail: { source: S.result.source || '', title: S.result.title || '' } }));
+    } catch (err) { /* 위자드 없이도 동작 */ }
+  }
+
+  function patchTitleKo(title) {
+    const text = String(title || '').replace(/^Patch Notes\s*-\s*/i, '').trim();
+    let m = text.match(/Content Update\s*([\d.]+[a-z]?)/i);
+    if (m) return `콘텐츠 업데이트 ${m[1]}`;
+    m = text.match(/^([\d.]+[a-z]?)\s*Patch Notes/i);
+    if (m) return `${m[1]} 패치노트`;
+    m = text.match(/^([\d.]+[a-z]?)\s*Hotfix(?:\s*(\d+))?/i);
+    if (m) return `${m[1]} 핫픽스${m[2] ? ` ${m[2]}` : ''}`;
+    return text;
   }
 
   function updateTicker() {
@@ -514,7 +529,7 @@
     const k = S.result.kpi;
     const warn = (S.result.warnings || [])[0];
     ticker(
-      `${S.result.title || S.result.source || '패치노트'} · ${num(S.result.entry_count)}개 항목 분석 · ` +
+      `${patchTitleKo(S.result.title || S.result.source || '패치노트')} · ${num(S.result.entry_count)}개 항목 분석 · ` +
         `🟢 ${k.green} / 🟡 ${k.yellow} / 🔴 ${k.red}` + (warn ? ` · ⚠ ${warn}` : ''),
       {
         warn: !!warn,

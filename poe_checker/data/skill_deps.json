@@ -1,0 +1,3344 @@
+{
+ "schema": 1,
+ "generated": "2026-12-03T19:43:44",
+ "source": "내장 검증 스타터 PoB 37종(링크 단위 보조 젬)",
+ "errors": [],
+ "skills": {
+  "poe1:Scorching Ray of Immolation": {
+   "game": "poe1",
+   "skill": "Scorching Ray of Immolation",
+   "builds": [
+    {
+     "id": "rf-chieftain-current",
+     "name": "작열 광선 RF 치프틴 (내 캐릭터 · 최신)",
+     "main": true,
+     "level": 95
+    },
+    {
+     "id": "rf-chieftain-330",
+     "name": "작열 광선 RF 치프틴 (내 캐릭터 · 11-24)",
+     "main": true,
+     "level": 95
+    },
+    {
+     "id": "rf-chieftain-pohx",
+     "name": "RF 치프틴 (Pohx SRI)",
+     "main": true,
+     "level": 90
+    }
+   ],
+   "supports": {
+    "Efficacy": 3,
+    "Spell Totem": 3,
+    "Multiple Totems": 3,
+    "Lifetap": 3,
+    "Controlled Destruction": 3
+   },
+   "uniques": {
+    "Watcher's Eye": 3,
+    "Annihilation's Approach": 3,
+    "Nebulis": 3,
+    "Cloak of Flame": 3,
+    "Immortal Flesh": 3,
+    "Dawnbreaker": 2,
+    "Kalandra's Touch": 1,
+    "Rational Doctrine": 1
+   },
+   "ascendancies": {
+    "Chieftain": 3
+   },
+   "keystones": {
+    "Glancing Blows": 3
+   },
+   "secondary": {
+    "Malevolence": 6,
+    "Tempest Shield": 4,
+    "Flesh and Stone": 3,
+    "Purity of Fire": 3,
+    "Punishment": 3,
+    "Frostblink": 3,
+    "Shield Charge": 3,
+    "Enduring Cry": 2,
+    "Approaching Flames": 2,
+    "Vaal Impurity of Fire": 1
+   }
+  },
+  "poe1:Righteous Fire": {
+   "game": "poe1",
+   "skill": "Righteous Fire",
+   "builds": [
+    {
+     "id": "rf-chieftain-current",
+     "name": "작열 광선 RF 치프틴 (내 캐릭터 · 최신)",
+     "main": false,
+     "level": 95
+    },
+    {
+     "id": "rf-chieftain-330",
+     "name": "작열 광선 RF 치프틴 (내 캐릭터 · 11-24)",
+     "main": false,
+     "level": 95
+    },
+    {
+     "id": "rf-chieftain-pohx",
+     "name": "RF 치프틴 (Pohx SRI)",
+     "main": false,
+     "level": 90
+    }
+   ],
+   "supports": {
+    "Lifetap": 3,
+    "Swift Affliction": 3,
+    "Elemental Focus": 3
+   },
+   "uniques": {
+    "Watcher's Eye": 3,
+    "Annihilation's Approach": 3,
+    "Nebulis": 3,
+    "Cloak of Flame": 3,
+    "Immortal Flesh": 3,
+    "Dawnbreaker": 2,
+    "Kalandra's Touch": 1,
+    "Rational Doctrine": 1
+   },
+   "ascendancies": {
+    "Chieftain": 3
+   },
+   "keystones": {
+    "Glancing Blows": 3
+   },
+   "secondary": {
+    "Malevolence": 6,
+    "Tempest Shield": 4,
+    "Flesh and Stone": 3,
+    "Purity of Fire": 3,
+    "Punishment": 3,
+    "Frostblink": 3,
+    "Shield Charge": 3,
+    "Enduring Cry": 2,
+    "Approaching Flames": 2,
+    "Vaal Impurity of Fire": 1
+   }
+  },
+  "poe1:Summon Holy Relic of Conviction": {
+   "game": "poe1",
+   "skill": "Summon Holy Relic of Conviction",
+   "builds": [
+    {
+     "id": "poison-holy-relic-necro",
+     "name": "중독 신성한 유물 네크로맨서 (Bula)",
+     "main": true,
+     "level": 98
+    }
+   ],
+   "supports": {
+    "Empower": 1,
+    "Minion Damage": 1,
+    "Enhance": 1,
+    "Unbound Ailments": 1,
+    "Void Manipulation": 1
+   },
+   "uniques": {
+    "Darkness Enthroned": 1,
+    "Dialla's Malefaction": 1,
+    "Geofri's Crest": 1
+   },
+   "ascendancies": {
+    "Necromancer": 1
+   },
+   "keystones": {
+    "Resolute Technique": 1
+   },
+   "secondary": {
+    "Desecrate": 1,
+    "Bone Offering": 1,
+    "Determination": 1,
+    "Summon Stone Golem": 1,
+    "Tempest Shield": 1,
+    "Frostblink": 1,
+    "Despair": 1,
+    "Malevolence": 1,
+    "Animate Guardian": 1,
+    "Raise Spectre": 1
+   }
+  },
+  "poe1:Lancing Steel of Spraying": {
+   "game": "poe1",
+   "skill": "Lancing Steel of Spraying",
+   "builds": [
+    {
+     "id": "poison-holy-relic-necro",
+     "name": "중독 신성한 유물 네크로맨서 (Bula)",
+     "main": false,
+     "level": 98
+    }
+   ],
+   "supports": {
+    "Life Gain on Hit": 1,
+    "Withering Touch": 1,
+    "Returning Projectiles": 1
+   },
+   "uniques": {
+    "Darkness Enthroned": 1,
+    "Dialla's Malefaction": 1,
+    "Geofri's Crest": 1
+   },
+   "ascendancies": {
+    "Necromancer": 1
+   },
+   "keystones": {
+    "Resolute Technique": 1
+   },
+   "secondary": {
+    "Desecrate": 1,
+    "Bone Offering": 1,
+    "Determination": 1,
+    "Summon Stone Golem": 1,
+    "Tempest Shield": 1,
+    "Frostblink": 1,
+    "Despair": 1,
+    "Malevolence": 1,
+    "Animate Guardian": 1,
+    "Raise Spectre": 1
+   }
+  },
+  "poe1:Dominating Blow of Inspiring": {
+   "game": "poe1",
+   "skill": "Dominating Blow of Inspiring",
+   "builds": [
+    {
+     "id": "dominating-blow-guardian",
+     "name": "지배의 맹타 가디언 (ArminYou)",
+     "main": true,
+     "level": 95
+    }
+   ],
+   "supports": {},
+   "uniques": {
+    "Kingmaker": 1,
+    "Leer Cast": 1,
+    "Garb of the Ephemeral": 1,
+    "Legacy of Fury": 1,
+    "Bonemeld": 1,
+    "Brutal Restraint": 1,
+    "The Light of Meaning": 1,
+    "Yoke of Suffering": 1,
+    "Darkness Enthroned": 1,
+    "Watcher's Eye": 1,
+    "Fortress Covenant": 1,
+    "Relentless Fury": 1,
+    "Crown of the Tyrant": 1
+   },
+   "ascendancies": {
+    "Guardian": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Frostblink": 1,
+    "Summon Holy Relic": 1,
+    "Decoy Totem": 1,
+    "Leap Slam": 1,
+    "Intimidating Cry": 1,
+    "Precision": 1
+   }
+  },
+  "poe1:Frost Blades": {
+   "game": "poe1",
+   "skill": "Frost Blades",
+   "builds": [
+    {
+     "id": "dominating-blow-guardian",
+     "name": "지배의 맹타 가디언 (ArminYou)",
+     "main": false,
+     "level": 95
+    },
+    {
+     "id": "static-strike-guardian",
+     "name": "정전기 타격 가디언 (Alohaa)",
+     "main": false,
+     "level": 100
+    }
+   ],
+   "supports": {
+    "Ancestral Call": 2,
+    "Momentum": 1,
+    "Ruthless": 1
+   },
+   "uniques": {
+    "Brutal Restraint": 2,
+    "The Light of Meaning": 2,
+    "Watcher's Eye": 2,
+    "Kingmaker": 1,
+    "Leer Cast": 1,
+    "Garb of the Ephemeral": 1,
+    "Legacy of Fury": 1,
+    "Bonemeld": 1,
+    "Yoke of Suffering": 1,
+    "Darkness Enthroned": 1,
+    "Fortress Covenant": 1,
+    "Relentless Fury": 1,
+    "Crown of the Tyrant": 1,
+    "Brutal Restraint 6965; 3; Eternal Youth": 1,
+    "The Yielding Mortality": 1,
+    "The Taming": 1,
+    "Cinderswallow Urn": 1,
+    "Bottled Faith": 1,
+    "Rational Doctrine": 1,
+    "Oriath's End": 1,
+    "Brutal Restraint 6700; 3; Eternal Youth": 1,
+    "Stormshroud": 1,
+    "Glorious Vanity 2219; 183; Eternal Youth": 1,
+    "Glorious Vanity 1505; 134; Eternal Youth": 1
+   },
+   "ascendancies": {
+    "Guardian": 2
+   },
+   "keystones": {},
+   "secondary": {
+    "Frostblink": 2,
+    "Leap Slam": 2,
+    "Summon Holy Relic": 1,
+    "Decoy Totem": 1,
+    "Intimidating Cry": 1,
+    "Precision": 1
+   }
+  },
+  "poe1:Spectral Throw": {
+   "game": "poe1",
+   "skill": "Spectral Throw",
+   "builds": [
+    {
+     "id": "dominating-blow-guardian",
+     "name": "지배의 맹타 가디언 (ArminYou)",
+     "main": false,
+     "level": 95
+    },
+    {
+     "id": "static-strike-guardian",
+     "name": "정전기 타격 가디언 (Alohaa)",
+     "main": false,
+     "level": 100
+    },
+    {
+     "id": "poison-concoction-pathfinder",
+     "name": "독성 혼합물 패스파인더 (DapperDD)",
+     "main": false,
+     "level": 70
+    },
+    {
+     "id": "smite-armor-stacker-luminary",
+     "name": "강타 방어구 중첩 루미너리 (3.30)",
+     "main": false,
+     "level": 86
+    }
+   ],
+   "supports": {
+    "Momentum": 2,
+    "Added Fire Damage": 2,
+    "Chance to Bleed": 1,
+    "Chance to Poison": 1,
+    "Volley": 1
+   },
+   "uniques": {
+    "Brutal Restraint": 2,
+    "The Light of Meaning": 2,
+    "Watcher's Eye": 2,
+    "Kingmaker": 1,
+    "Leer Cast": 1,
+    "Garb of the Ephemeral": 1,
+    "Legacy of Fury": 1,
+    "Bonemeld": 1,
+    "Yoke of Suffering": 1,
+    "Darkness Enthroned": 1,
+    "Fortress Covenant": 1,
+    "Relentless Fury": 1,
+    "Crown of the Tyrant": 1,
+    "Brutal Restraint 6965; 3; Eternal Youth": 1,
+    "The Yielding Mortality": 1,
+    "The Taming": 1,
+    "Cinderswallow Urn": 1,
+    "Bottled Faith": 1,
+    "Rational Doctrine": 1,
+    "Oriath's End": 1,
+    "Brutal Restraint 6700; 3; Eternal Youth": 1,
+    "Stormshroud": 1,
+    "Glorious Vanity 2219; 183; Eternal Youth": 1,
+    "Glorious Vanity 1505; 134; Eternal Youth": 1,
+    "Hyaon's Fury": 1,
+    "Prismweave": 1,
+    "Devoto's Devotion": 1,
+    "Belly of the Beast": 1,
+    "Nycta's Lantern": 1,
+    "Replica Atziri's Foible": 1,
+    "Dream Fragments": 1,
+    "Warped Timepiece": 1,
+    "Perepiteia": 1,
+    "Karui Ward": 1,
+    "Advancing Fortress": 1,
+    "Replica Advancing Fortress": 1
+   },
+   "ascendancies": {
+    "Guardian": 2,
+    "Pathfinder": 1,
+    "Luminary": 1
+   },
+   "keystones": {
+    "Precise Technique": 1
+   },
+   "secondary": {
+    "Frostblink": 3,
+    "Leap Slam": 3,
+    "Precision": 3,
+    "Summon Holy Relic": 1,
+    "Decoy Totem": 1,
+    "Intimidating Cry": 1,
+    "Shield Charge": 1,
+    "Clarity": 1,
+    "Herald of Ash": 1,
+    "Sniper's Mark": 1,
+    "Smite": 1
+   }
+  },
+  "poe1:Sunder": {
+   "game": "poe1",
+   "skill": "Sunder",
+   "builds": [
+    {
+     "id": "dominating-blow-guardian",
+     "name": "지배의 맹타 가디언 (ArminYou)",
+     "main": false,
+     "level": 95
+    }
+   ],
+   "supports": {
+    "Ruthless": 1,
+    "Chance to Bleed": 1
+   },
+   "uniques": {
+    "Kingmaker": 1,
+    "Leer Cast": 1,
+    "Garb of the Ephemeral": 1,
+    "Legacy of Fury": 1,
+    "Bonemeld": 1,
+    "Brutal Restraint": 1,
+    "The Light of Meaning": 1,
+    "Yoke of Suffering": 1,
+    "Darkness Enthroned": 1,
+    "Watcher's Eye": 1,
+    "Fortress Covenant": 1,
+    "Relentless Fury": 1,
+    "Crown of the Tyrant": 1
+   },
+   "ascendancies": {
+    "Guardian": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Frostblink": 1,
+    "Summon Holy Relic": 1,
+    "Decoy Totem": 1,
+    "Leap Slam": 1,
+    "Intimidating Cry": 1,
+    "Precision": 1
+   }
+  },
+  "poe1:Tornado of Elemental Turbulence": {
+   "game": "poe1",
+   "skill": "Tornado of Elemental Turbulence",
+   "builds": [
+    {
+     "id": "tornado-inquisitor",
+     "name": "회오리 인퀴지터 (BalorMage)",
+     "main": true,
+     "level": 94
+    }
+   ],
+   "supports": {},
+   "uniques": {
+    "Kaom's Heart": 1,
+    "Bottled Faith": 1,
+    "Foulborn The Red Nightmare": 1,
+    "Forbidden Flame": 1,
+    "Forbidden Flesh": 1,
+    "Oriath's End": 1,
+    "Optional HH or Mageblood": 1,
+    "Taste of Hate": 1,
+    "Atziri's Promise": 1,
+    "The Taming": 1,
+    "Glorious Vanity 7106; 14.461; Mind Over Matter": 1,
+    "Foulborn Tulborn": 1,
+    "Gifts from Above": 1,
+    "Replica Dragonfang's Flight": 1,
+    "Doedre's Tenure": 1,
+    "Replica Bitterdream": 1,
+    "Grace of the Goddess": 1,
+    "Nerfed Rathpith Globe Volatile Orbd": 1,
+    "Nerfed Rathpith Globe": 1,
+    "Crest of Desire": 1,
+    "Immortal Flesh": 1,
+    "Glorious Vanity": 1,
+    "Natural Hierarchy": 1
+   },
+   "ascendancies": {
+    "Inquisitor": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Flame Wall": 1,
+    "Frostblink": 1,
+    "Clarity": 1,
+    "Herald of Purity": 1,
+    "Purity of Elements": 1,
+    "Flame Dash": 1,
+    "Shield Charge": 1,
+    "Flesh Offering": 1,
+    "Desecrate": 1
+   }
+  },
+  "poe1:Holy Flame Totem": {
+   "game": "poe1",
+   "skill": "Holy Flame Totem",
+   "builds": [
+    {
+     "id": "tornado-inquisitor",
+     "name": "회오리 인퀴지터 (BalorMage)",
+     "main": false,
+     "level": 94
+    },
+    {
+     "id": "stormburst-totem-hierophant",
+     "name": "폭풍 점사 토템 하이로펀트 (aer0)",
+     "main": false,
+     "level": 93
+    },
+    {
+     "id": "explosive-arrow-ballista-hierophant",
+     "name": "폭발 화살 발리스타 하이로펀트 (3.30)",
+     "main": false,
+     "level": 78
+    }
+   ],
+   "supports": {
+    "Combustion": 2,
+    "Summon Phantasm": 1,
+    "Added Fire Damage": 1,
+    "Added Lightning Damage": 1,
+    "Elemental Focus": 1
+   },
+   "uniques": {
+    "Replica Dragonfang's Flight": 3,
+    "Kaom's Heart": 1,
+    "Bottled Faith": 1,
+    "Foulborn The Red Nightmare": 1,
+    "Forbidden Flame": 1,
+    "Forbidden Flesh": 1,
+    "Oriath's End": 1,
+    "Optional HH or Mageblood": 1,
+    "Taste of Hate": 1,
+    "Atziri's Promise": 1,
+    "The Taming": 1,
+    "Glorious Vanity 7106; 14.461; Mind Over Matter": 1,
+    "Foulborn Tulborn": 1,
+    "Gifts from Above": 1,
+    "Doedre's Tenure": 1,
+    "Replica Bitterdream": 1,
+    "Grace of the Goddess": 1,
+    "Nerfed Rathpith Globe Volatile Orbd": 1,
+    "Nerfed Rathpith Globe": 1,
+    "Crest of Desire": 1,
+    "Immortal Flesh": 1,
+    "Glorious Vanity": 1,
+    "Natural Hierarchy": 1,
+    "Singularity": 1,
+    "The Black Cane": 1,
+    "Soul Mantle": 1,
+    "Foulborn Kikazaru": 1,
+    "Self-Flagellation": 1,
+    "Anathema": 1,
+    "The Light of Meaning": 1,
+    "Careful Planning": 1,
+    "Unnatural Instinct": 1,
+    "Mageblood": 1,
+    "Ashes of the Stars": 1,
+    "Stormshroud": 1,
+    "Militant Faith": 1,
+    "Watcher's Eye": 1,
+    "Crown of the Inward Eye": 1,
+    "Ravenous Passion": 1,
+    "Daresso's Defiance": 1,
+    "Breathstealer": 1,
+    "Quill Rain": 1,
+    "Skirmish": 1,
+    "LETHAL PRIDE TIMELESS JEWEL with \"10% chance to Intimidate\" (check the guide if you don't know how to buy one)": 1,
+    "WATCHER's EYE with \"Chaos Resistance while Affected by Purity of Elements\"": 1,
+    "Light Of Meaning (with 6% Increased Fire Damage)": 1,
+    "Dawnstrider": 1,
+    "Viridi's Veil": 1,
+    "Headhunter": 1,
+    "Progenesis": 1
+   },
+   "ascendancies": {
+    "Hierophant": 2,
+    "Inquisitor": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Flame Wall": 3,
+    "Frostblink": 3,
+    "Shield Charge": 3,
+    "Clarity": 2,
+    "Desecrate": 2,
+    "Herald of Purity": 1,
+    "Purity of Elements": 1,
+    "Flame Dash": 1,
+    "Flesh Offering": 1,
+    "Wave of Conviction": 1,
+    "Herald of Thunder": 1,
+    "Flammability": 1,
+    "Anger": 1,
+    "Haste": 1,
+    "Purifying Flame": 1
+   }
+  },
+  "poe1:Freezing Pulse": {
+   "game": "poe1",
+   "skill": "Freezing Pulse",
+   "builds": [
+    {
+     "id": "tornado-inquisitor",
+     "name": "회오리 인퀴지터 (BalorMage)",
+     "main": false,
+     "level": 94
+    }
+   ],
+   "supports": {
+    "Arcane Surge": 1,
+    "Added Lightning Damage": 1
+   },
+   "uniques": {
+    "Kaom's Heart": 1,
+    "Bottled Faith": 1,
+    "Foulborn The Red Nightmare": 1,
+    "Forbidden Flame": 1,
+    "Forbidden Flesh": 1,
+    "Oriath's End": 1,
+    "Optional HH or Mageblood": 1,
+    "Taste of Hate": 1,
+    "Atziri's Promise": 1,
+    "The Taming": 1,
+    "Glorious Vanity 7106; 14.461; Mind Over Matter": 1,
+    "Foulborn Tulborn": 1,
+    "Gifts from Above": 1,
+    "Replica Dragonfang's Flight": 1,
+    "Doedre's Tenure": 1,
+    "Replica Bitterdream": 1,
+    "Grace of the Goddess": 1,
+    "Nerfed Rathpith Globe Volatile Orbd": 1,
+    "Nerfed Rathpith Globe": 1,
+    "Crest of Desire": 1,
+    "Immortal Flesh": 1,
+    "Glorious Vanity": 1,
+    "Natural Hierarchy": 1
+   },
+   "ascendancies": {
+    "Inquisitor": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Flame Wall": 1,
+    "Frostblink": 1,
+    "Clarity": 1,
+    "Herald of Purity": 1,
+    "Purity of Elements": 1,
+    "Flame Dash": 1,
+    "Shield Charge": 1,
+    "Flesh Offering": 1,
+    "Desecrate": 1
+   }
+  },
+  "poe1:Absolution": {
+   "game": "poe1",
+   "skill": "Absolution",
+   "builds": [
+    {
+     "id": "tornado-inquisitor",
+     "name": "회오리 인퀴지터 (BalorMage)",
+     "main": false,
+     "level": 94
+    }
+   ],
+   "supports": {
+    "Added Lightning Damage": 1,
+    "Minion Damage": 1
+   },
+   "uniques": {
+    "Kaom's Heart": 1,
+    "Bottled Faith": 1,
+    "Foulborn The Red Nightmare": 1,
+    "Forbidden Flame": 1,
+    "Forbidden Flesh": 1,
+    "Oriath's End": 1,
+    "Optional HH or Mageblood": 1,
+    "Taste of Hate": 1,
+    "Atziri's Promise": 1,
+    "The Taming": 1,
+    "Glorious Vanity 7106; 14.461; Mind Over Matter": 1,
+    "Foulborn Tulborn": 1,
+    "Gifts from Above": 1,
+    "Replica Dragonfang's Flight": 1,
+    "Doedre's Tenure": 1,
+    "Replica Bitterdream": 1,
+    "Grace of the Goddess": 1,
+    "Nerfed Rathpith Globe Volatile Orbd": 1,
+    "Nerfed Rathpith Globe": 1,
+    "Crest of Desire": 1,
+    "Immortal Flesh": 1,
+    "Glorious Vanity": 1,
+    "Natural Hierarchy": 1
+   },
+   "ascendancies": {
+    "Inquisitor": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Flame Wall": 1,
+    "Frostblink": 1,
+    "Clarity": 1,
+    "Herald of Purity": 1,
+    "Purity of Elements": 1,
+    "Flame Dash": 1,
+    "Shield Charge": 1,
+    "Flesh Offering": 1,
+    "Desecrate": 1
+   }
+  },
+  "poe1:Eviscerate": {
+   "game": "poe1",
+   "skill": "Eviscerate",
+   "builds": [
+    {
+     "id": "eviscerate-elementalist",
+     "name": "내장 적출 점화 엘리멘탈리스트 (Desmo Saze)",
+     "main": true,
+     "level": 100
+    }
+   ],
+   "supports": {
+    "Elemental Damage with Attacks": 1,
+    "Volatility": 1,
+    "Burning Damage": 1,
+    "Damage on Full Life": 1,
+    "Unbound Ailments": 1
+   },
+   "uniques": {
+    "Watcher's Eye": 1,
+    "Lethal Pride": 1,
+    "The Light of Meaning": 1,
+    "Thread of Hope": 1,
+    "Polaric Devastation": 1,
+    "Ephemeral Edge": 1,
+    "Aegis Aurora": 1,
+    "Ashes of the Stars": 1,
+    "The Taming": 1,
+    "Dyadian Dawn": 1,
+    "Vaal Caress": 1,
+    "Foulborn Tulborn": 1,
+    "Rime Gaze": 1,
+    "Incandescent Heart": 1,
+    "March of the Legion": 1,
+    "Forbidden Flame": 1,
+    "Forbidden Flesh": 1,
+    "Replica Allelopathy": 1,
+    "Replica Reckless Defence": 1
+   },
+   "ascendancies": {
+    "Elementalist": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Determination": 1,
+    "Malevolence": 1,
+    "Vaal Discipline": 1,
+    "Summon Chaos Golem": 1,
+    "Summon Flame Golem": 1,
+    "Summon Stone Golem": 1,
+    "Automation": 1,
+    "Tempest Shield": 1,
+    "Summon Lightning Golem": 1,
+    "Molten Shell": 1,
+    "Frostblink": 1,
+    "Vaal Smite": 1,
+    "Shield Charge": 1,
+    "Arcanist Brand": 1,
+    "Flammability": 1,
+    "Flame Surge": 1
+   }
+  },
+  "poe1:Static Strike": {
+   "game": "poe1",
+   "skill": "Static Strike",
+   "builds": [
+    {
+     "id": "static-strike-guardian",
+     "name": "정전기 타격 가디언 (Alohaa)",
+     "main": true,
+     "level": 100
+    },
+    {
+     "id": "static-strike-slayer",
+     "name": "정전기 타격 슬레이어 (3.30)",
+     "main": true,
+     "level": 100
+    },
+    {
+     "id": "smite-armor-stacker-luminary",
+     "name": "강타 방어구 중첩 루미너리 (3.30)",
+     "main": false,
+     "level": 86
+    }
+   ],
+   "supports": {
+    "Trinity": 2,
+    "Elemental Damage with Attacks": 1,
+    "Ruthless": 1,
+    "Close Combat": 1,
+    "Increased Critical Damage": 1,
+    "Added Fire Damage": 1
+   },
+   "uniques": {
+    "The Taming": 2,
+    "Bottled Faith": 2,
+    "Oriath's End": 2,
+    "The Light of Meaning": 1,
+    "Brutal Restraint": 1,
+    "Brutal Restraint 6965; 3; Eternal Youth": 1,
+    "The Yielding Mortality": 1,
+    "Cinderswallow Urn": 1,
+    "Watcher's Eye": 1,
+    "Rational Doctrine": 1,
+    "Brutal Restraint 6700; 3; Eternal Youth": 1,
+    "Stormshroud": 1,
+    "Glorious Vanity 2219; 183; Eternal Youth": 1,
+    "Glorious Vanity 1505; 134; Eternal Youth": 1,
+    "Headhunter": 1,
+    "Hyaon's Fury": 1,
+    "Prismweave": 1,
+    "Devoto's Devotion": 1,
+    "Belly of the Beast": 1,
+    "Nycta's Lantern": 1,
+    "Replica Atziri's Foible": 1,
+    "Dream Fragments": 1,
+    "Warped Timepiece": 1,
+    "Perepiteia": 1,
+    "Karui Ward": 1,
+    "Advancing Fortress": 1,
+    "Replica Advancing Fortress": 1
+   },
+   "ascendancies": {
+    "Guardian": 1,
+    "Slayer": 1,
+    "Luminary": 1
+   },
+   "keystones": {
+    "Precise Technique": 1
+   },
+   "secondary": {
+    "Leap Slam": 3,
+    "Frostblink": 2,
+    "Precision": 2,
+    "Blood Rage": 1,
+    "Flesh and Stone": 1,
+    "Enduring Cry": 1,
+    "Purity of Elements": 1,
+    "Assassin's Mark": 1,
+    "Berserk": 1,
+    "Flicker Strike": 1,
+    "Clarity": 1,
+    "Herald of Ash": 1,
+    "Sniper's Mark": 1,
+    "Smite": 1
+   }
+  },
+  "poe1:Poisonous Concoction": {
+   "game": "poe1",
+   "skill": "Poisonous Concoction",
+   "builds": [
+    {
+     "id": "poison-concoction-pathfinder",
+     "name": "독성 혼합물 패스파인더 (DapperDD)",
+     "main": true,
+     "level": 70
+    }
+   ],
+   "supports": {
+    "Chance to Poison": 1,
+    "Volley": 1
+   },
+   "uniques": {},
+   "ascendancies": {
+    "Pathfinder": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Shield Charge": 1,
+    "Precision": 1
+   }
+  },
+  "poe1:Bladefall of Impaling": {
+   "game": "poe1",
+   "skill": "Bladefall of Impaling",
+   "builds": [
+    {
+     "id": "bladefall-impaling-pathfinder",
+     "name": "꿰뚫기의 칼날비 패스파인더 (DapperDD 교체)",
+     "main": true,
+     "level": 85
+    }
+   ],
+   "supports": {
+    "Unbound Ailments": 1,
+    "Void Manipulation": 1,
+    "Deadly Ailments": 1,
+    "Increased Critical Damage": 1,
+    "Spell Echo": 1
+   },
+   "uniques": {
+    "Ancestral Vision": 1,
+    "Replica Reckless Defence": 1,
+    "Watcher's Eye": 1,
+    "Saffell's Frame": 1,
+    "Dendrobate": 1,
+    "Betrayal's Sting": 1,
+    "Ming's Heart": 1,
+    "Replica Sorrow of the Divine": 1,
+    "Cold Iron Point": 1,
+    "Widowhail": 1,
+    "Steelworm": 1,
+    "Replica Dragonfang's Flight": 1
+   },
+   "ascendancies": {
+    "Pathfinder": 1
+   },
+   "keystones": {
+    "Perfect Agony": 1
+   },
+   "secondary": {
+    "Temporal Chains": 1,
+    "Arcanist Brand": 1,
+    "Despair": 1,
+    "Tempest Shield": 1,
+    "Petrified Blood": 1,
+    "Malevolence": 1,
+    "Frost Shield": 1,
+    "Automation": 1,
+    "Righteous Fire of Arcane Devotion": 1,
+    "Herald of Agony": 1,
+    "Whirling Blades": 1,
+    "Ensnaring Arrow": 1
+   }
+  },
+  "poe1:Pact of Beidat": {
+   "game": "poe1",
+   "skill": "Pact of Beidat",
+   "builds": [
+    {
+     "id": "bladefall-impaling-pathfinder",
+     "name": "꿰뚫기의 칼날비 패스파인더 (DapperDD 교체)",
+     "main": false,
+     "level": 85
+    }
+   ],
+   "supports": {
+    "Faster Casting": 1,
+    "Cast when Damage Taken": 1
+   },
+   "uniques": {
+    "Ancestral Vision": 1,
+    "Replica Reckless Defence": 1,
+    "Watcher's Eye": 1,
+    "Saffell's Frame": 1,
+    "Dendrobate": 1,
+    "Betrayal's Sting": 1,
+    "Ming's Heart": 1,
+    "Replica Sorrow of the Divine": 1,
+    "Cold Iron Point": 1,
+    "Widowhail": 1,
+    "Steelworm": 1,
+    "Replica Dragonfang's Flight": 1
+   },
+   "ascendancies": {
+    "Pathfinder": 1
+   },
+   "keystones": {
+    "Perfect Agony": 1
+   },
+   "secondary": {
+    "Temporal Chains": 1,
+    "Arcanist Brand": 1,
+    "Despair": 1,
+    "Tempest Shield": 1,
+    "Petrified Blood": 1,
+    "Malevolence": 1,
+    "Frost Shield": 1,
+    "Automation": 1,
+    "Righteous Fire of Arcane Devotion": 1,
+    "Herald of Agony": 1,
+    "Whirling Blades": 1,
+    "Ensnaring Arrow": 1
+   }
+  },
+  "poe1:Creeping Frost of Floes": {
+   "game": "poe1",
+   "skill": "Creeping Frost of Floes",
+   "builds": [
+    {
+     "id": "cold-dot-spellslinger-elementalist",
+     "name": "냉기 도트 스펠슬링어 엘리멘탈리스트 (Jungroan)",
+     "main": true,
+     "level": 100
+    }
+   ],
+   "supports": {
+    "Controlled Destruction": 1,
+    "Swift Affliction": 1,
+    "Elemental Focus": 1,
+    "Efficacy": 1
+   },
+   "uniques": {
+    "Foulborn Tulborn": 1,
+    "Eye of Malice": 1,
+    "Rime Gaze": 1,
+    "Vaal Caress": 1,
+    "Replica Allelopathy": 1,
+    "Anathema": 1,
+    "Primordial Eminence": 1,
+    "Immutable Force": 1
+   },
+   "ascendancies": {
+    "Elementalist": 1
+   },
+   "keystones": {
+    "Ghost Dance": 1,
+    "Wicked Ward": 1
+   },
+   "secondary": {
+    "Elemental Weakness": 1,
+    "Frostbite": 1,
+    "Arcanist Brand": 1,
+    "Punishment": 1,
+    "Summon Flame Golem": 1,
+    "Summon Chaos Golem": 1,
+    "Summon Stone Golem": 1,
+    "Summon Lightning Golem": 1,
+    "Shield Charge": 1,
+    "Frostblink": 1,
+    "Purity of Elements": 1,
+    "Flesh and Stone": 1
+   }
+  },
+  "poe1:Vortex": {
+   "game": "poe1",
+   "skill": "Vortex",
+   "builds": [
+    {
+     "id": "cold-dot-spellslinger-elementalist",
+     "name": "냉기 도트 스펠슬링어 엘리멘탈리스트 (Jungroan)",
+     "main": false,
+     "level": 100
+    }
+   ],
+   "supports": {
+    "Controlled Destruction": 1,
+    "Swift Affliction": 1,
+    "Elemental Focus": 1,
+    "Efficacy": 1
+   },
+   "uniques": {
+    "Foulborn Tulborn": 1,
+    "Eye of Malice": 1,
+    "Rime Gaze": 1,
+    "Vaal Caress": 1,
+    "Replica Allelopathy": 1,
+    "Anathema": 1,
+    "Primordial Eminence": 1,
+    "Immutable Force": 1
+   },
+   "ascendancies": {
+    "Elementalist": 1
+   },
+   "keystones": {
+    "Ghost Dance": 1,
+    "Wicked Ward": 1
+   },
+   "secondary": {
+    "Elemental Weakness": 1,
+    "Frostbite": 1,
+    "Arcanist Brand": 1,
+    "Punishment": 1,
+    "Summon Flame Golem": 1,
+    "Summon Chaos Golem": 1,
+    "Summon Stone Golem": 1,
+    "Summon Lightning Golem": 1,
+    "Shield Charge": 1,
+    "Frostblink": 1,
+    "Purity of Elements": 1,
+    "Flesh and Stone": 1
+   }
+  },
+  "poe1:Vaal Cold Snap": {
+   "game": "poe1",
+   "skill": "Vaal Cold Snap",
+   "builds": [
+    {
+     "id": "cold-dot-spellslinger-elementalist",
+     "name": "냉기 도트 스펠슬링어 엘리멘탈리스트 (Jungroan)",
+     "main": false,
+     "level": 100
+    }
+   ],
+   "supports": {
+    "Controlled Destruction": 1,
+    "Efficacy": 1,
+    "Hypothermia": 1
+   },
+   "uniques": {
+    "Foulborn Tulborn": 1,
+    "Eye of Malice": 1,
+    "Rime Gaze": 1,
+    "Vaal Caress": 1,
+    "Replica Allelopathy": 1,
+    "Anathema": 1,
+    "Primordial Eminence": 1,
+    "Immutable Force": 1
+   },
+   "ascendancies": {
+    "Elementalist": 1
+   },
+   "keystones": {
+    "Ghost Dance": 1,
+    "Wicked Ward": 1
+   },
+   "secondary": {
+    "Elemental Weakness": 1,
+    "Frostbite": 1,
+    "Arcanist Brand": 1,
+    "Punishment": 1,
+    "Summon Flame Golem": 1,
+    "Summon Chaos Golem": 1,
+    "Summon Stone Golem": 1,
+    "Summon Lightning Golem": 1,
+    "Shield Charge": 1,
+    "Frostblink": 1,
+    "Purity of Elements": 1,
+    "Flesh and Stone": 1
+   }
+  },
+  "poe1:Storm Burst": {
+   "game": "poe1",
+   "skill": "Storm Burst",
+   "builds": [
+    {
+     "id": "stormburst-totem-hierophant",
+     "name": "폭풍 점사 토템 하이로펀트 (aer0)",
+     "main": true,
+     "level": 93
+    }
+   ],
+   "supports": {},
+   "uniques": {
+    "Singularity": 1,
+    "The Black Cane": 1,
+    "Soul Mantle": 1,
+    "Foulborn Kikazaru": 1,
+    "Self-Flagellation": 1,
+    "Anathema": 1,
+    "The Light of Meaning": 1,
+    "Careful Planning": 1,
+    "Unnatural Instinct": 1,
+    "Mageblood": 1,
+    "Ashes of the Stars": 1,
+    "Stormshroud": 1,
+    "Militant Faith": 1,
+    "Watcher's Eye": 1,
+    "Crown of the Inward Eye": 1,
+    "Replica Dragonfang's Flight": 1,
+    "Ravenous Passion": 1
+   },
+   "ascendancies": {
+    "Hierophant": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Shield Charge": 2,
+    "Frostblink": 1,
+    "Flame Wall": 1,
+    "Wave of Conviction": 1,
+    "Herald of Thunder": 1,
+    "Flammability": 1,
+    "Desecrate": 1,
+    "Anger": 1,
+    "Haste": 1
+   }
+  },
+  "poe1:Rolling Magma": {
+   "game": "poe1",
+   "skill": "Rolling Magma",
+   "builds": [
+    {
+     "id": "stormburst-totem-hierophant",
+     "name": "폭풍 점사 토템 하이로펀트 (aer0)",
+     "main": false,
+     "level": 93
+    }
+   ],
+   "supports": {
+    "Elemental Proliferation": 1,
+    "Combustion": 1
+   },
+   "uniques": {
+    "Singularity": 1,
+    "The Black Cane": 1,
+    "Soul Mantle": 1,
+    "Foulborn Kikazaru": 1,
+    "Self-Flagellation": 1,
+    "Anathema": 1,
+    "The Light of Meaning": 1,
+    "Careful Planning": 1,
+    "Unnatural Instinct": 1,
+    "Mageblood": 1,
+    "Ashes of the Stars": 1,
+    "Stormshroud": 1,
+    "Militant Faith": 1,
+    "Watcher's Eye": 1,
+    "Crown of the Inward Eye": 1,
+    "Replica Dragonfang's Flight": 1,
+    "Ravenous Passion": 1
+   },
+   "ascendancies": {
+    "Hierophant": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Shield Charge": 2,
+    "Frostblink": 1,
+    "Flame Wall": 1,
+    "Wave of Conviction": 1,
+    "Herald of Thunder": 1,
+    "Flammability": 1,
+    "Desecrate": 1,
+    "Anger": 1,
+    "Haste": 1
+   }
+  },
+  "poe1:Armageddon Brand": {
+   "game": "poe1",
+   "skill": "Armageddon Brand",
+   "builds": [
+    {
+     "id": "stormburst-totem-hierophant",
+     "name": "폭풍 점사 토템 하이로펀트 (aer0)",
+     "main": false,
+     "level": 93
+    }
+   ],
+   "supports": {
+    "Elemental Proliferation": 1,
+    "Combustion": 1
+   },
+   "uniques": {
+    "Singularity": 1,
+    "The Black Cane": 1,
+    "Soul Mantle": 1,
+    "Foulborn Kikazaru": 1,
+    "Self-Flagellation": 1,
+    "Anathema": 1,
+    "The Light of Meaning": 1,
+    "Careful Planning": 1,
+    "Unnatural Instinct": 1,
+    "Mageblood": 1,
+    "Ashes of the Stars": 1,
+    "Stormshroud": 1,
+    "Militant Faith": 1,
+    "Watcher's Eye": 1,
+    "Crown of the Inward Eye": 1,
+    "Replica Dragonfang's Flight": 1,
+    "Ravenous Passion": 1
+   },
+   "ascendancies": {
+    "Hierophant": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Shield Charge": 2,
+    "Frostblink": 1,
+    "Flame Wall": 1,
+    "Wave of Conviction": 1,
+    "Herald of Thunder": 1,
+    "Flammability": 1,
+    "Desecrate": 1,
+    "Anger": 1,
+    "Haste": 1
+   }
+  },
+  "poe1:Cremation": {
+   "game": "poe1",
+   "skill": "Cremation",
+   "builds": [
+    {
+     "id": "stormburst-totem-hierophant",
+     "name": "폭풍 점사 토템 하이로펀트 (aer0)",
+     "main": false,
+     "level": 93
+    }
+   ],
+   "supports": {
+    "Elemental Focus": 1,
+    "Concentrated Effect": 1,
+    "Greater Multiple Projectiles": 1
+   },
+   "uniques": {
+    "Singularity": 1,
+    "The Black Cane": 1,
+    "Soul Mantle": 1,
+    "Foulborn Kikazaru": 1,
+    "Self-Flagellation": 1,
+    "Anathema": 1,
+    "The Light of Meaning": 1,
+    "Careful Planning": 1,
+    "Unnatural Instinct": 1,
+    "Mageblood": 1,
+    "Ashes of the Stars": 1,
+    "Stormshroud": 1,
+    "Militant Faith": 1,
+    "Watcher's Eye": 1,
+    "Crown of the Inward Eye": 1,
+    "Replica Dragonfang's Flight": 1,
+    "Ravenous Passion": 1
+   },
+   "ascendancies": {
+    "Hierophant": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Shield Charge": 2,
+    "Frostblink": 1,
+    "Flame Wall": 1,
+    "Wave of Conviction": 1,
+    "Herald of Thunder": 1,
+    "Flammability": 1,
+    "Desecrate": 1,
+    "Anger": 1,
+    "Haste": 1
+   }
+  },
+  "poe1:Incinerate of Venting": {
+   "game": "poe1",
+   "skill": "Incinerate of Venting",
+   "builds": [
+    {
+     "id": "incinerate-venting-elementalist",
+     "name": "소각 분출 엘리멘탈리스트 (smokie_777)",
+     "main": true,
+     "level": 99
+    }
+   ],
+   "supports": {},
+   "uniques": {
+    "Brutal Restraint": 1,
+    "Foulborn Berek's Respite": 1,
+    "Inpulsa's Broken Heart": 1,
+    "Cloak of Flame": 1,
+    "Doedre's Damning": 1,
+    "Anathema": 1,
+    "Mageblood": 1,
+    "Watcher's Eye": 1
+   },
+   "ascendancies": {
+    "Elementalist": 1
+   },
+   "keystones": {},
+   "secondary": {}
+  },
+  "poe1:Animate Weapon of Ranged Arms": {
+   "game": "poe1",
+   "skill": "Animate Weapon of Ranged Arms",
+   "builds": [
+    {
+     "id": "animate-weapon-ranged-necromancer",
+     "name": "무기 소환 원거리 네크로맨서 (3.30)",
+     "main": true,
+     "level": 97
+    }
+   ],
+   "supports": {
+    "Pierce": 1,
+    "Greater Multiple Projectiles": 1,
+    "Unleash": 1,
+    "Unbound Ailments": 1,
+    "Minion Damage": 1
+   },
+   "uniques": {
+    "Foulborn The Green Nightmare": 1,
+    "Darkness Enthroned": 1,
+    "Ashes of the Stars": 1,
+    "The Covenant": 1,
+    "Leer Cast": 1,
+    "Windscream": 1,
+    "Zahndethus' Cassock": 1,
+    "Dying Breath": 1,
+    "Asenath's Gentle Touch": 1
+   },
+   "ascendancies": {
+    "Necromancer": 1
+   },
+   "keystones": {
+    "Blood Magic": 1,
+    "Divine Shield": 1,
+    "Magebane": 1
+   },
+   "secondary": {
+    "Despair": 1,
+    "Raise Zombie": 1,
+    "Purity of Elements": 1,
+    "Frostblink": 1,
+    "Shield Charge": 1,
+    "Forbidden Rite of Soul Sacrifice": 1,
+    "Bone Offering": 1,
+    "Desecrate": 1,
+    "Bladefall of Trarthus": 1,
+    "Automation": 1,
+    "Convocation": 1,
+    "Animate Guardian": 1,
+    "Summon Stone Golem of Safeguarding": 1,
+    "Raise Spectre": 1
+   }
+  },
+  "poe1:Lacerate of Butchering": {
+   "game": "poe1",
+   "skill": "Lacerate of Butchering",
+   "builds": [
+    {
+     "id": "generals-cry-lacerate-champion",
+     "name": "장군의 함성 절단 챔피언 (3.30)",
+     "main": true,
+     "level": 100
+    }
+   ],
+   "supports": {
+    "Pulverise": 1,
+    "Brutality": 1,
+    "Melee Physical Damage": 1
+   },
+   "uniques": {
+    "Ancestral Vision": 1,
+    "Abyssus": 1,
+    "Lion's Roar": 1,
+    "Foulborn Uul-Netol's Kiss": 1,
+    "Circle of Guilt": 1,
+    "The Magnate": 1
+   },
+   "ascendancies": {
+    "Champion": 1
+   },
+   "keystones": {
+    "Iron Reflexes": 1,
+    "Unwavering Stance": 1,
+    "Versatile Combatant": 1
+   },
+   "secondary": {
+    "Dread Banner": 1,
+    "War Banner": 1,
+    "Defiance Banner": 1,
+    "Autoexertion": 1,
+    "General's Cry": 1,
+    "Herald of Purity": 1,
+    "Leap Slam": 1,
+    "Determination": 1,
+    "Flesh and Stone": 1,
+    "Cyclone": 1,
+    "Desecrate": 1,
+    "Vulnerability": 1
+   }
+  },
+  "poe1:Raise Spectre": {
+   "game": "poe1",
+   "skill": "Raise Spectre",
+   "builds": [
+    {
+     "id": "smite-armor-stacker-luminary",
+     "name": "강타 방어구 중첩 루미너리 (3.30)",
+     "main": true,
+     "level": 86
+    }
+   ],
+   "supports": {},
+   "uniques": {
+    "Hyaon's Fury": 1,
+    "Prismweave": 1,
+    "Devoto's Devotion": 1,
+    "Belly of the Beast": 1,
+    "Nycta's Lantern": 1,
+    "Replica Atziri's Foible": 1,
+    "Dream Fragments": 1,
+    "Warped Timepiece": 1,
+    "Perepiteia": 1,
+    "Karui Ward": 1,
+    "Advancing Fortress": 1,
+    "Replica Advancing Fortress": 1
+   },
+   "ascendancies": {
+    "Luminary": 1
+   },
+   "keystones": {
+    "Precise Technique": 1
+   },
+   "secondary": {
+    "Clarity": 1,
+    "Precision": 1,
+    "Herald of Ash": 1,
+    "Leap Slam": 1,
+    "Frostblink": 1,
+    "Sniper's Mark": 1,
+    "Smite": 1
+   }
+  },
+  "poe1:Arc": {
+   "game": "poe1",
+   "skill": "Arc",
+   "builds": [
+    {
+     "id": "arc-crab-totems-reliquarian",
+     "name": "연쇄 번개 게 토템 렐리쿼리언 (3.30)",
+     "main": true,
+     "level": 67
+    }
+   ],
+   "supports": {
+    "Multiple Totems": 1,
+    "Increased Critical Damage": 1,
+    "Increased Critical Strikes": 1,
+    "Chain": 1
+   },
+   "uniques": {
+    "The Crustacean's Call": 1
+   },
+   "ascendancies": {
+    "Reliquarian": 1
+   },
+   "keystones": {
+    "Ancestral Bond": 1
+   },
+   "secondary": {
+    "Clarity": 1,
+    "Conductivity": 1,
+    "Arcanist Brand": 1,
+    "Zealotry": 1,
+    "Summon Lightning Golem": 1,
+    "Determination": 1,
+    "Flame Dash": 1,
+    "Molten Shell": 1,
+    "Automation": 1
+   }
+  },
+  "poe1:Explosive Arrow": {
+   "game": "poe1",
+   "skill": "Explosive Arrow",
+   "builds": [
+    {
+     "id": "explosive-arrow-ballista-hierophant",
+     "name": "폭발 화살 발리스타 하이로펀트 (3.30)",
+     "main": true,
+     "level": 78
+    }
+   ],
+   "supports": {},
+   "uniques": {
+    "Daresso's Defiance": 1,
+    "Breathstealer": 1,
+    "Quill Rain": 1,
+    "Skirmish": 1,
+    "LETHAL PRIDE TIMELESS JEWEL with \"10% chance to Intimidate\" (check the guide if you don't know how to buy one)": 1,
+    "WATCHER's EYE with \"Chaos Resistance while Affected by Purity of Elements\"": 1,
+    "Light Of Meaning (with 6% Increased Fire Damage)": 1,
+    "Dawnstrider": 1,
+    "Viridi's Veil": 1,
+    "Replica Dragonfang's Flight": 1,
+    "Headhunter": 1,
+    "Progenesis": 1
+   },
+   "ascendancies": {
+    "Hierophant": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Purifying Flame": 1,
+    "Frostblink": 1,
+    "Flame Wall": 1,
+    "Clarity": 1
+   }
+  },
+  "poe1:Boneshatter of Complex Trauma": {
+   "game": "poe1",
+   "skill": "Boneshatter of Complex Trauma",
+   "builds": [
+    {
+     "id": "boneshatter-juggernaut",
+     "name": "뼈 분쇄 저거넛 (Zizaran)",
+     "main": true,
+     "level": 99
+    }
+   ],
+   "supports": {},
+   "uniques": {
+    "Glorious Vanity": 1,
+    "Ryslatha's Coil": 1,
+    "The Light of Meaning": 1,
+    "Corrupted Kaom's Sign #1": 1,
+    "Corrupted Kaom's Sign #2": 1,
+    "Kaom's Sign": 1,
+    "Corrupted Ryslatha's Coil": 1,
+    "+2 Endurance Kaom's Sign": 1
+   },
+   "ascendancies": {
+    "Juggernaut": 1
+   },
+   "keystones": {},
+   "secondary": {}
+  },
+  "poe1:Ground Slam": {
+   "game": "poe1",
+   "skill": "Ground Slam",
+   "builds": [
+    {
+     "id": "boneshatter-juggernaut",
+     "name": "뼈 분쇄 저거넛 (Zizaran)",
+     "main": false,
+     "level": 99
+    }
+   ],
+   "supports": {
+    "Ruthless": 1
+   },
+   "uniques": {
+    "Glorious Vanity": 1,
+    "Ryslatha's Coil": 1,
+    "The Light of Meaning": 1,
+    "Corrupted Kaom's Sign #1": 1,
+    "Corrupted Kaom's Sign #2": 1,
+    "Kaom's Sign": 1,
+    "Corrupted Ryslatha's Coil": 1,
+    "+2 Endurance Kaom's Sign": 1
+   },
+   "ascendancies": {
+    "Juggernaut": 1
+   },
+   "keystones": {},
+   "secondary": {}
+  },
+  "poe1:Animate Guardian": {
+   "game": "poe1",
+   "skill": "Animate Guardian",
+   "builds": [
+    {
+     "id": "luminary-merc-aurabit",
+     "name": "오라 지원형 루미너리 (3.30)",
+     "main": true,
+     "level": 100
+    }
+   ],
+   "supports": {},
+   "uniques": {
+    "The Hand of Phrecia": 1,
+    "The Jinxed Juju": 1,
+    "Lori's Lantern": 1,
+    "Ceinture of Benevolence": 1,
+    "Quill Rain": 1,
+    "Drillneck": 1,
+    "Soulthirst": 1,
+    "Dying Breath": 1,
+    "Leer Cast": 1,
+    "Southbound": 1,
+    "Alpha's Howl": 1,
+    "Intuitive Leap": 1,
+    "The Untouched Soul": 1,
+    "Enmity's Embrace": 1,
+    "The Hallowed Monarch": 1,
+    "Bubonic Trail": 1,
+    "Vivinsect": 1,
+    "Tecrod's Gaze": 1,
+    "The Dark Seer": 1,
+    "Dawnbreaker": 1,
+    "Ralakesh's Impatience": 1,
+    "Watcher's Eye": 1,
+    "Lioneye's Glare": 1,
+    "Garb of the Ephemeral": 1,
+    "Legacy of Fury": 1,
+    "Gravebind": 1,
+    "Zana's Ingenuity": 1,
+    "Bottled Faith": 1,
+    "Rational Doctrine": 1,
+    "Elegant Hubris 148920; 2; The Agnostic": 1,
+    "Impossible Escape": 1,
+    "Foulborn The Red Dream": 1,
+    "Kingmaker": 1,
+    "Crown of the Tyrant": 1,
+    "Headhunter": 1,
+    "Aegis Aurora": 1,
+    "Militant Faith": 1,
+    "Natural Affinity": 1,
+    "Voices": 1,
+    "The Eternal Struggle": 1,
+    "Mageblood": 1
+   },
+   "ascendancies": {
+    "Luminary": 1
+   },
+   "keystones": {},
+   "secondary": {}
+  },
+  "poe1:Static Strike of Gathering Lightning": {
+   "game": "poe1",
+   "skill": "Static Strike of Gathering Lightning",
+   "builds": [
+    {
+     "id": "static-strike-assassin-sogl",
+     "name": "정전기 타격 어쌔신 리그 스타터 (Zish SSoGL)",
+     "main": true,
+     "level": 100
+    }
+   ],
+   "supports": {
+    "Trinity": 1,
+    "Added Cold Damage": 1,
+    "Nightblade": 1
+   },
+   "uniques": {
+    "Thrillsteel": 1,
+    "Thousand Ribbons": 1,
+    "Lochtonial Caress": 1,
+    "Carnage Heart": 1,
+    "Double Curse Yoke of Suffering": 1,
+    "Day 1 Alternative Carnage Heart": 1,
+    "Doedre's Tongue": 1,
+    "Sacrificial Heart": 1,
+    "Yoke of Suffering": 1,
+    "Berek's Grip": 1,
+    "The Taming": 1,
+    "Berek's Pass": 1,
+    "Le Heup of All": 1,
+    "Tasalio's Sign": 1,
+    "Belt of the Deceiver": 1,
+    "Prismweave": 1,
+    "Ancestral Vision": 1,
+    "Forbidden Flame": 1,
+    "Forbidden Flesh": 1,
+    "Lethal Pride 14559; 11.281; Wind Dancer": 1,
+    "Lethal Pride 17117; 11.849; Wind Dancer": 1,
+    "The Light of Meaning": 1
+   },
+   "ascendancies": {
+    "Assassin": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Whirling Blades": 1,
+    "Frostblink": 1,
+    "Steelskin": 1,
+    "Wrath": 1,
+    "Flesh and Stone": 1,
+    "Herald of Ice": 1,
+    "Blood Rage": 1,
+    "Enduring Cry": 1,
+    "Summon Lightning Golem": 1
+   }
+  },
+  "poe1:Vaal Lightning Strike": {
+   "game": "poe1",
+   "skill": "Vaal Lightning Strike",
+   "builds": [
+    {
+     "id": "static-strike-assassin-sogl",
+     "name": "정전기 타격 어쌔신 리그 스타터 (Zish SSoGL)",
+     "main": false,
+     "level": 100
+    }
+   ],
+   "supports": {
+    "Rage": 1,
+    "More Duration": 1
+   },
+   "uniques": {
+    "Thrillsteel": 1,
+    "Thousand Ribbons": 1,
+    "Lochtonial Caress": 1,
+    "Carnage Heart": 1,
+    "Double Curse Yoke of Suffering": 1,
+    "Day 1 Alternative Carnage Heart": 1,
+    "Doedre's Tongue": 1,
+    "Sacrificial Heart": 1,
+    "Yoke of Suffering": 1,
+    "Berek's Grip": 1,
+    "The Taming": 1,
+    "Berek's Pass": 1,
+    "Le Heup of All": 1,
+    "Tasalio's Sign": 1,
+    "Belt of the Deceiver": 1,
+    "Prismweave": 1,
+    "Ancestral Vision": 1,
+    "Forbidden Flame": 1,
+    "Forbidden Flesh": 1,
+    "Lethal Pride 14559; 11.281; Wind Dancer": 1,
+    "Lethal Pride 17117; 11.849; Wind Dancer": 1,
+    "The Light of Meaning": 1
+   },
+   "ascendancies": {
+    "Assassin": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Whirling Blades": 1,
+    "Frostblink": 1,
+    "Steelskin": 1,
+    "Wrath": 1,
+    "Flesh and Stone": 1,
+    "Herald of Ice": 1,
+    "Blood Rage": 1,
+    "Enduring Cry": 1,
+    "Summon Lightning Golem": 1
+   }
+  },
+  "poe1:Forbidden Rite of Soul Sacrifice": {
+   "game": "poe1",
+   "skill": "Forbidden Rite of Soul Sacrifice",
+   "builds": [
+    {
+     "id": "coc-forbidden-rite-assassin",
+     "name": "CoC 금단의 의식 어쌔신 (MrJim 저예산)",
+     "main": true,
+     "level": 93
+    }
+   ],
+   "supports": {
+    "Increased Critical Strikes": 1,
+    "Greater Volley": 1,
+    "Cast On Critical Strike": 1,
+    "Void Manipulation": 1
+   },
+   "uniques": {
+    "Maloney's Mechanism": 1,
+    "Viridi's Veil": 1,
+    "The Stampede": 1,
+    "Whispers of Infinity": 1,
+    "Elegant Hubris": 1,
+    "Watcher's Eye": 1
+   },
+   "ascendancies": {
+    "Assassin": 1
+   },
+   "keystones": {
+    "Chaos Inoculation": 1,
+    "Pain Attunement": 1,
+    "Zealot's Oath": 1
+   },
+   "secondary": {
+    "Cyclone of Tumult": 1,
+    "Zealotry": 1,
+    "Vaal Discipline": 1,
+    "Determination": 1,
+    "Precision": 1,
+    "Tempest Shield": 1,
+    "Whirling Blades": 1,
+    "Frostblink": 1,
+    "Automation": 1,
+    "Assassin's Mark": 1
+   }
+  },
+  "poe1:Doom Blast": {
+   "game": "poe1",
+   "skill": "Doom Blast",
+   "builds": [
+    {
+     "id": "impending-doom-elementalist",
+     "name": "멸망 폭발 엘리멘탈리스트 (Doom Blast)",
+     "main": true,
+     "level": 97
+    }
+   ],
+   "supports": {},
+   "uniques": {
+    "Foulborn Doedre's Scorn": 1,
+    "Vixen's Entrapment": 1,
+    "Betrayal's Sting": 1,
+    "Taste of Hate": 1,
+    "The Balance of Terror": 1
+   },
+   "ascendancies": {
+    "Elementalist": 1
+   },
+   "keystones": {
+    "Eldritch Battery": 1,
+    "Mind Over Matter": 1,
+    "Zealot's Oath": 1
+   },
+   "secondary": {
+    "Summon Lightning Golem": 1,
+    "Summon Chaos Golem": 1,
+    "Summon Stone Golem": 1,
+    "Summon Flame Golem": 1,
+    "Enfeeble": 1,
+    "Despair": 1,
+    "Flame Dash": 1,
+    "Herald of Agony": 1,
+    "Withering Step": 1,
+    "Tempest Shield": 1,
+    "Arctic Armour": 1,
+    "Malevolence": 1,
+    "Flesh and Stone": 1,
+    "Temporal Chains": 1,
+    "Shield Charge": 1,
+    "Primal Aegis": 1
+   }
+  },
+  "poe1:Dual Strike of Ambidexterity": {
+   "game": "poe1",
+   "skill": "Dual Strike of Ambidexterity",
+   "builds": [
+    {
+     "id": "dual-strike-gladiator",
+     "name": "쌍수 타격 글래디에이터 (Ephemeral Edge)",
+     "main": true,
+     "level": 98
+    }
+   ],
+   "supports": {
+    "Damage on Full Life": 1,
+    "Volatility": 1,
+    "Elemental Damage with Attacks": 1,
+    "Invert the Rules": 1,
+    "Greater Multistrike": 1
+   },
+   "uniques": {
+    "Split Personality": 1,
+    "Unnatural Instinct": 1,
+    "Foulborn The Blue Nightmare": 1,
+    "Megalomaniac": 1,
+    "Stormshroud": 1,
+    "Forbidden Flame": 1,
+    "The Light of Meaning": 1,
+    "Lethal Pride": 1,
+    "Watcher's Eye": 1,
+    "Forbidden Flesh": 1,
+    "The Writhing Jar": 1,
+    "Maloney's Mechanism": 1,
+    "Essentia Sanguis": 1,
+    "Zana's Ingenuity": 1,
+    "Foulborn Shavronne's Revelation": 1,
+    "Foulborn Le Heup of All": 1,
+    "Ephemeral Edge": 1,
+    "Screams of the Desiccated": 1,
+    "The Balance of Terror": 1
+   },
+   "ascendancies": {
+    "Gladiator": 1
+   },
+   "keystones": {
+    "Chaos Inoculation": 1,
+    "Precise Technique": 1,
+    "Roiling Tempest": 1,
+    "Versatile Combatant": 1
+   },
+   "secondary": {
+    "Frostblink": 1,
+    "Precision": 1,
+    "Whirling Blades": 1,
+    "Flesh and Stone": 1,
+    "Discipline": 1,
+    "Wrath": 1
+   }
+  },
+  "poe2:Comet": {
+   "game": "poe2",
+   "skill": "Comet",
+   "builds": [
+    {
+     "id": "poe2-spark-stormweaver",
+     "name": "전기불꽃 스톰위버 (animeprincess)",
+     "main": true,
+     "level": 98
+    },
+    {
+     "id": "poe2-pathfinder-spark",
+     "name": "전기불꽃 패스파인더 (0.5)",
+     "main": true,
+     "level": 96
+    }
+   ],
+   "supports": {
+    "Efficiency II": 2,
+    "Zenith II": 2,
+    "Fluke": 1,
+    "Pinpoint Critical": 1,
+    "Rakiata's Flow": 1,
+    "Boundless Energy II": 1
+   },
+   "uniques": {
+    "Heart of the Well": 2,
+    "Lavianga's Spirits": 2,
+    "Beira's Anguish": 2,
+    "From Nothing": 1,
+    "Call of the Brotherhood": 1,
+    "Nascent Hope": 1,
+    "Headhunter": 1,
+    "Maligaro's Virtuosity": 1,
+    "Cloak of Defiance": 1,
+    "Dream Fragments": 1,
+    "For Utopia": 1
+   },
+   "ascendancies": {
+    "Stormweaver": 1,
+    "Pathfinder": 1
+   },
+   "keystones": {
+    "Chaos Inoculation": 2,
+    "Elemental Equilibrium": 1,
+    "Eldritch Battery": 1
+   },
+   "secondary": {
+    "Sigil of Power": 4,
+    "Elemental Storm": 2,
+    "Freezing Shards": 2,
+    "Cast on Critical": 2,
+    "Mana Remnants": 2,
+    "Spellslinger": 2,
+    "Malice": 2,
+    "Siphon Elements": 1,
+    "Convalescence": 1,
+    "Elemental Weakness": 1,
+    "Mana Tempest": 1,
+    "Living Bomb": 1,
+    "Powered by Verisium": 1,
+    "Temporal Chains": 1,
+    "Elemental Conflux": 1
+   }
+  },
+  "poe2:Spark": {
+   "game": "poe2",
+   "skill": "Spark",
+   "builds": [
+    {
+     "id": "poe2-spark-stormweaver",
+     "name": "전기불꽃 스톰위버 (animeprincess)",
+     "main": false,
+     "level": 98
+    },
+    {
+     "id": "poe2-pathfinder-spark",
+     "name": "전기불꽃 패스파인더 (0.5)",
+     "main": false,
+     "level": 96
+    }
+   ],
+   "supports": {
+    "Pinpoint Critical": 2,
+    "Efficiency II": 2,
+    "Zenith II": 2,
+    "Projectile Acceleration II": 1,
+    "Rapid Casting II": 1,
+    "Vilenta's Propulsion": 1,
+    "Lightning Penetration": 1
+   },
+   "uniques": {
+    "Heart of the Well": 2,
+    "Lavianga's Spirits": 2,
+    "Beira's Anguish": 2,
+    "From Nothing": 1,
+    "Call of the Brotherhood": 1,
+    "Nascent Hope": 1,
+    "Headhunter": 1,
+    "Maligaro's Virtuosity": 1,
+    "Cloak of Defiance": 1,
+    "Dream Fragments": 1,
+    "For Utopia": 1
+   },
+   "ascendancies": {
+    "Stormweaver": 1,
+    "Pathfinder": 1
+   },
+   "keystones": {
+    "Chaos Inoculation": 2,
+    "Elemental Equilibrium": 1,
+    "Eldritch Battery": 1
+   },
+   "secondary": {
+    "Sigil of Power": 4,
+    "Elemental Storm": 2,
+    "Freezing Shards": 2,
+    "Cast on Critical": 2,
+    "Mana Remnants": 2,
+    "Spellslinger": 2,
+    "Malice": 2,
+    "Siphon Elements": 1,
+    "Convalescence": 1,
+    "Elemental Weakness": 1,
+    "Mana Tempest": 1,
+    "Living Bomb": 1,
+    "Powered by Verisium": 1,
+    "Temporal Chains": 1,
+    "Elemental Conflux": 1
+   }
+  },
+  "poe2:Frost Bomb": {
+   "game": "poe2",
+   "skill": "Frost Bomb",
+   "builds": [
+    {
+     "id": "poe2-spark-stormweaver",
+     "name": "전기불꽃 스톰위버 (animeprincess)",
+     "main": false,
+     "level": 98
+    },
+    {
+     "id": "poe2-ice-strike-amazon",
+     "name": "얼음 타격 아마존 (Taaki)",
+     "main": false,
+     "level": 95
+    }
+   ],
+   "supports": {
+    "Potent Exposure": 2,
+    "Spell Cascade": 1,
+    "Overabundance I": 1,
+    "Short Fuse II": 1
+   },
+   "uniques": {
+    "Nascent Hope": 2,
+    "Heart of the Well": 1,
+    "From Nothing": 1,
+    "Call of the Brotherhood": 1,
+    "Lavianga's Spirits": 1,
+    "Headhunter": 1,
+    "Beira's Anguish": 1,
+    "Maligaro's Virtuosity": 1,
+    "Yoke of Suffering": 1
+   },
+   "ascendancies": {
+    "Stormweaver": 1,
+    "Amazon": 1
+   },
+   "keystones": {
+    "Chaos Inoculation": 1,
+    "Elemental Equilibrium": 1
+   },
+   "secondary": {
+    "Elemental Storm": 2,
+    "Freezing Shards": 2,
+    "Sigil of Power": 2,
+    "Elemental Weakness": 2,
+    "Siphon Elements": 1,
+    "Convalescence": 1,
+    "Cast on Critical": 1,
+    "Mana Remnants": 1,
+    "Mana Tempest": 1,
+    "Pounce": 1,
+    "Herald of Ice": 1,
+    "Ghost Dance": 1,
+    "Hand of Chayula": 1,
+    "Freezing Mark": 1,
+    "Shattering Palm": 1
+   }
+  },
+  "poe2:Orb of Storms": {
+   "game": "poe2",
+   "skill": "Orb of Storms",
+   "builds": [
+    {
+     "id": "poe2-spark-stormweaver",
+     "name": "전기불꽃 스톰위버 (animeprincess)",
+     "main": false,
+     "level": 98
+    }
+   ],
+   "supports": {
+    "Unleash": 1,
+    "Overabundance II": 1,
+    "Pinpoint Critical": 1,
+    "Efficiency II": 1,
+    "Zenith II": 1
+   },
+   "uniques": {
+    "Heart of the Well": 1,
+    "From Nothing": 1,
+    "Call of the Brotherhood": 1,
+    "Lavianga's Spirits": 1,
+    "Nascent Hope": 1,
+    "Headhunter": 1,
+    "Beira's Anguish": 1,
+    "Maligaro's Virtuosity": 1
+   },
+   "ascendancies": {
+    "Stormweaver": 1
+   },
+   "keystones": {
+    "Chaos Inoculation": 1,
+    "Elemental Equilibrium": 1
+   },
+   "secondary": {
+    "Elemental Storm": 2,
+    "Freezing Shards": 2,
+    "Sigil of Power": 2,
+    "Siphon Elements": 1,
+    "Convalescence": 1,
+    "Cast on Critical": 1,
+    "Elemental Weakness": 1,
+    "Mana Remnants": 1,
+    "Mana Tempest": 1
+   }
+  },
+  "poe2:Fragmentation Rounds": {
+   "game": "poe2",
+   "skill": "Fragmentation Rounds",
+   "builds": [
+    {
+     "id": "poe2-permafrost-witchhunter",
+     "name": "영구 결빙 볼트 위치헌터 (Chem)",
+     "main": true,
+     "level": 90
+    }
+   ],
+   "supports": {
+    "Concentrated Area": 1,
+    "Elemental Armament II": 1,
+    "Deliberation": 1
+   },
+   "uniques": {},
+   "ascendancies": {
+    "Witchhunter": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Freezing Mark": 1,
+    "Herald of Ice": 1,
+    "Wind Dancer": 1,
+    "Herald of Ash": 1
+   }
+  },
+  "poe2:Permafrost Bolts": {
+   "game": "poe2",
+   "skill": "Permafrost Bolts",
+   "builds": [
+    {
+     "id": "poe2-permafrost-witchhunter",
+     "name": "영구 결빙 볼트 위치헌터 (Chem)",
+     "main": false,
+     "level": 90
+    }
+   ],
+   "supports": {
+    "Ice Bite II": 1,
+    "Elemental Armament II": 1,
+    "Projectile Acceleration III": 1,
+    "Ricochet II": 1
+   },
+   "uniques": {},
+   "ascendancies": {
+    "Witchhunter": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Freezing Mark": 1,
+    "Herald of Ice": 1,
+    "Wind Dancer": 1,
+    "Herald of Ash": 1
+   }
+  },
+  "poe2:Oil Grenade": {
+   "game": "poe2",
+   "skill": "Oil Grenade",
+   "builds": [
+    {
+     "id": "poe2-permafrost-witchhunter",
+     "name": "영구 결빙 볼트 위치헌터 (Chem)",
+     "main": false,
+     "level": 90
+    }
+   ],
+   "supports": {
+    "Potent Exposure": 1,
+    "Prolonged Duration II": 1,
+    "Magnified Area II": 1
+   },
+   "uniques": {},
+   "ascendancies": {
+    "Witchhunter": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Freezing Mark": 1,
+    "Herald of Ice": 1,
+    "Wind Dancer": 1,
+    "Herald of Ash": 1
+   }
+  },
+  "poe2:Thunderstorm": {
+   "game": "poe2",
+   "skill": "Thunderstorm",
+   "builds": [
+    {
+     "id": "poe2-permafrost-witchhunter",
+     "name": "영구 결빙 볼트 위치헌터 (Chem)",
+     "main": false,
+     "level": 90
+    }
+   ],
+   "supports": {
+    "Shock Conduction II": 1,
+    "Blazing Critical": 1,
+    "Inexorable Critical II": 1
+   },
+   "uniques": {},
+   "ascendancies": {
+    "Witchhunter": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Freezing Mark": 1,
+    "Herald of Ice": 1,
+    "Wind Dancer": 1,
+    "Herald of Ash": 1
+   }
+  },
+  "poe2:Explosive Grenade": {
+   "game": "poe2",
+   "skill": "Explosive Grenade",
+   "builds": [
+    {
+     "id": "poe2-explosive-grenade-witchhunter",
+     "name": "폭발 유탄 위치헌터 (0.5)",
+     "main": true,
+     "level": 94
+    }
+   ],
+   "supports": {
+    "Multishot II": 1,
+    "Cooldown Recovery II": 1,
+    "Rageforged II": 1,
+    "Defy II": 1,
+    "Elemental Armament II": 1
+   },
+   "uniques": {
+    "Prism of Belief": 1,
+    "Heart of the Well": 1,
+    "Rite of Passage": 1,
+    "Hyrri's Ire": 1,
+    "Constricting Command": 1
+   },
+   "ascendancies": {
+    "Witchhunter": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Sorcery Ward": 2,
+    "Eternal Rage": 1,
+    "Mortar Cannon": 1,
+    "Oil Grenade": 1,
+    "Freezing Mark": 1,
+    "Wind Dancer": 1,
+    "Herald of Ash": 1
+   }
+  },
+  "poe2:Crossbow Shot": {
+   "game": "poe2",
+   "skill": "Crossbow Shot",
+   "builds": [
+    {
+     "id": "poe2-explosive-grenade-witchhunter",
+     "name": "폭발 유탄 위치헌터 (0.5)",
+     "main": false,
+     "level": 94
+    }
+   ],
+   "supports": {
+    "Cooldown Recovery II": 1,
+    "Multishot II": 1
+   },
+   "uniques": {
+    "Prism of Belief": 1,
+    "Heart of the Well": 1,
+    "Rite of Passage": 1,
+    "Hyrri's Ire": 1,
+    "Constricting Command": 1
+   },
+   "ascendancies": {
+    "Witchhunter": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Sorcery Ward": 2,
+    "Eternal Rage": 1,
+    "Mortar Cannon": 1,
+    "Oil Grenade": 1,
+    "Freezing Mark": 1,
+    "Wind Dancer": 1,
+    "Herald of Ash": 1
+   }
+  },
+  "poe2:Flash Grenade": {
+   "game": "poe2",
+   "skill": "Flash Grenade",
+   "builds": [
+    {
+     "id": "poe2-explosive-grenade-witchhunter",
+     "name": "폭발 유탄 위치헌터 (0.5)",
+     "main": false,
+     "level": 94
+    }
+   ],
+   "supports": {
+    "Bhatair's Vengeance": 1,
+    "Cold Penetration": 1,
+    "Embitter": 1,
+    "Freeze": 1,
+    "Elemental Armament II": 1
+   },
+   "uniques": {
+    "Prism of Belief": 1,
+    "Heart of the Well": 1,
+    "Rite of Passage": 1,
+    "Hyrri's Ire": 1,
+    "Constricting Command": 1
+   },
+   "ascendancies": {
+    "Witchhunter": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Sorcery Ward": 2,
+    "Eternal Rage": 1,
+    "Mortar Cannon": 1,
+    "Oil Grenade": 1,
+    "Freezing Mark": 1,
+    "Wind Dancer": 1,
+    "Herald of Ash": 1
+   }
+  },
+  "poe2:Cluster Grenade": {
+   "game": "poe2",
+   "skill": "Cluster Grenade",
+   "builds": [
+    {
+     "id": "poe2-explosive-grenade-witchhunter",
+     "name": "폭발 유탄 위치헌터 (0.5)",
+     "main": false,
+     "level": 94
+    }
+   ],
+   "supports": {
+    "Magnified Area II": 1,
+    "Defy II": 1,
+    "Elemental Armament II": 1,
+    "Short Fuse I": 1,
+    "Cooldown Recovery II": 1
+   },
+   "uniques": {
+    "Prism of Belief": 1,
+    "Heart of the Well": 1,
+    "Rite of Passage": 1,
+    "Hyrri's Ire": 1,
+    "Constricting Command": 1
+   },
+   "ascendancies": {
+    "Witchhunter": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Sorcery Ward": 2,
+    "Eternal Rage": 1,
+    "Mortar Cannon": 1,
+    "Oil Grenade": 1,
+    "Freezing Mark": 1,
+    "Wind Dancer": 1,
+    "Herald of Ash": 1
+   }
+  },
+  "poe2:Explosive Shot": {
+   "game": "poe2",
+   "skill": "Explosive Shot",
+   "builds": [
+    {
+     "id": "poe2-explosive-grenade-witchhunter",
+     "name": "폭발 유탄 위치헌터 (0.5)",
+     "main": false,
+     "level": 94
+    }
+   ],
+   "supports": {
+    "Ratha's Assault": 1,
+    "Arjun's Medal": 1,
+    "Multishot II": 1,
+    "Defy II": 1,
+    "Magnified Area II": 1
+   },
+   "uniques": {
+    "Prism of Belief": 1,
+    "Heart of the Well": 1,
+    "Rite of Passage": 1,
+    "Hyrri's Ire": 1,
+    "Constricting Command": 1
+   },
+   "ascendancies": {
+    "Witchhunter": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Sorcery Ward": 2,
+    "Eternal Rage": 1,
+    "Mortar Cannon": 1,
+    "Oil Grenade": 1,
+    "Freezing Mark": 1,
+    "Wind Dancer": 1,
+    "Herald of Ash": 1
+   }
+  },
+  "poe2:Whirling Assault": {
+   "game": "poe2",
+   "skill": "Whirling Assault",
+   "builds": [
+    {
+     "id": "poe2-martial-artist-monk",
+     "name": "마셜 아티스트 몽크 레벨링 (Ghost Activity)",
+     "main": true,
+     "level": 62
+    },
+    {
+     "id": "poe2-chaos-flicker-chayula",
+     "name": "점멸 타격 애컬라이트 오브 차율라 (0.5)",
+     "main": false,
+     "level": 96
+    }
+   ],
+   "supports": {
+    "Efficiency II": 2,
+    "Magnified Area II": 1,
+    "Heavy Swing": 1,
+    "Rage II": 1,
+    "Ancestral Call II": 1,
+    "Embitter": 1,
+    "Ice Bite II": 1,
+    "Pinpoint Critical": 1
+   },
+   "uniques": {
+    "The Fall of the Axe": 2,
+    "Nascent Hope": 1,
+    "Heart of the Well": 1,
+    "Megalomaniac": 1,
+    "Shavronne's Satchel": 1,
+    "Controlled Metamorphosis": 1,
+    "Prism of Belief": 1,
+    "From Nothing": 1,
+    "Coward's Legacy": 1,
+    "Rite of Passage": 1,
+    "Powertread": 1,
+    "Atziri's Splendour": 1
+   },
+   "ascendancies": {
+    "Martial Artist": 1,
+    "Acolyte of Chayula": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Charged Staff": 2,
+    "Hand of Chayula": 2,
+    "Archon of Chayula": 2,
+    "Into the Breach": 2,
+    "Elemental Weakness": 1,
+    "Wind Dancer": 1,
+    "Reaper's Invocation": 1,
+    "Profane Ritual": 1,
+    "Herald of Thunder": 1,
+    "Despair": 1,
+    "Charge Regulation": 1,
+    "Ghost Dance": 1,
+    "Mantra of Destruction": 1,
+    "Firestorm": 1,
+    "Living Bomb": 1,
+    "Frost Bomb": 1,
+    "Infernal Cry": 1,
+    "Temporal Chains": 1,
+    "Wither": 1,
+    "War Banner": 1
+   }
+  },
+  "poe2:Killing Palm": {
+   "game": "poe2",
+   "skill": "Killing Palm",
+   "builds": [
+    {
+     "id": "poe2-martial-artist-monk",
+     "name": "마셜 아티스트 몽크 레벨링 (Ghost Activity)",
+     "main": false,
+     "level": 62
+    }
+   ],
+   "supports": {
+    "Charge Profusion II": 1,
+    "Blazing Critical": 1,
+    "Thrill of the Kill II": 1
+   },
+   "uniques": {
+    "Nascent Hope": 1,
+    "The Fall of the Axe": 1,
+    "Heart of the Well": 1,
+    "Megalomaniac": 1,
+    "Shavronne's Satchel": 1
+   },
+   "ascendancies": {
+    "Martial Artist": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Charged Staff": 1,
+    "Hand of Chayula": 1,
+    "Elemental Weakness": 1,
+    "Wind Dancer": 1,
+    "Reaper's Invocation": 1,
+    "Profane Ritual": 1,
+    "Herald of Thunder": 1
+   }
+  },
+  "poe2:Falling Thunder": {
+   "game": "poe2",
+   "skill": "Falling Thunder",
+   "builds": [
+    {
+     "id": "poe2-martial-artist-monk",
+     "name": "마셜 아티스트 몽크 레벨링 (Ghost Activity)",
+     "main": false,
+     "level": 62
+    },
+    {
+     "id": "poe2-falling-thunder-monk",
+     "name": "떨어지는 천둥 마셜 아티스트 몽크 (Spraahz)",
+     "main": true,
+     "level": 95
+    }
+   ],
+   "supports": {
+    "Rageforged II": 2,
+    "Perpetual Charge": 1,
+    "Nova Projectiles I": 1,
+    "Elemental Armament II": 1,
+    "Fist of War III": 1,
+    "Culmination II": 1,
+    "Ambrosia II": 1,
+    "Inexorable Critical I": 1
+   },
+   "uniques": {
+    "Nascent Hope": 2,
+    "The Fall of the Axe": 2,
+    "Heart of the Well": 2,
+    "Megalomaniac": 1,
+    "Shavronne's Satchel": 1,
+    "Duality": 1,
+    "Forgotten Warden": 1,
+    "Blood of the Warrior": 1,
+    "Beira's Anguish": 1
+   },
+   "ascendancies": {
+    "Martial Artist": 2
+   },
+   "keystones": {
+    "Chaos Inoculation": 1
+   },
+   "secondary": {
+    "Hand of Chayula": 2,
+    "Elemental Weakness": 2,
+    "Herald of Thunder": 2,
+    "Spirit Vessel": 2,
+    "Charged Staff": 1,
+    "Wind Dancer": 1,
+    "Reaper's Invocation": 1,
+    "Profane Ritual": 1,
+    "Shattering Palm": 1,
+    "Sniper's Mark": 1,
+    "Mantra of Destruction": 1,
+    "Herald of Ice": 1,
+    "Convalescence": 1,
+    "Ghost Dance": 1,
+    "Charge Regulation": 1,
+    "Oil Barrage": 1
+   }
+  },
+  "poe2:Tempest Bell": {
+   "game": "poe2",
+   "skill": "Tempest Bell",
+   "builds": [
+    {
+     "id": "poe2-martial-artist-monk",
+     "name": "마셜 아티스트 몽크 레벨링 (Ghost Activity)",
+     "main": false,
+     "level": 62
+    },
+    {
+     "id": "poe2-ice-strike-amazon",
+     "name": "얼음 타격 아마존 (Taaki)",
+     "main": false,
+     "level": 95
+    },
+    {
+     "id": "poe2-chaos-flicker-chayula",
+     "name": "점멸 타격 애컬라이트 오브 차율라 (0.5)",
+     "main": false,
+     "level": 96
+    }
+   ],
+   "supports": {
+    "Ancestral Call I": 1,
+    "Rage I": 1,
+    "Mana Leech": 1,
+    "Magnified Area I": 1,
+    "Atalui's Bloodletting": 1,
+    "Overabundance I": 1,
+    "Ancestral Call II": 1,
+    "Armour Break III": 1,
+    "Rage III": 1
+   },
+   "uniques": {
+    "Nascent Hope": 2,
+    "The Fall of the Axe": 2,
+    "Heart of the Well": 1,
+    "Megalomaniac": 1,
+    "Shavronne's Satchel": 1,
+    "Yoke of Suffering": 1,
+    "Controlled Metamorphosis": 1,
+    "Prism of Belief": 1,
+    "From Nothing": 1,
+    "Coward's Legacy": 1,
+    "Rite of Passage": 1,
+    "Powertread": 1,
+    "Atziri's Splendour": 1
+   },
+   "ascendancies": {
+    "Martial Artist": 1,
+    "Amazon": 1,
+    "Acolyte of Chayula": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Hand of Chayula": 3,
+    "Charged Staff": 2,
+    "Elemental Weakness": 2,
+    "Ghost Dance": 2,
+    "Archon of Chayula": 2,
+    "Into the Breach": 2,
+    "Wind Dancer": 1,
+    "Reaper's Invocation": 1,
+    "Profane Ritual": 1,
+    "Herald of Thunder": 1,
+    "Pounce": 1,
+    "Herald of Ice": 1,
+    "Freezing Mark": 1,
+    "Shattering Palm": 1,
+    "Despair": 1,
+    "Charge Regulation": 1,
+    "Mantra of Destruction": 1,
+    "Firestorm": 1,
+    "Living Bomb": 1,
+    "Frost Bomb": 1,
+    "Infernal Cry": 1,
+    "Temporal Chains": 1,
+    "Wither": 1,
+    "War Banner": 1
+   }
+  },
+  "poe2:Ice Strike": {
+   "game": "poe2",
+   "skill": "Ice Strike",
+   "builds": [
+    {
+     "id": "poe2-falling-thunder-monk",
+     "name": "떨어지는 천둥 마셜 아티스트 몽크 (Spraahz)",
+     "main": false,
+     "level": 95
+    },
+    {
+     "id": "poe2-ice-strike-amazon",
+     "name": "얼음 타격 아마존 (Taaki)",
+     "main": true,
+     "level": 95
+    }
+   ],
+   "supports": {
+    "Rapid Attacks II": 2,
+    "Close Combat II": 1,
+    "Rage III": 1,
+    "Crescendo III": 1,
+    "Oisin's Oath": 1,
+    "Close Combat I": 1,
+    "Cold Attunement": 1,
+    "Concentrated Area": 1
+   },
+   "uniques": {
+    "Nascent Hope": 2,
+    "Duality": 1,
+    "Forgotten Warden": 1,
+    "Blood of the Warrior": 1,
+    "Heart of the Well": 1,
+    "Beira's Anguish": 1,
+    "The Fall of the Axe": 1,
+    "Yoke of Suffering": 1
+   },
+   "ascendancies": {
+    "Martial Artist": 1,
+    "Amazon": 1
+   },
+   "keystones": {
+    "Chaos Inoculation": 1
+   },
+   "secondary": {
+    "Shattering Palm": 2,
+    "Hand of Chayula": 2,
+    "Elemental Weakness": 2,
+    "Herald of Ice": 2,
+    "Ghost Dance": 2,
+    "Spirit Vessel": 2,
+    "Sniper's Mark": 1,
+    "Mantra of Destruction": 1,
+    "Herald of Thunder": 1,
+    "Convalescence": 1,
+    "Charge Regulation": 1,
+    "Oil Barrage": 1,
+    "Pounce": 1,
+    "Freezing Mark": 1
+   }
+  },
+  "poe2:Glacial Cascade": {
+   "game": "poe2",
+   "skill": "Glacial Cascade",
+   "builds": [
+    {
+     "id": "poe2-ice-strike-amazon",
+     "name": "얼음 타격 아마존 (Taaki)",
+     "main": false,
+     "level": 95
+    }
+   ],
+   "supports": {
+    "Concentrated Area": 1,
+    "Cold Attunement": 1,
+    "Elemental Armament II": 1,
+    "Elemental Focus": 1
+   },
+   "uniques": {
+    "Yoke of Suffering": 1,
+    "Nascent Hope": 1
+   },
+   "ascendancies": {
+    "Amazon": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Pounce": 1,
+    "Herald of Ice": 1,
+    "Ghost Dance": 1,
+    "Hand of Chayula": 1,
+    "Freezing Mark": 1,
+    "Elemental Weakness": 1,
+    "Shattering Palm": 1
+   }
+  },
+  "poe2:Frozen Locus": {
+   "game": "poe2",
+   "skill": "Frozen Locus",
+   "builds": [
+    {
+     "id": "poe2-ice-strike-amazon",
+     "name": "얼음 타격 아마존 (Taaki)",
+     "main": false,
+     "level": 95
+    }
+   ],
+   "supports": {
+    "Elemental Armament I": 1,
+    "Ice Bite I": 1,
+    "Freeze": 1
+   },
+   "uniques": {
+    "Yoke of Suffering": 1,
+    "Nascent Hope": 1
+   },
+   "ascendancies": {
+    "Amazon": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Pounce": 1,
+    "Herald of Ice": 1,
+    "Ghost Dance": 1,
+    "Hand of Chayula": 1,
+    "Freezing Mark": 1,
+    "Elemental Weakness": 1,
+    "Shattering Palm": 1
+   }
+  },
+  "poe2:Tempest Flurry": {
+   "game": "poe2",
+   "skill": "Tempest Flurry",
+   "builds": [
+    {
+     "id": "poe2-ice-strike-amazon",
+     "name": "얼음 타격 아마존 (Taaki)",
+     "main": false,
+     "level": 95
+    }
+   ],
+   "supports": {
+    "Shock": 1,
+    "Lightning Attunement": 1,
+    "Rapid Attacks I": 1
+   },
+   "uniques": {
+    "Yoke of Suffering": 1,
+    "Nascent Hope": 1
+   },
+   "ascendancies": {
+    "Amazon": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Pounce": 1,
+    "Herald of Ice": 1,
+    "Ghost Dance": 1,
+    "Hand of Chayula": 1,
+    "Freezing Mark": 1,
+    "Elemental Weakness": 1,
+    "Shattering Palm": 1
+   }
+  },
+  "poe2:Flicker Strike": {
+   "game": "poe2",
+   "skill": "Flicker Strike",
+   "builds": [
+    {
+     "id": "poe2-chaos-flicker-chayula",
+     "name": "점멸 타격 애컬라이트 오브 차율라 (0.5)",
+     "main": true,
+     "level": 96
+    }
+   ],
+   "supports": {
+    "Perpetual Charge": 1,
+    "Culmination II": 1,
+    "Blindside": 1,
+    "Execute III": 1,
+    "Exploit Weakness": 1
+   },
+   "uniques": {
+    "Controlled Metamorphosis": 1,
+    "Prism of Belief": 1,
+    "From Nothing": 1,
+    "Coward's Legacy": 1,
+    "Rite of Passage": 1,
+    "The Fall of the Axe": 1,
+    "Powertread": 1,
+    "Atziri's Splendour": 1
+   },
+   "ascendancies": {
+    "Acolyte of Chayula": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Archon of Chayula": 2,
+    "Into the Breach": 2,
+    "Hand of Chayula": 1,
+    "Despair": 1,
+    "Charge Regulation": 1,
+    "Ghost Dance": 1,
+    "Mantra of Destruction": 1,
+    "Firestorm": 1,
+    "Living Bomb": 1,
+    "Frost Bomb": 1,
+    "Infernal Cry": 1,
+    "Temporal Chains": 1,
+    "Charged Staff": 1,
+    "Wither": 1,
+    "War Banner": 1
+   }
+  },
+  "poe2:Rend": {
+   "game": "poe2",
+   "skill": "Rend",
+   "builds": [
+    {
+     "id": "poe2-chaos-flicker-chayula",
+     "name": "점멸 타격 애컬라이트 오브 차율라 (0.5)",
+     "main": false,
+     "level": 96
+    }
+   ],
+   "supports": {
+    "Rapid Attacks I": 1,
+    "Prolonged Duration I": 1,
+    "Ancestral Call I": 1,
+    "Life Leech III": 1
+   },
+   "uniques": {
+    "Controlled Metamorphosis": 1,
+    "Prism of Belief": 1,
+    "From Nothing": 1,
+    "Coward's Legacy": 1,
+    "Rite of Passage": 1,
+    "The Fall of the Axe": 1,
+    "Powertread": 1,
+    "Atziri's Splendour": 1
+   },
+   "ascendancies": {
+    "Acolyte of Chayula": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Archon of Chayula": 2,
+    "Into the Breach": 2,
+    "Hand of Chayula": 1,
+    "Despair": 1,
+    "Charge Regulation": 1,
+    "Ghost Dance": 1,
+    "Mantra of Destruction": 1,
+    "Firestorm": 1,
+    "Living Bomb": 1,
+    "Frost Bomb": 1,
+    "Infernal Cry": 1,
+    "Temporal Chains": 1,
+    "Charged Staff": 1,
+    "Wither": 1,
+    "War Banner": 1
+   }
+  },
+  "poe2:Twister": {
+   "game": "poe2",
+   "skill": "Twister",
+   "builds": [
+    {
+     "id": "poe2-twister-gemling",
+     "name": "돌개바람 젬링 리저네어 (snoobae85)",
+     "main": true,
+     "level": 92
+    },
+    {
+     "id": "poe2-gemling-twister",
+     "name": "돌개바람 젬링 리저네어 (mwExile)",
+     "main": true,
+     "level": 95
+    }
+   ],
+   "supports": {
+    "Elemental Armament II": 2,
+    "Prolonged Duration II": 2,
+    "Projectile Acceleration III": 2,
+    "Salvo": 1,
+    "Freeze": 1,
+    "Pinpoint Critical": 1,
+    "Rakiata's Flow": 1
+   },
+   "uniques": {
+    "The Taming": 2,
+    "Heart of the Well": 1,
+    "The Ordained": 1,
+    "Guiding Palm of the Eye": 1,
+    "Lavianga's Spirits": 1,
+    "Loreweave": 1,
+    "From Nothing": 1,
+    "Controlled Metamorphosis": 1,
+    "Split Personality": 1,
+    "Against the Darkness": 1,
+    "Heroic Tragedy": 1,
+    "Headhunter": 1,
+    "Skysliver": 1,
+    "Alpha's Howl": 1,
+    "Sacred Flame": 1,
+    "Morior Invictus": 1,
+    "Astramentis": 1,
+    "Hand of Wisdom and Action": 1,
+    "Uhtred's Chalice": 1,
+    "Tangletongue": 1
+   },
+   "ascendancies": {
+    "Gemling Legionnaire": 2
+   },
+   "keystones": {
+    "Dance with Death": 2,
+    "Chaos Inoculation": 1
+   },
+   "secondary": {
+    "Spear Throw": 8,
+    "Virtuous Barrier": 4,
+    "Righteous Descent": 2,
+    "Purity of Ice": 2,
+    "Barrage": 2,
+    "Purity of Fire": 2,
+    "Elemental Conflux": 1,
+    "Wind Dancer": 1,
+    "Combat Frenzy": 1,
+    "Charge Regulation": 1,
+    "Herald of Ice": 1,
+    "Herald of Thunder": 1
+   }
+  },
+  "poe2:Spear Stab": {
+   "game": "poe2",
+   "skill": "Spear Stab",
+   "builds": [
+    {
+     "id": "poe2-twister-gemling",
+     "name": "돌개바람 젬링 리저네어 (snoobae85)",
+     "main": false,
+     "level": 92
+    }
+   ],
+   "supports": {
+    "Freeze": 1,
+    "Ambush": 1,
+    "Bleed III": 1,
+    "Ice Bite II": 1,
+    "Culling Strike II": 1
+   },
+   "uniques": {
+    "Heart of the Well": 1,
+    "The Taming": 1,
+    "The Ordained": 1,
+    "Guiding Palm of the Eye": 1,
+    "Lavianga's Spirits": 1,
+    "Loreweave": 1
+   },
+   "ascendancies": {
+    "Gemling Legionnaire": 1
+   },
+   "keystones": {
+    "Dance with Death": 1
+   },
+   "secondary": {
+    "Spear Throw": 4,
+    "Virtuous Barrier": 2,
+    "Righteous Descent": 2,
+    "Purity of Ice": 2,
+    "Barrage": 1,
+    "Elemental Conflux": 1,
+    "Wind Dancer": 1,
+    "Combat Frenzy": 1,
+    "Charge Regulation": 1,
+    "Herald of Ice": 1
+   }
+  },
+  "poe2:Sniper's Mark": {
+   "game": "poe2",
+   "skill": "Sniper's Mark",
+   "builds": [
+    {
+     "id": "poe2-twister-gemling",
+     "name": "돌개바람 젬링 리저네어 (snoobae85)",
+     "main": false,
+     "level": 92
+    }
+   ],
+   "supports": {
+    "Charge Profusion II": 1,
+    "Prolonged Duration II": 1,
+    "Eternal Mark": 1,
+    "Efficiency II": 1
+   },
+   "uniques": {
+    "Heart of the Well": 1,
+    "The Taming": 1,
+    "The Ordained": 1,
+    "Guiding Palm of the Eye": 1,
+    "Lavianga's Spirits": 1,
+    "Loreweave": 1
+   },
+   "ascendancies": {
+    "Gemling Legionnaire": 1
+   },
+   "keystones": {
+    "Dance with Death": 1
+   },
+   "secondary": {
+    "Spear Throw": 4,
+    "Virtuous Barrier": 2,
+    "Righteous Descent": 2,
+    "Purity of Ice": 2,
+    "Barrage": 1,
+    "Elemental Conflux": 1,
+    "Wind Dancer": 1,
+    "Combat Frenzy": 1,
+    "Charge Regulation": 1,
+    "Herald of Ice": 1
+   }
+  },
+  "poe2:Whirling Slash": {
+   "game": "poe2",
+   "skill": "Whirling Slash",
+   "builds": [
+    {
+     "id": "poe2-twister-gemling",
+     "name": "돌개바람 젬링 리저네어 (snoobae85)",
+     "main": false,
+     "level": 92
+    },
+    {
+     "id": "poe2-gemling-twister",
+     "name": "돌개바람 젬링 리저네어 (mwExile)",
+     "main": false,
+     "level": 95
+    }
+   ],
+   "supports": {
+    "Rapid Attacks III": 2,
+    "Maim": 1,
+    "Punch Through": 1,
+    "Blind II": 1,
+    "Rage III": 1,
+    "Efficiency II": 1
+   },
+   "uniques": {
+    "The Taming": 2,
+    "Heart of the Well": 1,
+    "The Ordained": 1,
+    "Guiding Palm of the Eye": 1,
+    "Lavianga's Spirits": 1,
+    "Loreweave": 1,
+    "From Nothing": 1,
+    "Controlled Metamorphosis": 1,
+    "Split Personality": 1,
+    "Against the Darkness": 1,
+    "Heroic Tragedy": 1,
+    "Headhunter": 1,
+    "Skysliver": 1,
+    "Alpha's Howl": 1,
+    "Sacred Flame": 1,
+    "Morior Invictus": 1,
+    "Astramentis": 1,
+    "Hand of Wisdom and Action": 1,
+    "Uhtred's Chalice": 1,
+    "Tangletongue": 1
+   },
+   "ascendancies": {
+    "Gemling Legionnaire": 2
+   },
+   "keystones": {
+    "Dance with Death": 2,
+    "Chaos Inoculation": 1
+   },
+   "secondary": {
+    "Spear Throw": 8,
+    "Virtuous Barrier": 4,
+    "Righteous Descent": 2,
+    "Purity of Ice": 2,
+    "Barrage": 2,
+    "Purity of Fire": 2,
+    "Elemental Conflux": 1,
+    "Wind Dancer": 1,
+    "Combat Frenzy": 1,
+    "Charge Regulation": 1,
+    "Herald of Ice": 1,
+    "Herald of Thunder": 1
+   }
+  },
+  "poe2:Skeletal Warrior": {
+   "game": "poe2",
+   "skill": "Skeletal Warrior",
+   "builds": [
+    {
+     "id": "poe2-minion-infernalist",
+     "name": "소환수 인퍼널리스트 (Thyworm SSF)",
+     "main": true,
+     "level": 90
+    }
+   ],
+   "supports": {},
+   "uniques": {
+    "Beira's Anguish": 1
+   },
+   "ascendancies": {
+    "Infernalist": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Frost Bomb": 1,
+    "Flame Wall": 1,
+    "Contagion": 1,
+    "Unearth": 1,
+    "Raise Shield": 1
+   }
+  },
+  "poe2:Skeletal Sniper": {
+   "game": "poe2",
+   "skill": "Skeletal Sniper",
+   "builds": [
+    {
+     "id": "poe2-minion-infernalist",
+     "name": "소환수 인퍼널리스트 (Thyworm SSF)",
+     "main": false,
+     "level": 90
+    }
+   ],
+   "supports": {
+    "Multishot I": 1
+   },
+   "uniques": {
+    "Beira's Anguish": 1
+   },
+   "ascendancies": {
+    "Infernalist": 1
+   },
+   "keystones": {},
+   "secondary": {
+    "Frost Bomb": 1,
+    "Flame Wall": 1,
+    "Contagion": 1,
+    "Unearth": 1,
+    "Raise Shield": 1
+   }
+  },
+  "poe2:Lightning Spear": {
+   "game": "poe2",
+   "skill": "Lightning Spear",
+   "builds": [
+    {
+     "id": "poe2-lightning-spear-tactician",
+     "name": "번개 창 택티션 (Snap)",
+     "main": true,
+     "level": 97
+    }
+   ],
+   "supports": {
+    "Elemental Armament II": 1,
+    "Fork": 1,
+    "Pinpoint Critical": 1,
+    "Armour Break III": 1,
+    "Embitter": 1
+   },
+   "uniques": {
+    "Palm of the Dreamer": 1,
+    "Serpent's Egg": 1,
+    "Shavronne's Satchel": 1,
+    "Megalomaniac": 1,
+    "Sacred Flame": 1,
+    "The Dark Defiler": 1,
+    "Crown of Eyes": 1
+   },
+   "ascendancies": {
+    "Tactician": 1
+   },
+   "keystones": {
+    "Chaos Inoculation": 1,
+    "Resonance": 1
+   },
+   "secondary": {
+    "Skeletal Warrior": 2,
+    "Spear Throw": 1,
+    "Charge Regulation": 1,
+    "Berserk": 1,
+    "Eternal Rage": 1,
+    "Elemental Conflux": 1
+   }
+  }
+ }
+}

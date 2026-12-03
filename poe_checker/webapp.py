@@ -10,6 +10,7 @@ pywebview 없이 이 모듈만으로 동작한다.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -46,7 +47,9 @@ from . import (
     recommend,
     report,
     seasons as seasons_mod,
+    skilldb,
     startup,
+    wizard,
 )
 from .pob_stages import STAGE_HINTS as _STAGE_HINTS
 from .pob_stages import STAGE_LABELS as _STAGE_LABELS
@@ -60,6 +63,8 @@ STATIC_FILES = {
     "index.html": "text/html; charset=utf-8",
     "styles.css": "text/css; charset=utf-8",
     "app.js": "text/javascript; charset=utf-8",
+    "wizard.js": "text/javascript; charset=utf-8",
+    "wizard.css": "text/css; charset=utf-8",
     "favicon.svg": "image/svg+xml",
 }
 MAX_BODY = 32 * 1024 * 1024
@@ -580,6 +585,10 @@ class AppState:
         self.page_event = threading.Event()
         self.warm_event = threading.Event()
         self.warm_error = ""
+        # v3.0.0 3단계 위자드 상태 — 같은 패치노트는 다시 파싱하지 않는다.
+        self.scans: dict[str, wizard.PatchScan] = {}
+        self.scan_key = ""
+        self.wizard_ai_cache: dict[str, dict] = {}
 
     # -- 공통 -------------------------------------------------------------
     def set_game(self, game: str) -> str:
@@ -1053,6 +1062,8 @@ class AppState:
                 raise ApiError(f"검사 중 오류: {exc}", status=500) from exc
             self.result = result
             self.game = game
+            # 분석 결과가 바뀌었으니 위자드는 이 결과 기준으로 다시 스캔한다.
+            self.scan_key = ""
             return self.result_payload()
 
     def result_payload(self) -> dict:
@@ -1126,6 +1137,113 @@ class AppState:
         elif filter_ == "custom":
             rows = [row for row in rows if row.get("mine")]
         return {"verdicts": rows, "game": game, "updated": result.generated_at.isoformat(timespec="seconds")}
+
+    # -- 3단계 위자드 (v3.0.0) ------------------------------------------
+    def _scan_from_result(self) -> wizard.PatchScan | None:
+        with self.lock:
+            result = self.result
+        if result is None:
+            return None
+        return wizard.scan_patch(
+            result.notes, game=result.game,
+            analyzed_at=result.generated_at.isoformat(timespec="seconds"),
+        )
+
+    def current_scan(self) -> wizard.PatchScan | None:
+        with self.lock:
+            scan = self.scans.get(self.scan_key) if self.scan_key else None
+        return scan or self._scan_from_result()
+
+    def wizard_step1(self, payload: dict) -> dict:
+        url = (payload.get("url") or "").strip()
+        text = (payload.get("text") or "").strip()
+        game = datafiles.normalize_game(payload.get("game") or self.game)
+        if url or text:
+            key = url or f"text:{hashlib.sha1(text.encode('utf-8')).hexdigest()}"
+            with self.lock:
+                cached = self.scans.get(key)
+            if cached is not None and not payload.get("refresh"):
+                return wizard.step1_payload(cached, game)
+            # 기존 분석 파이프라인을 그대로 써서 생존 검증·추천 탭도 함께 갱신한다.
+            self.analyze({"text": text, "url": url, "game": game,
+                          "top": payload.get("top"), "min_buff": payload.get("min_buff")})
+            scan = self._scan_from_result()
+            if scan is None:
+                raise ApiError("패치노트를 분석하지 못했습니다.", status=500)
+            with self.lock:
+                self.scans[key] = scan
+                if len(self.scans) > 8:
+                    self.scans.pop(next(iter(self.scans)))
+                self.scan_key = key
+            return wizard.step1_payload(scan, game)
+        scan = self.current_scan()
+        if scan is None:
+            raise ApiError("패치노트를 선택하거나 본문을 붙여넣어 주세요.", status=409)
+        return wizard.step1_payload(scan, game)
+
+    def wizard_step2(self, name: str, game: str | None = None) -> dict:
+        if not (name or "").strip():
+            raise ApiError("스킬을 선택해 주세요.")
+        try:
+            return wizard.step2_payload(self.current_scan(), game or self.game, name)
+        except KeyError as exc:
+            raise ApiError(f"'{name}' 스킬을 찾지 못했습니다.", status=404) from exc
+
+    def wizard_step3(self, name: str, ascendancy: str = "", game: str | None = None) -> dict:
+        if not (name or "").strip():
+            raise ApiError("스킬을 선택해 주세요.")
+        try:
+            return wizard.build_guide(self.current_scan(), game or self.game, name,
+                                      ascendancy, library=self.library)
+        except KeyError as exc:
+            raise ApiError(f"'{name}' 스킬을 찾지 못했습니다.", status=404) from exc
+
+    def wizard_markdown(self, name: str, ascendancy: str = "", game: str | None = None) -> dict:
+        guide = self.wizard_step3(name, ascendancy, game)
+        return {"skill": guide["skill"]["name"], "name_ko": guide["skill"]["name_ko"],
+                "markdown": wizard.guide_markdown(guide)}
+
+    def wizard_ai(self, name: str, ascendancy: str = "", game: str | None = None,
+                  regenerate: bool = False) -> dict:
+        guide = self.wizard_step3(name, ascendancy, game)
+        cache_key = f"{datafiles.normalize_game(game or self.game)}:{guide['skill']['name']}:{guide['ascendancy']['name']}"
+        with self.lock:
+            cached = self.wizard_ai_cache.get(cache_key)
+        if cached and not regenerate:
+            return {"ai": cached, "cached": True, "guide": guide}
+        context = {
+            "skill": {
+                "name": guide["skill"]["name"], "name_ko": guide["skill"]["name_ko"],
+                "category_label": guide["skill"]["category_label"],
+                "control": guide["skill"]["style"]["control"],
+                "style": guide["skill"]["style"],
+            },
+            "ascendancy": guide["ascendancy"],
+            "core": guide["core"],
+            "direct": guide["direct"],
+            "indirect": guide["indirect"] or {},
+            "stages": guide["stages"],
+        }
+        try:
+            generation = ai_guide.generate_wizard(context)
+        except ai_guide.AIError as exc:
+            raise ApiError(str(exc), status=getattr(exc, "status", 400)) from exc
+        payload = generation.as_dict()
+        payload["html"] = ai_guide.markdown_to_html(generation.content)
+        with self.lock:
+            self.wizard_ai_cache[cache_key] = payload
+        return {"ai": payload, "cached": False, "guide": guide}
+
+    def wizard_drive(self, name: str, ascendancy: str = "", game: str | None = None,
+                     folder_name: str = "") -> dict:
+        guide = self.wizard_step3(name, ascendancy, game)
+        title = f"[{guide['ascendancy']['name_ko']}] {guide['skill']['name_ko']} 스타터 가이드"
+        try:
+            made = gdrive.upload_html(title, ai_guide.markdown_to_html(wizard.guide_markdown(guide)),
+                                      folder_name=str(folder_name or "").strip())
+        except gdrive.DriveError as exc:
+            raise ApiError(str(exc), status=exc.status) from exc
+        return {"title": title, **made, "google": gdrive.status()}
 
     def buffs(self, *, top: int = 15, min_buff: float = 3.0, kind: str = "") -> dict:
         with self.lock:
@@ -1714,6 +1832,23 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": True, "html": made})
         if path == "/api/health":
             return self._json({"ok": True, "version": __version__, "pid": __import__("os").getpid()})
+        if path == "/api/wizard/step1":
+            return self._json({"ok": True, **state.wizard_step1(query)})
+        if path == "/api/wizard/step2":
+            return self._json({"ok": True, **state.wizard_step2(
+                query.get("skill", ""), query.get("game"))})
+        if path == "/api/wizard/step3":
+            return self._json({"ok": True, **state.wizard_step3(
+                query.get("skill", ""), query.get("ascend", query.get("ascendancy", "")),
+                query.get("game"))})
+        if path == "/api/wizard/guide.txt":
+            return self._json({"ok": True, **state.wizard_markdown(
+                query.get("skill", ""), query.get("ascend", query.get("ascendancy", "")),
+                query.get("game"))})
+        if path == "/api/wizard/ai":
+            return self._json({"ok": True, **state.wizard_ai(
+                query.get("skill", ""), query.get("ascend", query.get("ascendancy", "")),
+                query.get("game"))})
         raise ApiError("없는 API 주소입니다.", status=404)
 
     def _static(self, path: str) -> None:
@@ -1830,6 +1965,16 @@ class Handler(BaseHTTPRequestHandler):
             except Exception:  # noqa: BLE001
                 opened = False
             return self._json({"ok": True, "path": str(made), "opened": bool(opened)})
+        if path == "/api/wizard/step1":
+            return self._json({"ok": True, **state.wizard_step1(payload)})
+        if path == "/api/wizard/ai":
+            return self._json({"ok": True, **state.wizard_ai(
+                payload.get("skill", ""), payload.get("ascend", payload.get("ascendancy", "")),
+                payload.get("game"), regenerate=bool(payload.get("regenerate")))})
+        if path == "/api/wizard/drive":
+            return self._json({"ok": True, **state.wizard_drive(
+                payload.get("skill", ""), payload.get("ascend", payload.get("ascendancy", "")),
+                payload.get("game"), str(payload.get("folder") or ""))})
         if path == "/api/clipboard":
             text = payload.get("text", "")
             return self._json({"ok": True, "copied": copy_to_clipboard(text)})

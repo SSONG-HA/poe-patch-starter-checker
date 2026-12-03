@@ -6,6 +6,7 @@
 <title>PoE 패치노트 스타터 검증기</title>
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="wizard.css">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -46,7 +47,7 @@
           <h1>PoE 패치노트 스타터 검증기</h1>
           <div class="brand-sub">
             <span class="ver">v__APP_VERSION__</span>
-            <span>Day 1 패치 검증 · 5시즌 아카이브 · AI 가이드</span>
+            <span>패치 확인 → 스타일 → 빌드 가이드 · 3단계 위자드</span>
           </div>
         </div>
       </div>
@@ -94,6 +95,31 @@
         <svg><use href="#i-refresh"/></svg><span>스타터 최신화</span><span class="badge" id="sync-badge">–</span>
       </button>
     </div>
+
+    <!-- ============================ 3단계 스텝 바 ============================ -->
+    <nav class="stepbar" id="step-bar" aria-label="진행 단계">
+      <button class="step is-active" data-step="1" type="button">
+        <span class="step-no">1</span>
+        <span class="step-text"><strong>패치 확인</strong><small>버프·너프 · 전체 스킬</small></span>
+      </button>
+      <span class="step-arrow" aria-hidden="true"><svg><use href="#i-chevron"/></svg></span>
+      <button class="step" data-step="2" type="button">
+        <span class="step-no">2</span>
+        <span class="step-text"><strong>스타일 보기</strong><small>조작감 · 간접 너프</small></span>
+      </button>
+      <span class="step-arrow" aria-hidden="true"><svg><use href="#i-chevron"/></svg></span>
+      <button class="step" data-step="3" type="button">
+        <span class="step-no">3</span>
+        <span class="step-text"><strong>빌드 제작</strong><small>액트~하이엔드 · PoB</small></span>
+      </button>
+      <span class="step-spacer"></span>
+      <div class="step-tools">
+        <button class="tool-link" data-nav="guide" type="button">내 스타터·PoB 비교</button>
+        <button class="tool-link" data-nav="dashboard" type="button">시즌 아카이브</button>
+        <button class="tool-link" data-nav="survival" type="button">패치 생존 표</button>
+        <button class="tool-link" data-action="open-settings" type="button">설정·API 키</button>
+      </div>
+    </nav>
   </header>
 
   <!-- ============================ 상태 띠 ============================ -->
@@ -109,18 +135,18 @@
   <!-- ============================ 본문 ============================ -->
   <main class="layout">
     <nav class="sidenav" id="sidenav">
-      <div class="nav-label">뷰</div>
-      <button class="nav-item active" data-nav="dashboard">
-        <svg><use href="#i-grid"/></svg><span class="nav-text">대시보드</span><span class="nav-count" id="nav-dash-count">–</span>
+      <div class="nav-label">보조 도구</div>
+      <button class="nav-item" data-nav="dashboard">
+        <svg><use href="#i-grid"/></svg><span class="nav-text">시즌 아카이브·추천</span><span class="nav-count" id="nav-dash-count">–</span>
       </button>
       <button class="nav-item" data-nav="survival">
         <svg><use href="#i-shield"/></svg><span class="nav-text">스타터 생존 검증</span><span class="nav-count" id="nav-survival-count">–</span>
       </button>
       <button class="nav-item" data-nav="guide">
-        <svg><use href="#i-book"/></svg><span class="nav-text">PoB 가이드 &amp; 빌드업</span><span class="nav-count" id="nav-guide-count">–</span>
+        <svg><use href="#i-book"/></svg><span class="nav-text">내 스타터·PoB 비교</span><span class="nav-count" id="nav-guide-count">–</span>
       </button>
       <button class="nav-item" data-nav="buffs">
-        <svg><use href="#i-bolt"/></svg><span class="nav-text">상향 탐지 &amp; 내 스타터</span><span class="nav-count" id="nav-buff-count">–</span>
+        <svg><use href="#i-bolt"/></svg><span class="nav-text">상향 탐지·내 스타터</span><span class="nav-count" id="nav-buff-count">–</span>
       </button>
       <div class="nav-foot">
         <div><strong id="foot-game">PoE1 3.30</strong></div>
@@ -131,8 +157,58 @@
     </nav>
 
     <div class="content" id="content">
-      <!-- ======================= 1. 대시보드 ======================= -->
-      <section class="view active" data-view="dashboard">
+      <!-- ======================= 위자드 1. 패치 확인 ======================= -->
+      <section class="view active wizard-view" data-view="step1">
+        <div class="view-head">
+          <div>
+            <div class="wiz-kicker">1단계</div>
+            <h2>패치노트 버프·너프 확인</h2>
+            <p class="sub">전직 · 주력 스킬 · 보조 젬·고유 장비로 나눠 봅니다. 패치노트에 없는 스킬도 전체 목록에서 「변동 없음」으로 확인할 수 있습니다.</p>
+          </div>
+          <div class="head-actions">
+            <span class="pill" id="w1-source">패치노트 –</span>
+            <button class="btn subtle" id="w1-reload" type="button"><svg><use href="#i-refresh"/></svg><span>최신 패치 다시 읽기</span></button>
+          </div>
+        </div>
+        <div class="wiz-state" id="w1-state">
+          <span class="spinner"></span><span>최신 패치노트를 읽고 있습니다…</span>
+        </div>
+        <div class="wiz-summary" id="w1-summary" hidden></div>
+        <div class="wiz-groups" id="w1-groups" hidden></div>
+        <div class="panel wiz-skills-panel" id="w1-skills" hidden>
+          <div class="panel-head wiz-skills-head">
+            <div>
+              <h3>전체 액티브 스킬 <span class="mini" id="w1-skill-count"></span></h3>
+              <p class="sub">패치노트에 한 줄도 안 나온 스킬은 「변동 없음」으로 표시됩니다 — 안전하게 고를 수 있는 기존 스타터입니다.</p>
+            </div>
+            <label class="search wiz-search">
+              <svg><use href="#i-search"/></svg>
+              <input id="w1-search" type="text" placeholder="스킬 이름으로 찾기 (한글·영문)" autocomplete="off">
+            </label>
+          </div>
+          <div class="wiz-filters">
+            <div class="chips tight" id="w1-cats"></div>
+            <div class="chips tight" id="w1-badges"></div>
+          </div>
+          <div class="wiz-skill-grid" id="w1-list"></div>
+          <div class="wiz-more"><button class="btn subtle" id="w1-more" type="button">더 보기</button></div>
+        </div>
+      </section>
+
+      <!-- ======================= 위자드 2. 스타일 ======================= -->
+      <section class="view wizard-view" data-view="step2">
+        <div class="wiz-state" id="w2-state" hidden></div>
+        <div id="w2-body"></div>
+      </section>
+
+      <!-- ==================== 위자드 3. 빌드 제작 ==================== -->
+      <section class="view wizard-view" data-view="step3">
+        <div class="wiz-state" id="w3-state" hidden></div>
+        <div id="w3-body"></div>
+      </section>
+
+      <!-- ======================= 보조: 대시보드 ======================= -->
+      <section class="view" data-view="dashboard">
         <div class="view-head">
           <div>
             <h2>대시보드</h2>
@@ -304,5 +380,6 @@
   window.APP_VERSION = "__APP_VERSION__";
 </script>
 <script src="app.js"></script>
+<script src="wizard.js"></script>
 </body>
 </html>

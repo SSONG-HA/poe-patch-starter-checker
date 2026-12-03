@@ -271,6 +271,33 @@ def detect_game(xml: str) -> str:
     return datafiles.GAME_POE1
 
 
+def _pick_active_spec(tree: ET.Element, specs: list[ET.Element]) -> ET.Element | None:
+    """PoB 의 `<Tree activeSpec="N">` 는 **1부터 시작하는 Spec 번호**다.
+
+    v2.x 까지는 `Spec` 요소에 `activeSpec` 속성이 있다고 보고 비교해서, 멀티 스펙 PoB
+    에서는 항상 첫 번째 스펙을 읽었다(엉뚱한 트리·키스톤). 실제 파일은 `<Spec>` 에
+    그 속성이 없고 번호만 Tree 에 있으므로 번호로 골라야 한다.
+    """
+    if not specs:
+        return None
+    raw = (tree.get("activeSpec") or "").strip()
+    if raw.isdigit():
+        index = int(raw) - 1
+        if 0 <= index < len(specs):
+            return specs[index]
+        # 범위를 벗어난 값은 첫 스펙으로(크래시하지 않는다).
+        return specs[0]
+    # 변형 파일: Spec 요소에 activeSpec 표시가 직접 붙은 경우
+    for spec in specs:
+        marker = (spec.get("activeSpec") or "").strip().lower()
+        if marker and marker == raw.strip().lower():
+            return spec
+    for spec in specs:
+        if (spec.get("activeSpec") or "").strip().lower() in ("true", "1"):
+            return spec
+    return specs[0]
+
+
 def parse_pob_xml(xml: str, *, name: str = "", source: str = "", notes: str = "",
                   game: str | None = None) -> BuildProfile:
     try:
@@ -303,13 +330,7 @@ def parse_pob_xml(xml: str, *, name: str = "", source: str = "", notes: str = ""
 
     spec = root.find("Tree")
     if spec is not None:
-        active_spec = spec.get("activeSpec")
-        chosen = None
-        for candidate in spec.findall("Spec"):
-            if candidate.get("activeSpec") == active_spec:
-                chosen = candidate
-                break
-        chosen = chosen if chosen is not None else (spec.findall("Spec") or [None])[0]
+        chosen = _pick_active_spec(spec, spec.findall("Spec"))
         if chosen is not None:
             profile.tree_version = chosen.get("treeVersion", "")
             nodes = [n for n in (chosen.get("nodes") or "").split(",") if n.strip()]

@@ -141,10 +141,10 @@ def test_api_guide_response_includes_quick_summary():
 # 버전 · 초보 추천 데이터 근거
 # ---------------------------------------------------------------------------
 
-def test_version_is_220():
+def test_version_is_at_least_220():
     import poe_checker
 
-    assert poe_checker.__version__ == "2.2.0"
+    assert tuple(int(x) for x in poe_checker.__version__.split(".")) >= (2, 2, 0)
     assert poe_checker.APP_NAME == "PoE-Patch-Starter-Checker"
 
 

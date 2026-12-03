@@ -622,6 +622,113 @@ def generate(guide: Any, season: Any | None, *, api_key: str | None = None, mode
 
 
 # ---------------------------------------------------------------------------
+# 3단계 위자드용 AI 가이드(v3.0.0)
+#   검증된 뼈대(스킬·전직·의존성·패치 변경점)를 컨텍스트로 넣고, 없는 사실은
+#   만들지 않도록 명시한다.
+# ---------------------------------------------------------------------------
+
+WIZARD_SYSTEM_PROMPT = (
+    "너는 패스 오브 엑자일(PoE) 스타터 가이드를 쓰는 한국어 전문가다. "
+    "주어진 자료(스킬, 전직, 검증 스타터의 코어 구성, 패치노트 변경점, 5단계 뼈대)만 근거로 쓴다. "
+    "자료에 없는 아이템 가격·수치·링크·전직 노드를 새로 만들지 않는다. 없으면 '확인 필요'라고 적는다. "
+    "게임 용어는 주어진 공식 한국어 표기를 쓰고 필요하면 괄호에 영문을 병기한다. "
+    "초보가 그 글만 보고 액트 1부터 하이엔드까지 따라 할 수 있게 쓴다. "
+    "머리말·인사 없이 마크다운 본문만 쓴다."
+)
+
+
+def wizard_prompt(context: dict) -> str:
+    skill = context.get("skill") or {}
+    asc = context.get("ascendancy") or {}
+    lines = [
+        "아래는 이 프로그램이 검증한 자료다. 이 범위 안에서만 쓴다.",
+        "",
+        f"[스킬] {skill.get('name_ko')} ({skill.get('name')}) · 분류 {skill.get('category_label')} · 조작감 {skill.get('control')}",
+        f"[전직] {asc.get('name_ko')} ({asc.get('name')})",
+    ]
+    style = skill.get("style") or {}
+    if style.get("summary"):
+        lines.append(f"[스타일 요약] {style['summary']}")
+    if style.get("mapping"):
+        lines.append(f"[맵핑] {style['mapping']}")
+    if style.get("bossing"):
+        lines.append(f"[보스] {style['bossing']}")
+    for flag in style.get("red_flags") or []:
+        lines.append(f"[주의] {flag}")
+    core = context.get("core") or {}
+    if core.get("uniques"):
+        lines.append("[코어 고유 장비] " + ", ".join(
+            f"{u['name_ko']}" + (f" (검증 스타터 {u['count']}/{u['total']})" if u.get("total") else "")
+            for u in core["uniques"]))
+    if core.get("supports"):
+        lines.append("[보조 젬] " + ", ".join(s["name_ko"] for s in core["supports"]))
+    if core.get("keystones"):
+        lines.append("[키스톤] " + ", ".join(k["name_ko"] for k in core["keystones"]))
+    direct = context.get("direct") or {}
+    lines.append(f"[이번 패치 — 스킬 자체] {direct.get('badge') or '변동 없음'}")
+    for evidence in direct.get("evidence") or []:
+        lines.append(f"  · {evidence}")
+    indirect = context.get("indirect") or {}
+    lines.append(f"[이번 패치 — 간접] {indirect.get('label') or '자료 없음'}")
+    for hit in (indirect.get("hits") or [])[:8]:
+        lines.append(f"  · {hit['kind_label']} {hit['name_ko']} — {hit['badge']}")
+        for evidence in (hit.get("evidence") or [])[:2]:
+            lines.append(f"      근거: {evidence}")
+    lines.append("[5단계 뼈대]")
+    for stage in context.get("stages") or []:
+        lines.append(f"  · {stage['label']} ({stage['level_range']}): {stage['goal']} / 링크 {stage['link']}")
+        for note in stage.get("notes") or []:
+            lines.append(f"      - {note}")
+    lines += [
+        "",
+        "위 자료로 다음 6개 절을 쓴다.",
+        "## 1. 핵심 5줄 요약",
+        "## 2. 이번 패치에서 이 스타터는 (직접 변경 + 간접 변경을 근거와 함께)",
+        "## 3. 액트 1~3 / 액트 4~10 / 초반 맵 / 미드게임 / 하이엔드 5단계",
+        "   각 단계: 목표 · 링크 · 장비 · 전환 타이밍(레벨·장비 조건) · 체크리스트",
+        "## 4. 액트별 젬 입수처",
+        "## 5. 초보 함정 경고",
+        "## 6. 처음 나오는 용어 (용어 | 쉬운 뜻) 8~15개",
+        "자료에 없는 것은 '확인 필요'라고 적는다.",
+    ]
+    return "\n".join(lines)
+
+
+def generate_wizard(context: dict, *, api_key: str | None = None,
+                    model: str | None = None) -> Generation:
+    """위자드 Step 3 의 AI 가이드. 검증 컨텍스트를 프롬프트에 그대로 넣는다."""
+    cfg = load_config()
+    key = _clean_key(api_key) if api_key is not None else cfg["api_key"]
+    if not key:
+        raise AIAuthError("Gemini API 키가 설정되어 있지 않습니다. 설정에서 키를 저장해 주세요.")
+    chosen = model or cfg["model"]
+    if chosen not in MODEL_CHOICES:
+        raise AIError("지원하지 않는 모델입니다.")
+    prompt = wizard_prompt(context)
+    skill = context.get("skill") or {}
+    attempts = [chosen] + [m for m in FALLBACK_MODELS if m != chosen]
+    last: AIError | None = None
+    for attempt_index, model_name in enumerate(attempts):
+        try:
+            content = _call_model(model_name, key, prompt, WIZARD_SYSTEM_PROMPT)
+            return Generation(
+                content=content, model=model_name,
+                created_at=datetime.now().isoformat(timespec="seconds"),
+                build_id=f"wizard:{skill.get('name', '')}", season="",
+                build_name=f"{skill.get('name_ko', '')} 위자드 가이드",
+                warning=(f"{chosen} 대신 {model_name} 로 생성했습니다." if model_name != chosen else ""),
+            )
+        except AIAuthError:
+            raise
+        except AIError as exc:
+            last = exc
+            if exc.status in (404, 429, 503) and attempt_index < len(attempts) - 1:
+                continue
+            raise
+    raise last or AIError("가이드를 생성하지 못했습니다.", status=502)
+
+
+# ---------------------------------------------------------------------------
 # 내보내기
 # ---------------------------------------------------------------------------
 
