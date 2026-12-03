@@ -1,3 +1,11 @@
+# 검증 기록 — v3.0.0 (2026-12-03)
+
+> **최신 기록(v3.0.0)**: `v3.0.0-korean-verification.json` — 실제 3.30.0 패치노트로
+> Step 1/2/3 화면을 띄워 확인했다. 보이는 UI 텍스트 기준 영어 0건
+> (Step 3 는 제품명 `Google Docs`·`pobb.in`·`poe.ninja`·제작자 이름만), 브라우저 콘솔 오류 0건.
+> 합성 패치노트(tests/fixtures)를 「붙여넣기」로 넣어 정의의 화염 **간접 혼합 판정**(성운 너프 + 코어 버프)까지 확인.
+> 캡처 11장은 `downloads/poe-patch-starter-checker-v3.0.0-검증/`. 전체 pytest 354개 통과.
+
 # 검증 기록 — v1.1.0 (2026-11-27)
 
 > **최신 기록(v2.0.0, 2026-12-01)**: `v2.0.0-korean-verification.txt`·`.json` —
