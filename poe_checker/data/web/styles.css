@@ -2612,3 +2612,151 @@ textarea { resize: vertical; min-height: 64px; font-family: var(--mono); font-si
   width: 100%; background: var(--bg-1); border: 1px solid var(--line);
   border-radius: 8px; color: var(--text); padding: 7px 10px; font-size: 11.5px;
 }
+
+/* ==========================================================================
+   v2.2.0 — 초보 UX: 함정 경고 배지 · 안내 배너 · 액트 체크리스트 · 용어 툴팁
+   ========================================================================== */
+
+/* --- 초보 함정 경고 배지 --- */
+.rec-badges, .row-badges {
+  display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px;
+}
+.b-badge {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 8px;
+  border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: -0.01em;
+  border: 1px solid var(--line-strong); color: var(--text-soft); cursor: help;
+}
+.b-badge.good { background: var(--green-bg); border-color: rgba(126, 196, 138, 0.4); color: var(--green); }
+.b-badge.warn { background: var(--red-bg); border-color: rgba(224, 119, 95, 0.42); color: var(--red); }
+.b-badge.info { background: var(--yellow-bg); border-color: rgba(224, 179, 76, 0.4); color: var(--yellow); }
+.row-badges { margin-top: 3px; }
+.row-badges .b-badge { height: 15px; font-size: 8.5px; padding: 0 6px; }
+.ac-line + .rec-badges { margin-top: 7px; }
+
+/* --- 첫 화면 3단계 안내 배너 --- */
+.onboard-banner {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 14px; padding: 12px 16px;
+  background: linear-gradient(120deg, rgba(200, 170, 110, 0.12), rgba(200, 170, 110, 0.04));
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+}
+.onboard-banner[hidden] { display: none; }
+.ob-steps { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; flex: 1; }
+.ob-step { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-soft); }
+.ob-step em {
+  width: 20px; height: 20px; border-radius: 50%; flex: 0 0 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold); color: #191410; font-style: normal; font-weight: 800; font-size: 11px;
+}
+.ob-step b { color: var(--gold-bright); }
+.ob-step + .ob-step::before { content: "→"; margin-right: 12px; color: var(--muted-2); }
+.ob-close {
+  display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px;
+  border-radius: 8px; border: 1px solid var(--line); background: transparent;
+  color: var(--muted); font-size: 11px;
+}
+.ob-close:hover { color: var(--text); border-color: var(--line-strong); }
+
+/* --- 핵심 5줄 요약 --- */
+.qs-box {
+  margin-top: 12px; padding: 11px 14px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
+}
+.qs-title {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.03em; color: var(--gold-bright);
+}
+.qs-lines { margin: 7px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; }
+.qs-lines li { font-size: 12px; line-height: 1.6; color: var(--text-soft); }
+.qs-lines li b { color: var(--gold-dim); font-weight: 700; margin-right: 7px; }
+.qs-lines li span { color: var(--text); }
+
+/* --- 용어 툴팁 --- */
+.term-tip {
+  border-bottom: 1px dashed rgba(200, 170, 110, 0.5);
+  cursor: help; text-decoration: none;
+}
+.term-tip:hover, .term-tip:focus { color: var(--gold-bright); }
+.term-strip {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 10px;
+}
+.term-chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 21px; padding: 0 9px;
+  border-radius: 999px; border: 1px dashed var(--line-strong);
+  font-size: 10.5px; color: var(--text-soft); background: rgba(200, 170, 110, 0.05);
+}
+.term-chip svg { color: var(--gold-dim); }
+
+/* --- 액트 실전 체크리스트 --- */
+.act-check {
+  margin: 0 0 14px; padding: 12px 14px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
+}
+.ac-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ac-progress { display: flex; align-items: center; gap: 8px; min-width: 210px; }
+.ac-progress .cs-bar {
+  flex: 1; height: 7px; border-radius: 99px; overflow: hidden;
+  background: var(--bg-4); border: 1px solid var(--line-soft);
+}
+.ac-progress .cs-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright)); }
+.ac-progress span { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.ac-progress span b { color: var(--gold-bright); }
+.ac-combo {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 9px 0 2px; font-size: 11px; color: var(--text-soft);
+}
+.ac-combo > b { color: var(--gold-dim); font-size: 10.5px; }
+.ac-combo-chip {
+  display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px;
+  border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--bg-3); font-size: 10.5px; cursor: help;
+}
+.ac-combo-chip em { font-style: normal; color: var(--muted); }
+.ac-combo-chip .socket { width: 9px; height: 9px; }
+.ac-combo-chip b { color: var(--gold-bright); font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; }
+.ac-acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+.ac-act {
+  border: 1px solid var(--line-soft); border-radius: 9px; background: var(--bg-1);
+  padding: 0 10px;
+}
+.ac-act summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 0; cursor: pointer; list-style: none;
+}
+.ac-act summary::-webkit-details-marker { display: none; }
+.ac-act .ac-name { font-size: 11.5px; font-weight: 700; color: var(--gold-bright); }
+.ac-act .ac-name::before { content: "▸ "; color: var(--muted-2); }
+.ac-act[open] .ac-name::before { content: "▾ "; }
+.ac-act .ac-count { font-size: 10px; color: var(--muted); font-family: var(--mono); }
+.ac-items { padding: 2px 0 9px; display: flex; flex-direction: column; gap: 2px; }
+.ac-item { padding: 3px 0; }
+.ac-item.warn span { color: var(--red); }
+.ac-item.vendor span { color: var(--text); }
+
+/* --- 인쇄 / PDF 저장 --- */
+@media print {
+  :root { --text: #1d1a15; --text-soft: #3d3830; --muted: #6b6357; --muted-2: #8a8174; --gold-bright: #7a5d1e; --gold-dim: #6b5a35; --gold: #7a5d1e; }
+  body { background: #fff !important; color: #1d1a15; overflow: visible; }
+  body::after { content: none; }
+  .app { display: block; }
+  .topbar, .ticker, .sidenav, .toasts, #modal-root, .progress-line,
+  .guide-pane, .guide-hero-actions, .pane-tools, .ob-close, .term-strip, .stage-tabs, .build-stages { display: none !important; }
+  .layout, .content, .view, .view[data-view="guide"], .split-view .split { display: block !important; height: auto !important; overflow: visible !important; }
+  .guide-main { border: 0; box-shadow: none; background: #fff; padding: 0; }
+  .guide-hero { background: #fff; border: 0; padding: 0 0 8px; }
+  .guide-title { color: #000; font-size: 19px; }
+  .guide-sub, .rec-fit, .hint, .note-block, .set-block, .meta-box, .slot, .qs-box, .act-check { color: #1d1a15; background: #fff !important; border-color: #d8d2c4 !important; }
+  .qs-box, .act-check { border: 1px solid #d8d2c4; }
+  .qs-lines li b, .section-title { color: #7a5d1e; }
+  .qs-lines li span, .s-name, .s-base, .s-mods li, .set-head, .link-gems, .ac-items span { color: #1d1a15 !important; }
+  .patch-banner, .guide-high-banner, .guide-plan, .rec-badges, .ceil-surface { break-inside: avoid; }
+  /* 다크 배경을 지우고 가독성 있는 라이트 인쇄물로 바꾼다(소켓 색깔은 유지). */
+  .guide-main, .guide-main * { background-color: transparent !important; background-image: none !important; color: #1d1a15 !important; }
+  .guide-main .socket.red { background: radial-gradient(circle at 35% 30%, #ff8d7c, #9e2f25) !important; }
+  .guide-main .socket.green { background: radial-gradient(circle at 35% 30%, #9be08a, #2c6c33) !important; }
+  .guide-main .socket.blue { background: radial-gradient(circle at 35% 30%, #8fc1ff, #244a86) !important; }
+  .guide-main .socket.white { background: radial-gradient(circle at 35% 30%, #f4efe4, #8d8578) !important; }
+  .gem, .tag, .pill, .b-badge, .trade-badge { background: #f4f1e8 !important; color: #1d1a15 !important; border-color: #cfc7b4 !important; }
+  a { color: #7a5d1e; }
+  .printing-guide .view:not([data-view="guide"]) { display: none !important; }
+}

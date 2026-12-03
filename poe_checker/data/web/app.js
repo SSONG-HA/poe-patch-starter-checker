@@ -35,6 +35,7 @@
   ];
 
   const PRESETS = [
+    { key: 'beginner', label: '초보 추천' },
     { key: 'ceiling', label: '고점·전환' },
     { key: 'allrounder', label: '올라운더' },
     { key: 'mapping', label: '맵핑' },
@@ -542,6 +543,7 @@
     if (columns) columns.hidden = archived;
     const panel = $('#archive-panel');
     if (panel) panel.hidden = !archived;
+    renderOnboard();
     renderKpi();
     if (archived) {
       renderArchive();
@@ -604,6 +606,7 @@
         <span class="ac-kind">${esc(kind)}</span>
       </div>
       <div class="ac-line">${esc([cls, main, row.level ? `${row.level}레벨` : ''].filter(Boolean).join(' · '))}</div>
+      ${badgeHtml(row.badges)}
       ${row.origin ? `<div class="ac-src">${esc(row.origin)}</div>` : ''}
       <div class="ac-note">${esc(row.note || '')}</div>
       <div class="ac-actions">
@@ -649,6 +652,228 @@
     const tags = (fit.tags || []).slice(0, 2).join(' · ');
     const patch = entry.buffs || entry.nerfs ? `패치 상향 ${entry.buffs} · 너프 ${entry.nerfs}` : '패치 영향 없음';
     return `${bits.join(' · ')} · ${patch}${tags ? ` · ${tags}` : ''}`;
+  }
+
+  // ---------------------------------------------------------- 초보 UX(v2.2.0)
+  // 함정 경고 배지 — 서버(badges.py)가 계산한 것을 카드 겉면에 붙인다.
+  function badgeHtml(badges) {
+    const rows = badges || [];
+    if (!rows.length) return '';
+    return `<div class="rec-badges">${rows
+      .map((b) => `<span class="b-badge ${b.tone || 'info'}" title="${esc(b.tip || '')}">${esc(b.label)}</span>`)
+      .join('')}</div>`;
+  }
+
+  // 용어 마우스 오버 툴팁 — 초보가 헷갈리는 핵심 스탯 이름에 점선 밑줄 + 설명을 붙인다.
+  const TERMS = {
+    'EHP': '유효 체력(EHP) — 피해를 막는 방어력까지 계산해 「실제로 버티는 총량」. 숫자가 클수록 한 방에 죽기 어렵다.',
+    '유효 체력': '유효 체력(EHP) — 피해를 막는 방어력까지 계산해 「실제로 버티는 총량」. 숫자가 클수록 한 방에 죽기 어렵다.',
+    '유효 생명력': '유효 생명력(EHP) — 피해를 막는 방어력까지 계산해 「실제로 버티는 총량」. 숫자가 클수록 한 방에 죽기 어렵다.',
+    'DPS': '초당 피해(DPS) — 1초 동안 내는 피해량. 보스 잡는 속도를 보려면 단일 대상 DPS를 본다.',
+    '도트 DPS': '지속 피해 DPS — 중독·점화·감전처럼 「시간이 지나며 쌓이는 피해」의 초당량.',
+    '방어도': '방어도(Armour) — 맞는 피해를 깎아 주는 수치. 큰 일격(한 방에 크게 맞는 공격)에는 효과가 줄어든다.',
+    '회피': '회피(Evasion) — 공격을 아예 안 맞을 확률. 운이 나쁘면 연속으로 맞을 수 있어 생명력도 함께 채운다.',
+    '에너지 보호막': '에너지 보호막(ES) — 생명력 위에 얹는 보호막. 카오스 피해만은 그대로 통과한다.',
+    '주문 피해 억제': '주문 피해 억제(Spell Suppression) — 적 주문 피해를 절반 수준으로 깎아 맞는 능력. 회피와 세트로 보는 방어 수치다.',
+    '점유': '점유(Reservation) — 오라·전령을 켜 두는 데 쓰는 생명력/마나 비율. 점유를 다 쓰면 그 자원으로 다른 스킬을 못 쓴다.',
+    '막기': '막기(Block) — 공격·주문을 방패로 막아 피해를 크게 줄이는 확률.',
+  };
+
+  function termTip(label) {
+    const tip = TERMS[label];
+    return tip
+      ? `<span class="term-tip" tabindex="0" title="${esc(tip)}">${esc(label)}</span>`
+      : esc(label);
+  }
+
+  // 첫 화면 3단계 안내 배너 — 닫으면 localStorage 에 기억되어 다시 뜨지 않는다.
+  const ONBOARD_STORE = 'pobStarterChecker.onboardDismissed';
+
+  function onboardDismissed() {
+    try {
+      return localStorage.getItem(ONBOARD_STORE) === '1';
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function renderOnboard() {
+    const host = $('#onboard-banner');
+    if (!host) return;
+    host.hidden = onboardDismissed();
+    host.innerHTML = `
+      <div class="ob-steps">
+        <div class="ob-step"><em>1</em><span><b>게임·시즌 선택</b> — 위에서 PoE1/PoE2 와 시즌을 고른다</span></div>
+        <div class="ob-step"><em>2</em><span><b>추천 스타터 클릭</b> — 「초보 추천」 필터에서 카드를 누른다</span></div>
+        <div class="ob-step"><em>3</em><span><b>가이드 탭에서 액트 따라하기</b> — 액트 체크리스트를 한 줄씩 지운다</span></div>
+      </div>
+      <button class="ob-close" data-action="dismiss-onboard" title="이 안내를 다시 보지 않기">${icon('i-close', 14)} 닫기</button>`;
+  }
+
+  // 액트(캠페인) 구간 실전 체크리스트 — localStorage 저장 + 진행률 표시.
+  const ACT_STORE = 'pobStarterChecker.actChecklist';
+
+  const ACT_LIST = [
+    { no: 1, title: '액트 1', items: [
+      { text: '네사에서 주력 젬·서포트 젬 구매 (퀘스트 보상 젬 포함)', vendor: '네사' },
+      { text: '생명력 위주 장비로 갈아입기 — 방어력 수치는 아직 부담 없이', warn: false },
+      { text: '이동속도 10% 이상 장화 확보', warn: false },
+    ]},
+    { no: 2, title: '액트 2', items: [
+      { text: '이이나에서 서포트 젬 보충 — 주력기와 맞는 서포트 위주', vendor: '이이나' },
+      { text: '화염·번개 저항 장비 착 시작 — 저항이 0%면 맵에서 갑자기 죽는다', warn: true },
+      { text: '주력 링크를 3링크로 맞추기', warn: false },
+    ]},
+    { no: 3, title: '액트 3', items: [
+      { text: '클라리사·시조사에서 주력 젬 상위 레벨 구매', vendor: '클라리사 · 시조사' },
+      { text: '저항 3종 30% 이상 유지 — 액트 5 부터 −30% 패널티가 온다', warn: true },
+      { text: '생명력 2,500 목표 — 트리에서 생명력 노드 우선', warn: false },
+    ]},
+    { no: 4, title: '액트 4', items: [
+      { text: '4링크 전환 — 서포트 젬 하나를 더 얹는다', warn: false },
+      { text: '저항 보강 — 냉기 저항까지 챙기기', warn: false },
+    ]},
+    { no: 5, title: '액트 5', items: [
+      { text: '클리어 직후 저항 −30% 패널티 — 장비에서 저항을 다시 75%까지 채우기', warn: true },
+      { text: '생명력 3,500 목표', warn: false },
+    ]},
+    { no: 6, title: '액트 6', items: [
+      { text: '릴리 로스 상점 확인 — 놓친 주력·서포트 젬을 여기서 한 번에 구매', vendor: '릴리 로스' },
+      { text: '저항 재점검 — −30% 패널티 상태에서 75% 유지', warn: true },
+    ]},
+    { no: 7, title: '액트 7', items: [
+      { text: '생명력 4,000 목표 — 부족하면 트리·장비에서 생명력 보강', warn: false },
+      { text: '이동기 업그레이드 — 이동 속도가 파밍 속도다', warn: false },
+    ]},
+    { no: 8, title: '액트 8', items: [
+      { text: '저항 75% 재점검 — 빠진 부위 하나씩 교체', warn: false },
+      { text: '플라스크 세팅 — 저항 플라스크·생명력 플라스크 확보', warn: false },
+    ]},
+    { no: 9, title: '액트 9', items: [
+      { text: '생명력 5,000 목표', warn: false },
+      { text: '주력 젬 레벨 19+ 확인 — 상인·보상으로 교체', warn: false },
+    ]},
+    { no: 10, title: '액트 10', items: [
+      { text: '클리어 직후 저항 −60% 패널티 — 최종 저항 75% 재달성', warn: true },
+      { text: '판테온 설정 — 주신·소신 하나씩', warn: false },
+      { text: '릴리 로스에서 최종 젬 세트 구매', vendor: '릴리 로스' },
+    ]},
+  ];
+
+  function actChecks(buildId) {
+    try {
+      return JSON.parse(localStorage.getItem(ACT_STORE) || '{}')[buildId] || {};
+    } catch (err) {
+      return {};
+    }
+  }
+
+  function actSaveCheck(buildId, key, on) {
+    let all = {};
+    try {
+      all = JSON.parse(localStorage.getItem(ACT_STORE) || '{}');
+    } catch (err) {
+      all = {};
+    }
+    const row = all[buildId] || {};
+    if (on) row[key] = 1;
+    else delete row[key];
+    all[buildId] = row;
+    try {
+      localStorage.setItem(ACT_STORE, JSON.stringify(all));
+    } catch (err) { /* 저장 실패는 무시(체크 상태만 남지 않는다) */ }
+    return row;
+  }
+
+  function actProgress(buildId) {
+    const total = ACT_LIST.reduce((sum, act) => sum + act.items.length, 0);
+    let done = 0;
+    const saved = actChecks(buildId);
+    done = Object.keys(saved).length;
+    return { total, done: Math.min(done, total), pct: total ? Math.round((Math.min(done, total) / total) * 100) : 0 };
+  }
+
+  // 주력 링크의 젬 색깔 → 필요 홈(소켓) 색깔 조합 (예: R-R-G)
+  const COLOR_LETTER = { red: 'R', green: 'G', blue: 'B', white: 'W' };
+  const COLOR_KO = { red: '빨강', green: '초록', blue: '파랑', white: '특성 없음' };
+
+  function socketCombos(g) {
+    const sets = (g.skill_sets || []).length
+      ? [(g.skill_sets || []).find((s) => s.active) || (g.skill_sets || [])[0]]
+      : [];
+    const out = [];
+    for (const set of sets) {
+      for (const link of (set.links || []).slice(0, 3)) {
+        const gems = (link.gems || []).slice(0, 5);
+        if (gems.length < 3) continue;
+        const letters = gems.map((gem) => COLOR_LETTER[gem.color] || 'W');
+        const label = letters.join('-');
+        const names = gems.map((gem) => gem.korean || gem.name).join(' · ');
+        out.push({
+          link: link.main ? '메인' : '보조',
+          label,
+          count: letters.length,
+          names,
+          colors: gems.map((gem) => gem.color || 'white'),
+        });
+      }
+    }
+    return out;
+  }
+
+  function actChecklistHtml(g) {
+    const buildId = g.build_id || g.name || '';
+    const prog = actProgress(buildId);
+    const combos = socketCombos(g);
+    const comboHtml = combos.length
+      ? `<div class="ac-combo"><b>장비 홈 색깔 미리보기</b>${combos
+          .map((c) => `<span class="ac-combo-chip" title="${esc(c.names)} — 이 색깔 홈이 나올 때까지 장비를 바꿔 끼운다">
+            <em>${esc(c.link)} ${c.count}링크</em>
+            ${c.colors.map((color) => `<i class="socket ${color}"></i>`).join('')}
+            <b>${esc(c.label)}</b>
+          </span>`)
+          .join('')}</div>`
+      : '';
+    const acts = ACT_LIST.map((act) => {
+      const done = act.items.filter((_, i) => actChecks(buildId)[`a${act.no}c${i}`]).length;
+      return `<details class="ac-act" ${act.no === 1 ? 'open' : ''}>
+        <summary><span class="ac-name">${esc(act.title)}</span><span class="ac-count">${done}/${act.items.length}</span></summary>
+        <div class="ac-items">${act.items
+          .map(
+            (item, i) => {
+              const key = `a${act.no}c${i}`;
+              const on = !!actChecks(buildId)[key];
+              return `<label class="ct-check ac-item ${on ? 'on' : ''} ${item.warn ? 'warn' : ''} ${item.vendor ? 'vendor' : ''}">
+                <input type="checkbox" data-action="act-check" data-build="${esc(buildId)}" data-key="${key}" ${on ? 'checked' : ''}>
+                <span>${item.warn ? '⚠ ' : ''}${esc(item.text)}</span>
+              </label>`;
+            }
+          )
+          .join('')}</div>
+      </details>`;
+    }).join('');
+    return `<div class="act-check">
+      <div class="ac-head">
+        <div class="section-title">액트 실전 체크리스트 <span class="muted" style="font-size:10px;letter-spacing:0">액트 1~10 — 누르면 저장됩니다</span></div>
+        <div class="ac-progress" title="액트 체크리스트 ${prog.done}/${prog.total}">
+          <div class="cs-bar"><i style="width:${prog.pct}%"></i></div>
+          <span>캠페인 진행 <b>${prog.pct}%</b> · ${prog.done}/${prog.total}</span>
+        </div>
+      </div>
+      ${comboHtml}
+      <div class="ac-acts">${acts}</div>
+    </div>`;
+  }
+
+  function refreshActProgress() {
+    const host = $('#guide-main .act-check .ac-progress');
+    if (!host) return;
+    const g = S.guide.data;
+    if (!g) return;
+    const prog = actProgress(g.build_id || g.name || '');
+    host.title = `액트 체크리스트 ${prog.done}/${prog.total}`;
+    host.innerHTML = `<div class="cs-bar"><i style="width:${prog.pct}%"></i></div>
+      <span>캠페인 진행 <b>${prog.pct}%</b> · ${prog.done}/${prog.total}</span>`;
   }
 
   // ------------------------------------------------------- 고점·전환 상세
@@ -808,7 +1033,7 @@
       ? `<table class="ct-cmp stats">
           <thead><tr><th>항목${cmp.stats_source === 'pob' ? ' · PoB 계산' : ''}</th><th>스타터 PoB</th><th>고점 PoB</th><th>배수</th></tr></thead>
           <tbody>${(cmp.stats || []).map((row) => `<tr>
-            <td>${esc(row.label)}</td>
+            <td>${termTip(row.label)}</td>
             <td class="num">${fmtNum(row.starter)}</td>
             <td class="num gold">${fmtNum(row.ceiling)}</td>
             <td class="num">${row.ratio ? `×${row.ratio >= 100 ? Math.round(row.ratio) : Number(row.ratio).toFixed(2)}` : '–'}</td>
@@ -1035,6 +1260,13 @@
       rows.sort((a, b) => (b.fit.ease - a.fit.ease) || (b.fit.budget - a.fit.budget) || (b.scores.allrounder - a.scores.allrounder));
       return rows.map((e) => ({ entry: e, score: e.fit.ease, max: 5 }));
     }
+    if (S.preset === 'beginner') {
+      // 초보 추천(v2.2.0): 쉬움·튼튼·무자본 가중치 — 편한 조작을 가장 크게 본다.
+      const rows = (rec.entries || []).filter((e) => !e.error).slice();
+      const beginnerScore = (e) => e.fit.ease * 0.45 + e.fit.tankiness * 0.35 + e.fit.budget * 0.20;
+      rows.sort((a, b) => (beginnerScore(b) - beginnerScore(a)) || (b.scores.allrounder - a.scores.allrounder));
+      return rows.map((e) => ({ entry: e, score: beginnerScore(e), max: 5 }));
+    }
     const cat = (rec.categories && rec.categories[S.preset]) || { rows: [] };
     return (cat.rows || []).map((e) => ({ entry: e, score: e.scores[S.preset] || 0, max: 5 }));
   }
@@ -1059,11 +1291,13 @@
     }
     const preset = PRESETS.find((p) => p.key === S.preset) || PRESETS[0];
     sub.textContent =
-      S.preset === 'ease'
-        ? '손이 편한 순 (편의 → 저자본 → 올라운더)'
-        : S.preset === 'ceiling'
-          ? '새로 키우지 않고 상위 빌드로 전환 가능하거나 고점이 높은 스타터 우선'
-          : `${preset.label} 적합도 × 이번 패치 보정`;
+      S.preset === 'beginner'
+        ? '처음 시작하기 좋은 순 (편한 조작 → 튼튼 → 저자본)'
+        : S.preset === 'ease'
+          ? '손이 편한 순 (편의 → 저자본 → 올라운더)'
+          : S.preset === 'ceiling'
+            ? '새로 키우지 않고 상위 빌드로 전환 가능하거나 고점이 높은 스타터 우선'
+            : `${preset.label} 적합도 × 이번 패치 보정`;
     // 「고점·전환」은 스타터→고점 경로를 훑는 탭이라 한 화면에 더 많이 보여 준다(v1.6.1).
     const rows = presetRows().slice(0, S.preset === 'ceiling' ? 18 : 12);
     host.classList.toggle('ceil', S.preset === 'ceiling');
@@ -1109,6 +1343,7 @@
                 ${entry.kind ? `<span>${esc(entry.kind)}</span>` : ''}
                 ${entry.origin ? `<span>· ${esc(entry.origin)}</span>` : ''}
               </div>
+              ${badgeHtml(entry.badges)}
               ${flow}
               ${surface}
               <div class="rec-reason">${esc(S.preset === 'ease' ? easeReason(entry) : (entry.reasons[S.preset] || entry.reasons.allrounder || ''))}</div>
@@ -1340,7 +1575,7 @@
           <div class="section-title">PoB 수치</div>
           <div class="bars">${statBits
             .map(
-              ([k, val]) => `<div class="bar-row"><span>${k}</span>
+              ([k, val]) => `<div class="bar-row"><span>${termTip(k)}</span>
                 <div class="bar-track"><div class="bar-fill" style="width:${clamp(((Number(String(val).replace(/,/g, '')) || 0) / maxStat) * 100, 3, 100)}%"></div></div>
                 <span class="val">${val}</span></div>`
             )
@@ -1385,6 +1620,7 @@
           <div class="row-main">
             <div class="row-title">${esc(b.name)}${b.mine ? ' <span class="pill gold" style="height:17px;font-size:9px">내 빌드</span>' : ''}${b.archived ? ' <span class="pill" style="height:17px;font-size:9px">아카이브</span>' : ''}</div>
             <div class="row-sub">${esc([b.class_ko || b.class, b.level ? `${b.level}레벨` : '', b.kind].filter(Boolean).join(' · '))}${b.error ? ' · ⚠ 읽기 오류' : ''}</div>
+            ${(b.badges || []).length ? `<div class="row-badges">${(b.badges || []).map((bd) => `<span class="b-badge ${bd.tone || 'info'}" title="${esc(bd.tip || '')}">${esc(bd.label)}</span>`).join('')}</div>` : ''}
           </div>
           <div class="row-side">
             <div class="sc">${esc(b.tree || '')}</div>
@@ -1658,6 +1894,21 @@
         </details>`
       : '';
 
+    // 핵심 5줄 요약(v2.2.0) — PoB XML 만으로 만든 초보 요약.
+    const qs = g.quick_summary || [];
+    const quickSummaryHtml = qs.length
+      ? `<div class="qs-box">
+          <div class="qs-title">${icon('i-info', 14)} 핵심 5줄 요약</div>
+          <ol class="qs-lines">${qs
+            .map((row) => `<li><b>${esc(row.label)}</b><span>${esc(row.text)}</span></li>`)
+            .join('')}</ol>
+        </div>`
+      : '';
+    // 용어 툴팁 띠(v2.2.0) — 초보가 헷갈리는 스탯 이름에 마우스를 얹으면 설명이 나온다.
+    const termStripHtml = `<div class="term-strip">${['유효 체력', '방어도', '회피', '주문 피해 억제', '점유']
+      .map((label) => `<span class="term-chip">${termTip(label)}${icon('i-info', 11)}</span>`)
+      .join('')}<span class="muted" style="font-size:10px">용어에 마우스를 얹으면 설명이 나옵니다</span></div>`;
+
     host.innerHTML = `
       <div class="guide-hero">
         ${highBanner}
@@ -1677,8 +1928,11 @@
           <button class="btn primary" data-action="copy-code" data-id="${esc(g.build_id)}">${icon('i-copy')} PoB 코드 복사</button>
           <button class="btn ai" data-action="ai-guide" data-id="${esc(g.build_id)}">${icon('i-spark')} AI 가이드 문서 생성</button>
           <button class="btn" data-action="open-browser" data-id="${esc(g.build_id)}">${icon('i-external')} 브라우저로 크게 보기</button>
+          <button class="btn" data-action="print-guide" title="인쇄 창에서 「PDF로 저장」을 고르면 파일이 남는다">${icon('i-save')} 인쇄 / PDF 저장</button>
           ${g.source ? `<button class="btn ghost" data-action="open-source" data-url="${esc(g.source)}">pobb.in 열기 ${icon('i-external', 13)}</button>` : ''}
         </div>
+        ${quickSummaryHtml}
+        ${termStripHtml}
         ${fitHtml}
         ${planHtml}
       </div>
@@ -1686,6 +1940,7 @@
         ${patchHtml}
         ${buildStageStrip}
         ${stageTabs}
+        ${actChecklistHtml(g)}
         ${linksHtml || '<div class="hint">스킬 세트가 없습니다.</div>'}
 
         <div class="section">
@@ -2850,6 +3105,38 @@
         S.preset = el.dataset.key;
         renderPresets();
         renderRecs();
+        return;
+      }
+      if (act === 'dismiss-onboard') {
+        e.preventDefault();
+        try {
+          localStorage.setItem(ONBOARD_STORE, '1');
+        } catch (err) { /* 저장 실패 시 다음 접속에서 다시 뜬다 */ }
+        const host = $('#onboard-banner');
+        if (host) host.hidden = true;
+        return;
+      }
+      if (act === 'act-check') {
+        e.stopPropagation();
+        const buildId = el.dataset.build;
+        const on = el.checked;
+        actSaveCheck(buildId, el.dataset.key, on);
+        const label = el.closest('.ac-item');
+        if (label) label.classList.toggle('on', on);
+        refreshActProgress();
+        return;
+      }
+      if (act === 'print-guide') {
+        e.preventDefault();
+        document.body.classList.add('printing-guide');
+        // 접힌 액트 체크리스트도 인쇄물에 모두 들어가게 펼친다.
+        const openedActs = $$('#guide-main .ac-act').filter((d) => !d.open);
+        openedActs.forEach((d) => { d.open = true; });
+        window.print();
+        setTimeout(() => {
+          openedActs.forEach((d) => { d.open = false; });
+          document.body.classList.remove('printing-guide');
+        }, 500);
         return;
       }
       if (act === 'toggle-ceil') {

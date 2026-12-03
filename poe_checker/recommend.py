@@ -15,6 +15,7 @@ import math
 from dataclasses import dataclass, field
 from functools import lru_cache
 
+from . import badges as badges_mod
 from . import ceiling as ceiling_data
 from . import ceiling_report, datafiles, pob
 
@@ -464,6 +465,10 @@ class Recommendation:
             "scores": {key: round(value, 2) for key, value in self.scores.items()},
             "reasons": {key: self.reason_for(key) for key in CATEGORY_ORDER},
             "surface": dict(self.surface),
+            # 초보 함정 경고 배지(v2.2.0) — 원버튼·쉬움 / 스왑 필요 / 필수 고유템 있음 등
+            "badges": badges_mod.badges_for(
+                ease=self.fit.ease, tankiness=self.fit.tankiness, plan=self.fit.plan
+            ),
         }
 
 

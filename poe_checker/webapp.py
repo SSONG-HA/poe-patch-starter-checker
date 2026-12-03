@@ -27,6 +27,7 @@ from . import (
     __version__,
     ai_guide,
     analysis,
+    badges as badges_mod,
     catalog,
     ceiling,
     ceiling_pob,
@@ -403,6 +404,79 @@ def _act_coverage(stage_rows: list[dict]) -> dict:
     }
 
 
+def _quick_summary(made: guide_mod.Guide) -> list[dict]:
+    """핵심 5줄 요약(v2.2.0) — API 키·Google 연동 없이 PoB XML 만으로 만든 초보 요약.
+
+    주력 스킬·링크 / 핵심 방어 기제 / 필수 고유템·스탯 / 전환 시점 / 한 줄 주의사항.
+    근거가 없는 줄은 지어내지 않고 「–」로 남긴다.
+    """
+    def _num(value) -> float:
+        try:
+            number = float(value or 0.0)
+        except (TypeError, ValueError):
+            return 0.0
+        return number if number == number and abs(number) != float("inf") else 0.0
+
+    # 1. 주력 스킬·링크 — 활성 스킬 세트의 메인 링크
+    skill_set = next((s for s in made.skill_sets if s.active), made.skill_sets[0] if made.skill_sets else None)
+    link = None
+    if skill_set is not None:
+        links = list(getattr(skill_set, "links", []) or [])
+        link = next((row for row in links if row.is_main), links[0] if links else None)
+    if link is not None and link.gems:
+        actives = [g for g in link.gems if not g.support]
+        main_names = ", ".join((g.korean or g.name) for g in actives[:2]) or "–"
+        skill_line = f"{main_names} — {len(link.gems)}링크"
+    else:
+        skill_line = "–"
+
+    # 2. 핵심 방어 기제 — 키스톤 + 수치 기준 방어 방식
+    bits = [k for k in made.keystones_ko if k]
+    keystone_text = ", ".join(bits[:3])
+    defence_line = f"키스톤 {keystone_text}" if bits else ""
+    armour = _num(made.stats.get("Armour"))
+    evasion = _num(made.stats.get("Evasion"))
+    es = _num(made.stats.get("EnergyShield"))
+    if not defence_line:
+        top = max(armour, es, evasion)
+        picked = {armour: "방어도", es: "에너지 보호막", evasion: "회피"}.get(top, "") if top else ""
+        defence_line = f"{picked} {_num(top):,.0f} 기반" if picked else ""
+    elif armour or es or evasion:
+        top = max((armour, es, evasion))
+        label = {armour: "방어도", es: "에너지 보호막", evasion: "회피"}.get(top, "")
+        if label:
+            defence_line += f" · {label} {_num(top):,.0f}"
+
+    # 3. 필수 고유템·스탯 — 활성 장비 세트의 고유 아이템
+    item_set = next((s for s in made.item_sets if s.active), made.item_sets[0] if made.item_sets else None)
+    uniques = []
+    for item in getattr(item_set, "items", []) or []:
+        if getattr(item, "kind", "") in ("unique", "relic"):
+            name = getattr(item, "name_ko", "") or getattr(item, "korean", "") or getattr(item, "name", "") or getattr(item, "title", "")
+            if name and name not in uniques:
+                uniques.append(name)
+    gear_line = ", ".join(uniques[:4]) if uniques else "필수 고유템 없음 — 일반 아이템으로도 시작 가능"
+
+    # 4. 전환 시점 — 고점 플랜의 전환 조건
+    plan = ceiling.plan_for(made.build_id)
+    plan_line = (plan.when if plan and plan.when else "") or (plan.target if plan else "") or "–"
+
+    # 5. 한 줄 주의사항 — 제작자 경고(한국어 문장), 없으면 패치 조언 한 줄
+    caution_line = ""
+    korean_warnings = [w for w in made.warnings if re.search(r"[가-힣]", w or "")]
+    if korean_warnings:
+        caution_line = korean_warnings[0]
+    elif made.patch is not None and getattr(made.patch, "advice", None):
+        caution_line = made.patch.advice[0]
+    return [
+        {"label": "주력 스킬·링크", "text": skill_line},
+        {"label": "핵심 방어 기제", "text": defence_line or "–"},
+        {"label": "필수 고유템·스탯", "text": gear_line},
+        {"label": "전환 시점", "text": plan_line},
+        {"label": "한 줄 주의사항", "text": caution_line or "–"},
+    ]
+
+
 def guide_payload(made: guide_mod.Guide) -> dict:
     data = made.to_dict()
     data["code"] = made.code
@@ -430,6 +504,7 @@ def guide_payload(made: guide_mod.Guide) -> dict:
     data["stages"] = _stage_groups(skill_sets)
     data["build_stages"] = _build_stages(skill_sets, item_sets, specs)
     data["stage_coverage"] = _act_coverage(data["build_stages"])
+    data["quick_summary"] = _quick_summary(made)
     data["stats"] = {
         "dps": _rounded(made.stats.get("FullDPS") or made.stats.get("CombinedDPS") or made.stats.get("TotalDPS", 0.0)),
         "dot_dps": _rounded(made.stats.get("TotalDotDPS", 0.0)),
@@ -641,6 +716,7 @@ class AppState:
                 row["note"] = entry.note
                 row["source"] = entry.source
                 row["has_code"] = bool(entry.code)
+                row["badges"] = badges_mod.badges_for_build(row["id"])
                 row["class_ko"] = korean.translate_name(target, row.get("class") or "")
                 row["main_ko"] = ", ".join(
                     korean.translate_name(target, name)
@@ -674,6 +750,8 @@ class AppState:
                 row["plan"] = plan.as_dict() if plan else {}
                 # 카드 겉면(v1.6.1): 코어템 거래소 배지·예상 자본·체크리스트 총수
                 row["surface"] = ceiling_report.surface(row["id"])
+                # 초보 함정 경고 배지(v2.2.0): 카드 겉면에 바로 보이는 표시
+                row["badges"] = badges_mod.badges_for_build(row["id"], plan=row.get("plan") or {})
                 high = ceiling_pob.info(row["id"])
                 row["ceiling"] = (
                     {
