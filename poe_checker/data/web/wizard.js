@@ -295,12 +295,12 @@
       .map((line) => `<div class="${cls}">${esc(line)}</div>`).join('');
   }
 
-  function rawDetails(evidence, ko, label = '영문 원문') {
+  function rawDetails(evidence, ko, label = '영문 원문', open = false) {
     const raw = (evidence || []).filter(Boolean)
       .map((line) => `<div class="wiz-raw-line">${esc(line)}</div>`).join('');
     if (!raw) return '';
     const koText = koLines(ko, 'wiz-raw-ko');
-    return `<details class="wiz-raw"><summary>${esc(label)}</summary>
+    return `<details class="wiz-raw"${open ? ' open' : ''}><summary>${esc(label)}</summary>
       <div class="wiz-raw-body">${koText}${raw}</div></details>`;
   }
 
@@ -316,7 +316,7 @@
     return `<div class="wiz-row">
       <div class="wiz-row-top">${badge(row.badge)}${scope}<span class="wiz-row-name">${esc(row.name_ko)}</span></div>
       ${changed}
-      ${rawDetails(row.evidence, null)}
+      ${rawDetails(row.evidence, null, '영문 원문', !ko)}
       ${go}
     </div>`;
   }
@@ -474,7 +474,7 @@
           <div class="d-patch-row">
             <div class="d-pr-top">${badge(c.badge)}<span class="d-pr-name">${esc(c.name_ko)}</span></div>
             ${koLines(c.summary_ko)}
-            ${rawDetails(c.evidence, c.evidence_ko)}
+            ${rawDetails(c.evidence, c.evidence_ko, '영문 원문', !(c.summary_ko || []).length)}
           </div>`).join('')}</div>`
       : `<div class="d-note">${icon('i-info', 14)} 이번 패치에 이 전직 노드 변경은 없습니다.</div>`;
 
@@ -690,8 +690,8 @@
       <div class="h-top">${badge(h.badge)}${core}<span class="h-kind">${esc(h.kind_label)}</span></div>
       <div class="h-name">${esc(title)}</div>
       ${sub ? `<div class="h-sub">${esc(sub)}</div>` : ''}
-      ${ko ? `<div class="wiz-ko">${ko}</div>` : '<div class="h-emph">문구만 변경 — 영문 원문 참고</div>'}
-      ${rawDetails((h.evidence || []).slice(0, 2), h.evidence_ko)}
+      ${ko ? `<div class="wiz-ko">${ko}</div>` : '<div class="h-emph">문구만 변경 — 아래 영문 원문 참고</div>'}
+      ${rawDetails((h.evidence || []).slice(0, 2), h.evidence_ko, '영문 원문', !ko)}
       <div class="h-basis">${esc(basis)}</div>
     </div>`;
   }

@@ -95,7 +95,8 @@ _TERMS: dict[str, str] = {
     "charge": "충전",
     "chance": "확률",
     "quality": "품질",
-    "efficiency": "효율",
+    "efficiency": "효율", "effect": "효과", "impale": "관통", "throwing": "투척",
+    "trap throwing speed": "함정 투척 속도", "mining speed": "지뢰 설치 속도",
     "ailment": "상태 이상",
     "ignite": "점화",
     "poison": "중독",
@@ -277,7 +278,8 @@ def _subject_phrase(text: str) -> str:
 # ---------------------------------------------------------------------------
 
 _NUM = r"[-+]?\d+(?:\.\d+)?"
-_PCT = rf"(?P<v>{_NUM})"
+_RANGE_NUM = r"[-+]?\d+(?:\.\d+)?(?:\s*[-–~]\s*\d+(?:\.\d+)?)?"
+_PCT = rf"(?P<v>{_RANGE_NUM})"
 _STAT = r"(?P<stat>[A-Za-z][A-Za-z' ,-]*?)"
 
 
@@ -459,6 +461,17 @@ def _clause(body: str) -> str:
     if direct:
         return direct
 
+    # `Supported Skills have 25% less Trap Throwing Speed`
+    m = re.match(rf"^(?P<subj>[A-Za-z ]+?) (?:have|has) {_PCT}\s*%\s+"
+                 rf"(?P<adj>increased|reduced|more|less) (?P<stat2>.+)$", text, re.I)
+    if m:
+        subj, stat = terms(m.group("subj")), terms(m.group("stat2"))
+        if stat:
+            word = {"increased": "증가", "reduced": "감소", "more": "증폭", "less": "감폭"}[
+                m.group("adj").lower()]
+            prefix = f"{subj} " if subj else ""
+            return f"{prefix}{stat} {m.group('v')}% {word}"
+
     # `Nearby Enemies deal 15% reduced Damage over Time`
     m = re.match(
         rf"^(?P<subj>[A-Za-z ]+?) (?P<verb2>deal|deals|take|takes) {_PCT}\s*%\s+"
@@ -563,15 +576,19 @@ def _sentence_ko(sentence: str) -> str:
     if not text:
         return ""
     removed = added = False
-    if re.match(r"^no longer\b", text, re.I):
+    if re.search(r"\bno longer\b", text, re.I):
         removed = True
-        text = re.sub(r"^no longer\s+", "", text, flags=re.I)
+        text = re.sub(r"\bno longer\s+(?:have |has |grant |grants |deal |deals )?", "", text,
+                      flags=re.I)
     elif re.match(r"^now also\b", text, re.I):
         added = True
         text = re.sub(r"^now also\s+", "", text, flags=re.I)
     text = re.sub(r"^(?:it |this |they |these )?(?:now\s+)?", "", text, flags=re.I)
     text = re.sub(r"^(?:grants?|deals?|has|have|gains?|fires?|causes?|triggers?)\s+", "",
                   text, flags=re.I)
+    # `Skills now grants ...` 처럼 주어+동사가 남은 꼬리 제거
+    text = re.sub(r"^[A-Za-z'’,. ]{0,40}?\s+now\s+(?:grants?|deals?|has|have|gains?)\s+"
+                  r"(?=\d|[-+]\d)", "", text, flags=re.I)
     parts: list[str] = []
     for piece in re.split(r";|, and (?=\d|\w+ )|\bwhile\b", text):
         ko = _clause(piece)
