@@ -159,11 +159,11 @@
     <div class="content" id="content">
       <!-- ======================= 위자드 1. 패치 확인 ======================= -->
       <section class="view active wizard-view" data-view="step1">
-        <div class="view-head">
+        <div class="w1-top">
           <div>
-            <div class="wiz-kicker">1단계</div>
-            <h2>패치노트 버프·너프 확인</h2>
-            <p class="sub">전직 · 주력 스킬 · 보조 젬·고유 장비로 나눠 봅니다. 패치노트에 없는 스킬도 전체 목록에서 「변동 없음」으로 확인할 수 있습니다.</p>
+            <div class="wiz-kicker">1단계 · 패치 확인</div>
+            <h2>어떤 전직·스킬로 시작할까?</h2>
+            <p class="sub">왼쪽에서 <b>전직</b>이나 <b>스킬</b>을 고르면 오른쪽에 「추천 스킬 / 추천 전직」이 패치 배지와 함께 나옵니다. 카드를 누르면 바로 2단계로 넘어갑니다.</p>
           </div>
           <div class="head-actions">
             <span class="pill" id="w1-source">패치노트 –</span>
@@ -173,26 +173,25 @@
         <div class="wiz-state" id="w1-state">
           <span class="spinner"></span><span>최신 패치노트를 읽고 있습니다…</span>
         </div>
-        <div class="wiz-summary" id="w1-summary" hidden></div>
-        <div class="wiz-groups" id="w1-groups" hidden></div>
-        <div class="panel wiz-skills-panel" id="w1-skills" hidden>
-          <div class="panel-head wiz-skills-head">
-            <div>
-              <h3>전체 액티브 스킬 <span class="mini" id="w1-skill-count"></span></h3>
-              <p class="sub">패치노트에 한 줄도 안 나온 스킬은 「변동 없음」으로 표시됩니다 — 안전하게 고를 수 있는 기존 스타터입니다.</p>
-            </div>
+        <div class="wiz-summary slim" id="w1-summary" hidden></div>
+        <div class="w1-split" id="w1-split" hidden>
+          <aside class="w1-master">
+            <div class="w1-seg" id="w1-mode"></div>
             <label class="search wiz-search">
               <svg><use href="#i-search"/></svg>
-              <input id="w1-search" type="text" placeholder="스킬 이름으로 찾기 (한글·영문)" autocomplete="off">
+              <input id="w1-search" type="text" placeholder="이름으로 찾기 (한글·영문)" autocomplete="off">
             </label>
-          </div>
-          <div class="wiz-filters">
+            <div class="chips tight" id="w1-flags"></div>
             <div class="chips tight" id="w1-cats"></div>
-            <div class="chips tight" id="w1-badges"></div>
-          </div>
-          <div class="wiz-skill-grid" id="w1-list"></div>
-          <div class="wiz-more"><button class="btn subtle" id="w1-more" type="button">더 보기</button></div>
+            <div class="w1-list" id="w1-list"></div>
+            <div class="wiz-more"><button class="btn subtle" id="w1-more" type="button">더 보기</button></div>
+          </aside>
+          <section class="w1-detail" id="w1-detail"></section>
         </div>
+        <details class="w1-groups-wrap" id="w1-groups-wrap" hidden>
+          <summary>패치노트 분류별 변경 내역 — 전직 · 주력 스킬 · 보조 젬·고유 장비</summary>
+          <div class="wiz-groups" id="w1-groups"></div>
+        </details>
       </section>
 
       <!-- ======================= 위자드 2. 스타일 ======================= -->

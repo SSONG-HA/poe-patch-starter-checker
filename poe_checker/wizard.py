@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from . import datafiles, deltas, korean, naming, patchnotes, skilldb
+from . import datafiles, deltas, korean, leveling, naming, patchnotes, pob, pricing, skilldb, stagepob, trade, treegraph
 
 # ---------------------------------------------------------------------------
 # 배지
@@ -377,6 +377,107 @@ def patch_label_ko(title: str) -> str:
     return text
 
 
+def _asc_badge(scan: PatchScan | None, ascendancy: str) -> tuple[str, int]:
+    """전직 노드 변경의 대표 배지 + 건수(없으면 빈 문자열)."""
+    if scan is None or not ascendancy:
+        return "", 0
+    rows = [c for c in scan.for_ascendancy(ascendancy) if c.scope != "mercenary"]
+    if not rows:
+        return "", 0
+    rank = {BADGE_NERF: 0, BADGE_REWORK: 1, BADGE_MIXED: 2, BADGE_BUFF: 3, BADGE_CHANGE: 4}
+    best = sorted(rows, key=lambda c: rank.get(c.badge, 9))[0]
+    return best.badge, len(rows)
+
+
+def _asc_rows(skill: skilldb.Skill, scan: PatchScan | None, game: str) -> list[dict]:
+    """스킬 카드의 추천 전직 — 시작 직업·패치 배지를 함께 붙인다(v3.1.0)."""
+    out: list[dict] = []
+    for pick in skill.ascendancies:
+        badge, changed = _asc_badge(scan, pick.name)
+        cls = treegraph.class_of(pick.name, game)
+        out.append({
+            "name": pick.name,
+            "name_ko": pick.name_ko,
+            "reason": pick.reason,
+            "basis": pick.basis,
+            "class": cls,
+            "class_ko": treegraph.class_label(cls, game),
+            "class_line": treegraph.ascendancy_class_label(pick.name, game),
+            "asc_badge": badge,
+            "asc_changed": changed,
+        })
+    return out
+
+
+def _is_beginner(skill: skilldb.Skill) -> bool:
+    """⭐ 입문 추천 — 원버튼·낮은 난이도·낮은 자본."""
+    style = skill.style
+    if skill.category in ("utility", "movement", "other"):
+        return False
+    if style.control != "원버튼":
+        return False
+    if style.difficulty != "쉬움":
+        return False
+    return style.cost in ("저자본", "중자본")
+
+
+# 전직 패널에 보여 줄 추천 스킬 수
+_ASC_SKILLS = 6
+
+
+def ascendancy_catalog(scan: PatchScan | None, game: str) -> list[dict]:
+    """전직 21종 — 시작 직업 · 패치 배지 · 추천 스킬 목록(양방향 연동의 반대쪽)."""
+    key_game = datafiles.normalize_game(game)
+    table = datafiles.ascendancies(key_game)
+    by_asc: dict[str, list[dict]] = {}
+    for skill in skilldb.all_skills(key_game):
+        badge = BADGE_UNCHANGED
+        if scan is not None:
+            change = scan.by_key().get(skill.key)
+            badge = change.badge if change else BADGE_UNCHANGED
+        for index, pick in enumerate(skill.ascendancies):
+            by_asc.setdefault(pick.name, []).append({
+                "name": skill.name,
+                "name_ko": skill.name_ko,
+                "category_label": skill.category_label,
+                "control": skill.style.control,
+                "cost": skill.style.cost,
+                "difficulty": skill.style.difficulty,
+                "verified": skill.has_verified_build,
+                "beginner": _is_beginner(skill),
+                "badge": badge,
+                "primary": index == 0,
+                "reason": pick.reason,
+            })
+
+    out: list[dict] = []
+    for cls, names in (table or {}).items():
+        for name in names or []:
+            rows = by_asc.get(name, [])
+            rows.sort(key=lambda r: (not r["verified"], not r["primary"],
+                                     0 if r["beginner"] else 1, r["name_ko"]))
+            badge, changed = _asc_badge(scan, name)
+            out.append({
+                "name": name,
+                "name_ko": korean.translate_name(key_game, name) or name,
+                "class": cls,
+                "class_ko": treegraph.class_label(cls, key_game),
+                "label": f"{treegraph.class_label(cls, key_game)} → {korean.translate_name(key_game, name) or name}",
+                "badge": badge or BADGE_UNCHANGED,
+                "changed": changed,
+                "skills": rows[:_ASC_SKILLS],
+                "skills_total": len(rows),
+                "verified_total": len([r for r in rows if r["verified"]]),
+            })
+    # 검증 스타터가 많은 전직을 위에 — 처음 열었을 때 바로 쓸모 있는 추천이 보이게.
+    classes = list((table or {}).keys())
+    out.sort(key=lambda row: (-row["verified_total"], -row["skills_total"],
+                              classes.index(row["class"]) if row["class"] in classes else 99,
+                              (table or {}).get(row["class"], []).index(row["name"])
+                              if row["name"] in (table or {}).get(row["class"], []) else 99))
+    return out
+
+
 def step1_payload(scan: PatchScan, game: str | None = None) -> dict:
     key_game = datafiles.normalize_game(game or scan.game)
     by_key = scan.by_key()
@@ -401,12 +502,16 @@ def step1_payload(scan: PatchScan, game: str | None = None) -> dict:
             "category": skill.category,
             "category_label": skill.category_label,
             "control": skill.style.control,
+            "cost": skill.style.cost,
+            "difficulty": skill.style.difficulty,
             "verified": skill.has_verified_build,
+            "beginner": _is_beginner(skill),
             "badge": badge,
             "direction": direction,
             "note": note,
             "summary_ko": list(change.summary_ko) if change else [],
             "evidence": evidence,
+            "ascendancies": _asc_rows(skill, scan, key_game),
         })
     groups = {
         "ascendancy": [c.to_dict() for c in scan.changes if c.kind == "ascendancy"],
@@ -427,6 +532,7 @@ def step1_payload(scan: PatchScan, game: str | None = None) -> dict:
         "groups": groups,
         "counts": scan.counts(),
         "skills": skills,
+        "ascendancies": ascendancy_catalog(scan, key_game),
         "skill_stats": skilldb.stats(key_game),
         "unchanged_count": unchanged,
     }
@@ -514,19 +620,78 @@ def indirect_check(scan: PatchScan, skill: skilldb.Skill) -> dict:
     }
 
 
+def core_preview(skill: skilldb.Skill, game: str, *, refresh_price: bool = False) -> dict:
+    """코어템 미리보기 + 예상 비용 (v3.1.0 Step 2).
+
+    · 코어 고유 장비·주요 보조 젬·키스톤을 한 번에 보여 준다.
+    · 가격은 poe.ninja 에서 실제로 읽고, 못 읽으면 「시세 미조회(거래소 확인 필요)」.
+      숫자를 지어내지 않는다.
+    """
+    key_game = datafiles.normalize_game(game)
+    uniques = [d for d in skill.dependencies if d.kind == "unique"]
+    core = [d for d in uniques if d.core]
+    others = [d for d in uniques if not d.core]
+    picked = core or others[:4]
+    supports = [d for d in skill.dependencies
+                if d.kind == "support" and d.basis != "일반 추천"]
+    keystones = [d for d in skill.dependencies if d.kind == "keystone"]
+
+    league = trade.league(key_game)
+    cost = pricing.estimate([d.name for d in picked], key_game, refresh=refresh_price)
+    price_by = {row["name"]: row for row in cost.get("items") or []}
+
+    def item(dep: skilldb.Dependency, is_core: bool) -> dict:
+        price = price_by.get(dep.name) or {}
+        ko = dep.name_ko or dep.name
+        return {
+            "name": dep.name,
+            "name_ko": ko,
+            "core": is_core,
+            "count": dep.count,
+            "total": dep.total,
+            "verified": f"{dep.count}/{dep.total}" if dep.total else "",
+            "basis": dep.basis,
+            "price_label": price.get("label") or "시세 미조회",
+            "chaos": price.get("chaos"),
+            "divine": price.get("divine"),
+            "known": bool(price.get("known")),
+            "search_url": trade.search_url(league, ko),
+        }
+
+    band = {"저자본": "초반 스타터 기준(저자본)",
+            "중자본": "중자본 기준",
+            "고자본": "하이엔드 기준(고자본)"}.get(skill.style.cost, "")
+    return {
+        "uniques": [item(dep, True) for dep in core] + [item(dep, False) for dep in others[:6]],
+        "core_count": len(core),
+        "supports": [{"name": d.name, "name_ko": d.name_ko, "badge":
+                      leveling.VARIANT_BADGE if leveling.is_variant(d.name) else ""}
+                     for d in supports[:6]],
+        "keystones": [{"name": d.name, "name_ko": d.name_ko} for d in keystones],
+        "cost": cost,
+        "band": band,
+        "has_verified_build": skill.has_verified_build,
+        "league": {"id": league.league_id, "label": league.label},
+    }
+
+
 def step2_payload(scan: PatchScan | None, game: str, name: str) -> dict:
     skill = skilldb.get_skill(game, name)
     if skill is None:
         raise KeyError(name)
     change = scan.by_key().get(skill.key) if scan else None
+    ascendancies = _asc_rows(skill, scan, datafiles.normalize_game(game))
     payload = {
         "skill": skill.to_dict(),
+        "ascendancies": ascendancies,
         "direct": {
             "badge": change.badge if change else BADGE_UNCHANGED,
             "direction": change.direction if change else "unchanged",
+            "summary_ko": list(change.summary_ko) if change else [],
             "evidence": change.evidence if change else [],
         },
         "similar": skilldb.similar(game, name),
+        "core": core_preview(skill, game),
     }
     payload["indirect"] = (indirect_check(scan, skill) if scan else
                            {"verdict": "unknown", "label": "패치노트를 먼저 분석해 주세요.",
@@ -679,12 +844,12 @@ _ACT_CHECKS_POE1 = [
     {"act": "액트 2", "items": ["도적 퀘스트 선택(빌드에 맞게 생명력/저항/공격 속도)", "4연결", "두 번째 보조 젬"]},
     {"act": "액트 3", "items": ["시오사에게서 보조 젬 구매", "원소 저항 반지 2개", "전직 1차(미궁) 도전"]},
     {"act": "액트 4", "items": ["5연결 준비", "보조 젬 레벨 올리기", "생명력 1,500 목표"]},
-    {"act": "액트 5", "items": ["키타바 전 저항 준비", "5연결", "주력 젬 레벨 16~18"]},
-    {"act": "액트 6", "items": ["릴리 로스에게서 모든 젬 확보", "저항 -30% 보정(75% 재정비)", "생명력 2,000"]},
+    {"act": "액트 5", "items": ["키타바 저항 페널티 −30% 대비(반지·장비 저항 미리 확보)", "5연결", "출혈·동결 면역 플라스크 1개 준비", "주력 젬 레벨 16~18"]},
+    {"act": "액트 6", "items": ["릴리 로스에게서 모든 젬 확보", "저항 −30% 보정(75% 재정비)", "은신처 작업대에서 빈 접두어에 저항 크래프팅", "생명력 2,000"]},
     {"act": "액트 7", "items": ["전직 2차", "6연결 준비", "방어도·회피 세팅 시작"]},
     {"act": "액트 8", "items": ["생명력 3,000", "원소 저항 75% 유지", "이동기 젬 확보"]},
-    {"act": "액트 9", "items": ["전직 3차", "지도 진입 준비", "플라스크 4종 정비"]},
-    {"act": "액트 10", "items": ["키타바 처치", "저항 75%·카오스 대비", "맵 진입 전 5~6연결 확인"]},
+    {"act": "액트 9", "items": ["전직 3차(미궁) — 변성 젬 교체는 이후", "지도 진입 준비", "플라스크 4종 정비"]},
+    {"act": "액트 10", "items": ["키타바 처치 — 누적 저항 −60% 다시 맞추기", "저항 75%·카오스 대비", "출혈·동결 면역 플라스크 재확인", "맵 진입 전 5~6연결 확인"]},
 ]
 
 _ACT_CHECKS_POE2 = [
@@ -749,6 +914,50 @@ def _stage_content(skill: skilldb.Skill, ascendancy: str, stage_index: int,
     }
 
 
+def _stage_build(skill: skilldb.Skill, library, game: str):
+    """이 스킬의 검증 스타터 중 실제 PoB 파일이 있는 첫 빌드."""
+    if library is None:
+        return None, ""
+    for row in skill.builds:
+        try:
+            entry = library.get(row.get("id", ""))
+        except Exception:  # noqa: BLE001
+            entry = None
+        if entry is None:
+            continue
+        try:
+            payload = entry.payload()
+            xml = pob.resolve_source(payload)
+        except Exception:  # noqa: BLE001
+            continue
+        if xml:
+            return entry, xml
+    return None, ""
+
+
+def _skeleton_build(skill: skilldb.Skill, library, game: str):
+    """내장 PoB 가 없는 스킬 — 같은 전직·같은 분류의 검증 스타터를 「레벨링 뼈대」로."""
+    if library is None:
+        return None, ""
+    wants = {a.name for a in skill.ascendancies}
+    scored: list[tuple[int, skilldb.Skill]] = []
+    for other in skilldb.all_skills(game):
+        if not other.has_verified_build or other.key == skill.key:
+            continue
+        score = 0
+        if other.category == skill.category:
+            score += 3
+        score += 2 * len({a.name for a in other.ascendancies} & wants)
+        score += len(set(other.damage_types) & set(skill.damage_types))
+        if score:
+            scored.append((score, other))
+    for _, other in sorted(scored, key=lambda row: (-row[0], row[1].name_ko))[:4]:
+        entry, payload = _stage_build(other, library, game)
+        if entry is not None:
+            return entry, payload
+    return None, ""
+
+
 def build_guide(scan: PatchScan | None, game: str, name: str, ascendancy: str = "",
                 library=None) -> dict:
     skill = skilldb.get_skill(game, name)
@@ -757,8 +966,39 @@ def build_guide(scan: PatchScan | None, game: str, name: str, ascendancy: str = 
     key_game = datafiles.normalize_game(game)
     asc_name = ascendancy or (skill.ascendancies[0].name if skill.ascendancies else "")
     asc_ko = korean.translate_name(key_game, asc_name) or asc_name
+    start_class = treegraph.class_of(asc_name, key_game)
 
     stages = [_stage_content(skill, asc_ko, i, key_game) for i in range(5)]
+
+    # 5단계 PoB — 실제 검증 스타터의 PoB 파일에서 구간별 코드를 만든다.
+    entry, source = _stage_build(skill, library, key_game)
+    build_kind = "verified"
+    build_note = "검증 스타터의 실제 PoB 에서 이 단계 트리를 만듭니다."
+    if entry is None:
+        entry, source = _skeleton_build(skill, library, key_game)
+        build_kind = "skeleton" if entry is not None else "none"
+        build_note = ("내장 PoB 가 없는 스킬입니다 — 같은 전직/피해 유형의 검증 스타터 PoB 를 "
+                      "레벨링 뼈대로 엮습니다(직접 커스텀 참고)." if entry is not None
+                      else "연결할 PoB 가 없습니다.")
+    plan = stagepob.plan(source, ascendancy=asc_name, game=key_game,
+                         skeleton=(build_kind == "skeleton")) if source else None
+    code_by_key = {row["key"]: row for row in (plan or {}).get("stages", [])}
+
+    for stage in stages:
+        stage["links"] = leveling.links_for(skill, stage["key"], key_game)
+        stage["link"] = stage["links"]["text"]  # 변성·후반 전용 젬을 뺀 실제 레벨링 링크
+        row = code_by_key.get(stage["key"]) or {}
+        stage["pob"] = {
+            "label": row.get("kind_label", ""),
+            "title": row.get("title", ""),
+            "points": row.get("points", 0),
+            "code": row.get("code", ""),
+            "note": row.get("note", ""),
+            "available": bool(row.get("code")),
+        }
+        stage["swap"] = leveling.SWAP_TIMING.get(stage["key"], "")
+
+    core_preview_data = core_preview(skill, key_game)
 
     # 코어 구성
     core_uniques = [d for d in skill.dependencies if d.kind == "unique" and d.core]
@@ -806,14 +1046,32 @@ def build_guide(scan: PatchScan | None, game: str, name: str, ascendancy: str = 
     checks = _ACT_CHECKS_POE1 if key_game == datafiles.GAME_POE1 else _ACT_CHECKS_POE2
     return {
         "skill": skill.to_dict(),
-        "ascendancy": {"name": asc_name, "name_ko": asc_ko},
+        "ascendancy": {"name": asc_name, "name_ko": asc_ko,
+                        "class_name": start_class,
+                        "class_ko": treegraph.class_label(start_class, key_game),
+                        "line": treegraph.ascendancy_class_label(asc_name, key_game)},
+        "start_class": {"name": start_class, "name_ko": treegraph.class_label(start_class, key_game)},
         "summary": summary,
         "stages": stages,
+        "pob_plan": {
+            "kind": build_kind,
+            "build_id": getattr(entry, "id", "") if entry is not None else "",
+            "build_name": getattr(entry, "name", "") if entry is not None else "",
+            "label": (plan or {}).get("label", ""),
+            "how_to": (plan or {}).get("how_to", stagepob.HOW_TO),
+            "note": build_note,
+            "skeleton": build_kind == "skeleton",
+            "final_points": (plan or {}).get("final_points", 0),
+        },
         "core": {
             "uniques": [{"name": d.name, "name_ko": d.name_ko, "count": d.count,
                          "total": d.total, "core": d.core} for d in core_uniques + other_uniques[:6]],
             "supports": [{"name": d.name, "name_ko": d.name_ko} for d in supports[:6]],
             "keystones": [{"name": d.name, "name_ko": d.name_ko} for d in keystones],
+            "cost": core_preview_data["cost"],
+            "band": core_preview_data["band"],
+            "items": core_preview_data["uniques"],
+            "league": core_preview_data["league"],
         },
         "gem_sources": gem_sources,
         "act_checks": checks,
@@ -852,10 +1110,19 @@ def guide_markdown(guide: dict) -> str:
         lines.append(f"### {stage['label']} ({stage['level_range']})")
         lines.append(f"- 목표: {stage['goal']}")
         lines.append(f"- 링크: {stage['link']}")
+        link_text = (stage.get("links") or {}).get("text")
+        if link_text:
+            lines.append(f"- 소켓: {link_text}")
         for note in stage["notes"]:
             lines.append(f"- {note}")
         if stage["transitions"]:
             lines.append("- 전환: " + " / ".join(stage["transitions"]))
+        if stage.get("swap"):
+            lines.append(f"- 젬 전환: {stage['swap']}")
+        pob = stage.get("pob") or {}
+        if pob.get("available"):
+            lines.append(f"- 이 단계 PoB: {pob.get('label', '')} · {pob.get('title', '')} "
+                         f"({pob.get('points', 0)}포인트) — 앱의 「PoB 복사」 버튼으로 코드를 받습니다.")
         lines.append("")
     if guide["core"]["uniques"]:
         lines.append("## 코어 구성")

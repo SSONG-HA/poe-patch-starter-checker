@@ -209,6 +209,13 @@ def translate(game: str, text: str) -> str:
     return prefix + result
 
 
+# 사전에 없지만 게임 공식 한국어 표기가 정해진 이름(전직 등) — 화면에 영문이 남지 않게.
+_MANUAL_NAMES = {
+    ("poe1", "Raider"): "레이더",
+    ("poe1", "Warden"): "워든",
+}
+
+
 def translate_name(game: str, text: str) -> str:
     """이름(젬·아이템·전직) 번역. 두 게임 사전을 모두 본다.
 
@@ -224,6 +231,9 @@ def translate_name(game: str, text: str) -> str:
                 break
     if hit:
         return hit
+    manual = _MANUAL_NAMES.get((datafiles.normalize_game(game), (text or "").strip()))
+    if manual:
+        return manual
     other = datafiles.GAME_POE2 if datafiles.normalize_game(game) == datafiles.GAME_POE1 else datafiles.GAME_POE1
     return translate(other, text)
 

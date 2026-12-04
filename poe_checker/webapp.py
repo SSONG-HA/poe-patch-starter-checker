@@ -1203,6 +1203,17 @@ class AppState:
         return {"skill": guide["skill"]["name"], "name_ko": guide["skill"]["name_ko"],
                 "markdown": wizard.guide_markdown(guide)}
 
+    def wizard_price(self, name: str, game: str | None = None, *, refresh: bool = False) -> dict:
+        """코어템 시세만 다시 조회한다(Step 2 「실시간 시세 조회」)."""
+        if not (name or "").strip():
+            raise ApiError("스킬을 선택해 주세요.")
+        key_game = datafiles.normalize_game(game or self.game)
+        skill = skilldb.get_skill(key_game, name)
+        if skill is None:
+            raise ApiError(f"'{name}' 스킬을 찾지 못했습니다.", status=404)
+        return {"skill": skill.name, "core": wizard.core_preview(skill, key_game,
+                                                                refresh_price=refresh)}
+
     def wizard_ai(self, name: str, ascendancy: str = "", game: str | None = None,
                   regenerate: bool = False) -> dict:
         guide = self.wizard_step3(name, ascendancy, game)
@@ -1849,6 +1860,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": True, **state.wizard_ai(
                 query.get("skill", ""), query.get("ascend", query.get("ascendancy", "")),
                 query.get("game"))})
+        if path == "/api/wizard/price":
+            return self._json({"ok": True, **state.wizard_price(
+                query.get("skill", ""), query.get("game"),
+                refresh=query.get("refresh") in ("1", "true", "yes"))})
         raise ApiError("없는 API 주소입니다.", status=404)
 
     def _static(self, path: str) -> None:
