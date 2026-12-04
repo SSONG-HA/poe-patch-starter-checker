@@ -719,7 +719,7 @@ def _defense_row(skill, game: str, library=None, ascendancy: str = "") -> dict:
     xml = ""
     if library is not None:
         try:
-            _entry, xml = _stage_build(skill, library, game)
+            _entry, xml = _stage_build(skill, library, game, asc)
         except Exception:  # noqa: BLE001 - PoB 를 못 읽어도 가이드는 나간다
             xml = ""
     return defense.guide(asc, start, xml)
