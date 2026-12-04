@@ -18,7 +18,7 @@ def test_range_midpoint_buff():
 
 def test_cost_reduction_is_buff():
     (delta,) = deltas.deltas_from_line("Mana Cost reduced from 12 to 9.")
-    assert delta.metric == "cost"
+    assert delta.metric == "mana cost"  # v3.1.1 — `cost` 보다 구체적인 지표를 고른다
     assert delta.benefit_pct > 20
 
 

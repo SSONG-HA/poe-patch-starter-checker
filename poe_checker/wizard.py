@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from . import datafiles, deltas, korean, leveling, naming, patchnotes, pob, pricing, skilldb, stagepob, trade, treegraph
+from . import datafiles, deltas, korean, leveling, naming, patchnotes, patch_ko, pob, pricing, skilldb, stagepob, trade, treegraph
 
 # ---------------------------------------------------------------------------
 # 배지
@@ -89,6 +89,12 @@ def _badge_for(entry: patchnotes.PatchEntry) -> str:
     text = " ".join([entry.header_note, *focus]).lower()
     if entry.header_note.lower() == "reworked" or "has been reworked" in text or "have been reworked" in text:
         return BADGE_REWORK
+    if "description change" in text or "purely a description" in text:
+        return BADGE_CHANGE
+    # `no longer grants A. It now grants B.` — 없어진 것과 생긴 것이 함께 있다.
+    if re.search(r"no longer\b", text) and re.search(
+            r"(?:it|they) now (?:grants?|have|has|deal|deals)", text):
+        return BADGE_MIXED
     direction = signal.direction if focus else entry.direction
     if direction == "buff":
         return BADGE_BUFF
@@ -130,21 +136,23 @@ def _fmt_num(value: float) -> str:
     return f"{value:,.1f}".rstrip("0").rstrip(".")
 
 
-def _summary_ko(entry: patchnotes.PatchEntry, limit: int = 3) -> list[str]:
-    """패치노트 문장에서 **바뀐 지표 이름만** 한국어로 뽑는다.
+def _summary_ko(entry: patchnotes.PatchEntry, limit: int = 2) -> list[str]:
+    """패치 문장을 **한국어**로 요약한다(v3.1.1).
 
-    수치(예: 10.5 → 2)는 패치노트 문장 구조에 따라 오독될 수 있어 화면에는 쓰지 않고,
-    「피해 · 효과 범위 수치 변경」처럼 무엇이 바뀌었는지만 보여 준다. 정확한 숫자는
-    접어 둔 「원문 보기」에서 확인한다.
+    숫자 변화가 있으면 `주변 적 냉기·카오스 저항 -8% → -15%` 처럼 수치를 그대로 옮기고,
+    없으면 문장 번역(`patch_ko`)을 쓴다. 둘 다 안 되면 비운다 — 영문 원문은 화면의
+    「영문 원문」 접이식에 그대로 남는다.
     """
-    metrics: list[str] = []
-    for delta in entry.signal.deltas:
-        metric = _METRIC_KO.get(delta.metric, "수치")
-        if metric not in metrics:
-            metrics.append(metric)
-        if len(metrics) >= limit:
-            break
-    return metrics
+    lines = _evidence(entry, limit=3)
+    rows = patch_ko.summary(lines, entry.signal.deltas, limit=limit)
+    if rows:
+        return rows
+    fallback = [line.strip() for line in entry.lines if line.strip()][:2]
+    return patch_ko.summary(fallback, entry.signal.deltas, limit=limit)
+
+
+# 패치노트 본문에 섞여 들어오는 껍데기 줄
+_JUNK_LINE_RE = re.compile(r"^(?:return to top|back to top|top|previous|next)\b", re.I)
 
 
 def _evidence(entry: patchnotes.PatchEntry, limit: int = 4) -> list[str]:
@@ -154,6 +162,8 @@ def _evidence(entry: patchnotes.PatchEntry, limit: int = 4) -> list[str]:
     out = []
     for line in lines:
         if not line or line.lower() in {"added", "removed", "modified", "reworked"}:
+            continue
+        if _JUNK_LINE_RE.match(line):
             continue
         out.append(line if len(line) <= 220 else line[:217] + "…")
     return out[:limit]
@@ -176,6 +186,7 @@ class Change:
     source_name: str = ""     # 패치노트 원문 표기
     scope: str = ""           # "" 전체 / "mercenary" 용병 한정
     summary_ko: list[str] = field(default_factory=list)
+    evidence_ko: list[str] = field(default_factory=list)  # 근거 줄의 한국어 번역(실패는 "")
 
     @property
     def direction(self) -> str:
@@ -191,6 +202,7 @@ class Change:
             "score": round(self.score, 1),
             "summary_ko": list(self.summary_ko),
             "evidence": list(self.evidence),
+            "evidence_ko": list(self.evidence_ko),
             "section": self.section,
             "owner": self.owner,
             "owner_ko": korean.translate_name(datafiles.GAME_POE1, self.owner) if self.owner else "",
@@ -312,9 +324,11 @@ def scan_patch(notes: patchnotes.PatchNotes, *, game: str = "", analyzed_at: str
             if _is_junk(cleaned):
                 continue
             # 정식 이름을 못 찾은 항목은 '기타'로만 남긴다(카테고리 목록을 도배하지 않게).
+            other_evidence = _evidence(entry)
             change = Change(name=cleaned, name_ko=cleaned, kind="other", badge=badge,
-                            score=entry.score, evidence=_evidence(entry),
+                            score=entry.score, evidence=other_evidence,
                             summary_ko=_summary_ko(entry),
+                            evidence_ko=patch_ko.evidence_ko(other_evidence),
                             section=entry.section, source_name=entry.name)
             if badge in (BADGE_BUFF, BADGE_NERF, BADGE_REWORK):
                 scan.other.append(change)
@@ -327,6 +341,7 @@ def scan_patch(notes: patchnotes.PatchNotes, *, game: str = "", analyzed_at: str
         evidence = _evidence(entry)
         scope = "mercenary" if any("mercenar" in line.lower() for line in evidence) else ""
         summary = _summary_ko(entry)
+        summary_ko_lines = patch_ko.evidence_ko(evidence)
         existing = next((c for c in scan.changes
                          if naming.norm(c.name) == naming.norm(canonical) and c.kind == kind
                          and naming.norm(c.owner) == naming.norm(owner)), None)
@@ -342,6 +357,7 @@ def scan_patch(notes: patchnotes.PatchNotes, *, game: str = "", analyzed_at: str
             name=canonical, name_ko=name_ko, kind=kind, badge=badge, score=entry.score,
             evidence=evidence, section=entry.section, owner=owner,
             source_name=entry.name, scope=scope, summary_ko=summary,
+            evidence_ko=summary_ko_lines,
         ))
     order = {"ascendancy": 0, "active": 1, "support": 2, "unique": 3, "other": 4}
     scan.changes.sort(key=lambda c: (order.get(c.kind, 9), _badge_rank(c.badge), c.name_ko))
@@ -511,6 +527,7 @@ def step1_payload(scan: PatchScan, game: str | None = None) -> dict:
             "note": note,
             "summary_ko": list(change.summary_ko) if change else [],
             "evidence": evidence,
+            "evidence_ko": list(change.evidence_ko[:3]) if change else [],
             "ascendancies": _asc_rows(skill, scan, key_game),
         })
     groups = {
@@ -567,7 +584,20 @@ class IndirectHit:
             "summary_ko": list(self.change.summary_ko),
             "node": self.change.name_ko if self.change.owner else "",
             "evidence": list(self.change.evidence),
+            "evidence_ko": list(self.change.evidence_ko),
         }
+
+
+def _substantial(change: Change) -> bool:
+    """카드로 보여 줄 내용이 있는 변경인지.
+
+    · 한국어 요약(수치 변화 또는 문장 번역)이 있으면 OK
+    · 요약은 없어도 원문이 있으면 OK(영문 원문 접이식으로 보여 준다)
+    · 둘 다 없으면 카드에서 뺀다
+    """
+    if change.summary_ko:
+        return True
+    return any(line.strip() for line in change.evidence)
 
 
 def indirect_check(scan: PatchScan, skill: skilldb.Skill) -> dict:
@@ -589,6 +619,10 @@ def indirect_check(scan: PatchScan, skill: skilldb.Skill) -> dict:
             dep = skilldb.Dependency(kind="ascendancy", name=pick.name, name_ko=pick.name_ko,
                                      count=0, total=0, core=False, basis=pick.basis)
             hits.append(IndirectHit(dependency=dep, change=change))
+
+    # 화면에 보여 줄 내용이 없는 변경(원문도 한국어 요약도 없음, 숫자 없는 📝 변경)은
+    # 카드로 만들지 않는다 — 스크린샷의 빈 「변경 · 오컬티스트」 카드가 그런 경우였다.
+    hits = [h for h in hits if _substantial(h.change)]
 
     core_nerf = [h for h in hits if h.impact == "nerf" and h.dependency.core]
     soft_nerf = [h for h in hits if h.impact == "nerf" and not h.dependency.core]
@@ -689,6 +723,7 @@ def step2_payload(scan: PatchScan | None, game: str, name: str) -> dict:
             "direction": change.direction if change else "unchanged",
             "summary_ko": list(change.summary_ko) if change else [],
             "evidence": change.evidence if change else [],
+            "evidence_ko": change.evidence_ko if change else [],
         },
         "similar": skilldb.similar(game, name),
         "core": core_preview(skill, game),

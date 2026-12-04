@@ -27,6 +27,8 @@ _PAREN_OLD_RE = re.compile(r"\(\s*previously\s+([^)]*)\)", re.I)
 _METRICS: tuple[tuple[str, tuple[str, ...], bool], ...] = (
     ("mana cost", ("mana cost", "mana costs"), True),
     ("life cost", ("life cost", "life costs"), True),
+    # 예약 '효율'은 높을수록 좋다 — `reservation`(낮을수록 좋음)보다 먼저 잡히게 긴 문구로 둔다.
+    ("reservation efficiency", ("reservation efficiency",), False),
     ("reservation", ("reservation", "reserves", "reserve "), True),
     ("cooldown recovery", ("cooldown recovery",), False),
     ("cooldown", ("cooldown", "cooldowns"), True),
@@ -36,6 +38,11 @@ _METRICS: tuple[tuple[str, tuple[str, ...], bool], ...] = (
     ("attribute requirements", ("attribute requirements", "requirements"), True),
     ("level requirement", ("level requirement",), True),
     ("damage taken", ("damage taken",), True),
+    ("mana burn rate", ("mana burn rate", "burn rate"), True),
+    ("suppressed spell damage prevented",
+     ("suppressed spell damage prevented", "amount of suppressed"), False),
+    ("maximum level", ("maximum level",), False),
+    ("self damage", ("self damage", "self-damage", "damage taken from"), True),
     ("cost", ("cost", "costs"), True),
     ("chain", ("chain", "chains", "additional times"), False),
     ("projectile", ("projectile", "projectiles"), False),
@@ -61,33 +68,81 @@ _METRICS: tuple[tuple[str, tuple[str, ...], bool], ...] = (
 
 _LOWER_IS_BETTER = {m[0] for m in _METRICS if m[2]}
 
+# 적에게 걸리는 수치 — 적이 약해질수록 사용자 이득이므로 방향을 뒤집는다.
+_ENEMY_SUBJECT_RE = re.compile(r"\b(?:enemies|enemy|monsters?)\b", re.I)
+_SELF_SUBJECT_RE = re.compile(
+    r"\b(?:you|your|yours|yourself|minions?|allies|ally|totems?|player)\b", re.I
+)
+# 주체가 적일 때만 방향을 뒤집는 지표. `chance`·`projectile`·`cost` 처럼
+# 문장에 적이 스쳐 지나가도 주인공이 아닌 지표는 넣지 않는다.
+_ENEMY_METRICS = frozenset({
+    "resistance", "damage", "damage taken", "life", "armour", "armor", "evasion",
+    "block", "speed", "accuracy", "critical", "regeneration", "leech", "ailment",
+    "defences", "energy shield", "area of effect",
+})
+
+
+def enemy_subject(text: str, pos: int) -> bool:
+    """pos 앞에서 가장 가까운 주체가 적(Enemies·Monsters)인지.
+
+    `Nearby Enemies have -15% to Cold and Chaos Resistance` → True
+    `Cursed Enemies you or your Minions Kill have a 50% chance ...` → False(주체는 you)
+    """
+    if not text:
+        return False
+    head = text[: max(0, pos)]
+    last_enemy = max([m.end() for m in _ENEMY_SUBJECT_RE.finditer(head)] or [-1])
+    if last_enemy < 0:
+        return False
+    last_self = max([m.end() for m in _SELF_SUBJECT_RE.finditer(head)] or [-1])
+    return last_enemy > last_self
+
+
+_ENEMY_TAKE_RE = re.compile(
+    r"\btakes?\b(?:\s+\d+(?:\.\d+)?%?\s*(?:more|less|increased|reduced)?)?\s*$", re.I
+)
+
+
+def metric_for_delta(text: str, pos: int, enemies: bool) -> str:
+    """델타 하나의 지표 — `take ... Damage` 는 주체와 상관없이 '받는 피해'다.
+
+    `Enemies take 20% increased Damage`(적이 받는 피해 증가)나
+    `Take 75% less Damage over Time`(내가 받는 피해 감소)을 `damage`(주는 피해)로
+    두면 방향이 뒤집혀 오판한다.
+    """
+    if _ENEMY_TAKE_RE.search(text[: max(0, pos)]):
+        return "damage taken"
+    return metric_for(text, pos)
+
 
 def metric_for(text: str, pos: int | None = None) -> str:
     """문장(또는 pos 주변)에서 수치에 해당하는 지표를 고른다.
 
     pos 를 주면 그 위치에서 가장 가까운 키워드를 쓴다(앞쪽 우선).
+    같은 거리면 긴 키워드가 이긴다(`reservation efficiency` > `reservation`).
     (예: `60% chance to Block Attack Damage` → damage 가 아니라 block)
     """
     low = text.lower()
     if pos is None:
         pos = len(low)
-    best = None
+    best: tuple[int, int, str] | None = None
     for name, keywords, _ in _METRICS:
         for kw in keywords:
-            start = 0
-            while True:
-                index = low.find(kw, start)
-                if index < 0:
-                    break
-                distance = (pos - index) if index <= pos else (index - pos) + 150
-                if best is None or distance < best[0]:
-                    best = (distance, name)
-                start = index + 1
+            pattern = re.compile(r"(?<![a-z])" + re.escape(kw.strip()) + r"(?![a-z])")
+            for match in pattern.finditer(low):
+                index, end = match.start(), match.end()
+                # 수치와 키워드 사이의 **절대 거리**(앞·뒤 같은 기준). 수식은 보통
+                # 수치 뒤에 오므로(`30% Elemental Resistances`) 뒤쪽을 과하게
+                # 밀어내지 않는다. 같은 거리면 긴 키워드가 이긴다.
+                distance = (pos - end) if end <= pos else (index - pos)
+                rank = (max(distance, 0), -len(kw))
+                if best is None or rank < best[:2]:
+                    best = (distance, -len(kw), name)
     if best is None:
         return "value"
-    if best[0] > 260:  # 너무 멀리 있는 키워드는 무시
+    if best[0] > 120:  # 너무 멀리 있는 키워드는 무시
         return "value"
-    return best[1]
+    return best[2]
 
 
 @dataclass(frozen=True)
@@ -98,6 +153,7 @@ class Delta:
     unit: str
     benefit_pct: float  # 양수 = 사용자에게 이득(버프), 음수 = 너프
     note: str = ""
+    enemies: bool = False  # 적에게 걸리는 수치인지(적 저항·적 피해 등)
 
     @property
     def direction(self) -> str:
@@ -109,8 +165,9 @@ class Delta:
 
     def describe(self) -> str:
         unit = "%" if self.unit in ("%", "%p") else ""
+        who = "적 " if self.enemies else ""
         return (
-            f"{self.metric}: {_fmt(self.old)}{unit} → {_fmt(self.new)}{unit} "
+            f"{who}{self.metric}: {_fmt(self.old)}{unit} → {_fmt(self.new)}{unit} "
             f"({self.benefit_pct:+.1f}%)"
         )
 
@@ -153,22 +210,31 @@ def _numbers(text: str) -> list[_Num]:
     return [num for _, num in found]
 
 
-def _benefit(metric: str, old: float, new: float, *, reduction: bool = False) -> float:
+def _benefit(metric: str, old: float, new: float, *, reduction: bool = False,
+             enemies: bool = False) -> float:
     """사용자 이득 기준 변화율(%).
 
     reduction=True 는 `20% less Life` 처럼 '감소폭' 자체를 비교하는 경우다.
     감소폭이 커지면 실효값은 그만큼 줄어든다.
+
+    enemies=True 는 그 수치가 **적에게** 걸린다는 뜻이다. 적의 능력치가 낮아지면
+    사용자에게는 이득이므로, 플레이어 기준으로 계산한 방향을 한 번 뒤집는다.
+    (`Nearby Enemies have -8% → -15% Resistance` = 적 저항이 더 깎임 = 🔥 버프)
     """
     lower_better = metric in _LOWER_IS_BETTER
     if old == 0:
         if new == 0:
             return 0.0
         sign = 1.0 if new > 0 else -1.0
-        return sign if not lower_better else -sign
-    raw = (new - old) / abs(old) * 100.0
-    if reduction:
-        raw = -raw
-    return -raw if lower_better else raw
+        benefit = sign if not lower_better else -sign
+    else:
+        raw = (new - old) / abs(old) * 100.0
+        if reduction:
+            raw = -raw
+        benefit = -raw if lower_better else raw
+    if enemies and metric in _ENEMY_METRICS:
+        benefit = -benefit
+    return benefit
 
 
 def compare_texts(new_text: str, old_text: str) -> list[Delta]:
@@ -181,12 +247,13 @@ def compare_texts(new_text: str, old_text: str) -> list[Delta]:
     for n, o in zip(new_nums, old_nums):
         if n.is_range != o.is_range:
             continue
-        metric = metric_for(new_text, n.pos)
+        metric = metric_for_delta(new_text, n.pos, enemy_subject(new_text, n.pos))
         if metric == "value":
             metric = metric_for(old_text, o.pos)
         unit = n.unit or o.unit
         reduction = bool(_REDUCTION_AFTER_RE.search(new_text[n.pos: n.pos + 26]))
-        benefit = _benefit(metric, o.value, n.value, reduction=reduction)
+        enemies = enemy_subject(new_text, n.pos)
+        benefit = _benefit(metric, o.value, n.value, reduction=reduction, enemies=enemies)
         deltas.append(
             Delta(
                 metric=metric,
@@ -195,6 +262,7 @@ def compare_texts(new_text: str, old_text: str) -> list[Delta]:
                 unit=unit,
                 benefit_pct=benefit,
                 note=new_text.strip(),
+                enemies=enemies,
             )
         )
     return deltas
@@ -206,25 +274,41 @@ def deltas_from_line(line: str) -> list[Delta]:
     for m in _PAIR_RE.finditer(line):
         old, new = _to_float(m.group(1)), _to_float(m.group(3))
         unit = m.group(2) or m.group(4)
-        metric = metric_for(line, m.start())
+        enemies = enemy_subject(line, m.start())
+        metric = metric_for_delta(line, m.start(), enemies)
         reduction = bool(_REDUCTION_AFTER_RE.search(line[m.end(): m.end() + 26]))
-        benefit = _benefit(metric, old, new, reduction=reduction)
-        out.append(Delta(metric, old, new, unit, benefit, line.strip()))
+        benefit = _benefit(metric, old, new, reduction=reduction, enemies=enemies)
+        out.append(Delta(metric, old, new, unit, benefit, line.strip(), enemies))
     if out:
         return out
     m = _PAREN_OLD_RE.search(line)
     if m:
         head = line[: m.start()]
-        # "(previously 20%)" 는 앞 수치와 짝을 맞춘다
-        new_nums = _numbers(head)
+        # 괄호 **바로 앞** 구간의 수치와 짝을 맞춘다 — 문장 뒤쪽의 초·레벨 숫자를
+        # 엉뚱하게 잡지 않게(예: `Take 75% less Damage over Time for 5 seconds (previously 50%)`).
+        window = head[-90:]
+        offset = len(head) - len(window)
+        new_nums = _numbers(window)
         old_nums = _numbers(m.group(1))
         if new_nums and old_nums:
-            metric = metric_for(head, new_nums[-1].pos)
-            n, o = new_nums[-1], old_nums[-1]
-            unit = n.unit or o.unit
-            reduction = bool(_REDUCTION_AFTER_RE.search(head[n.pos: n.pos + 26]))
-            benefit = _benefit(metric, o.value, n.value, reduction=reduction)
-            out.append(Delta(metric, o.value, n.value, unit, benefit, line.strip()))
+            # 괄호 안이 `%` 값이면 `%` 수치끼리 맞춘다 — `for 5 seconds` 같은
+            # 단위 숫자가 짝을 가로채지 않게.
+            if any(o.unit == "%" for o in old_nums) and any(n.unit == "%" for n in new_nums):
+                new_nums = [n for n in new_nums if n.unit == "%"]
+                old_nums = [o for o in old_nums if o.unit == "%"]
+            pairs = (list(zip(new_nums, old_nums)) if len(new_nums) == len(old_nums)
+                     else [(new_nums[-1], old_nums[-1])])
+            for n, o in pairs:
+                if abs(n.value - o.value) < 1e-9:
+                    continue  # 숫자가 그대로면 카드에 `50% → 50%` 같은 줄을 만들지 않는다
+                pos = offset + n.pos
+                unit = n.unit or o.unit
+                reduction = bool(_REDUCTION_AFTER_RE.search(line[pos: pos + 26]))
+                enemies = enemy_subject(line, pos)
+                metric = metric_for_delta(line, pos, enemies)
+                benefit = _benefit(metric, o.value, n.value, reduction=reduction,
+                                   enemies=enemies)
+                out.append(Delta(metric, o.value, n.value, unit, benefit, line.strip(), enemies))
     return out
 
 

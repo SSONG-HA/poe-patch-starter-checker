@@ -114,9 +114,10 @@
       </button>
       <span class="step-spacer"></span>
       <div class="step-tools">
-        <button class="tool-link" data-nav="guide" type="button">내 스타터·PoB 비교</button>
-        <button class="tool-link" data-nav="dashboard" type="button">시즌 아카이브</button>
-        <button class="tool-link" data-nav="survival" type="button">패치 생존 표</button>
+        <button class="tool-link" data-nav="guide" type="button">내 스타터·PoB 비교<span class="tl-count" id="nav-guide-count">–</span></button>
+        <button class="tool-link" data-nav="dashboard" type="button">시즌 아카이브<span class="tl-count" id="nav-dash-count">–</span></button>
+        <button class="tool-link" data-nav="survival" type="button">패치 생존 표<span class="tl-count" id="nav-survival-count">–</span></button>
+        <button class="tool-link" data-nav="buffs" type="button">상향 탐지<span class="tl-count" id="nav-buff-count">–</span></button>
         <button class="tool-link" data-action="open-settings" type="button">설정·API 키</button>
       </div>
     </nav>
@@ -128,35 +129,25 @@
     <span class="t-loading" id="ticker-loading" style="display:none"><span class="spinner"></span></span>
     <span class="t-main" id="ticker-main">패치노트 목록을 불러옵니다…</span>
     <span class="t-spacer"></span>
+    <span class="t-chip hide-narrow" id="foot-game">PoE1 3.30</span>
+    <span class="t-chip hide-narrow" id="foot-library">스타터 –개</span>
+    <span class="t-chip hide-narrow path" id="foot-path" title="라이브러리 경로"></span>
+    <span class="t-chip hide-narrow" id="foot-live" style="display:none"></span>
     <span class="t-chip" id="ticker-entry">항목 –</span>
     <span class="t-chip" id="ticker-version">버전 –</span>
   </div>
 
   <!-- ============================ 본문 ============================ -->
   <main class="layout">
-    <nav class="sidenav" id="sidenav">
-      <div class="nav-label">보조 도구</div>
-      <button class="nav-item" data-nav="dashboard">
-        <svg><use href="#i-grid"/></svg><span class="nav-text">시즌 아카이브·추천</span><span class="nav-count" id="nav-dash-count">–</span>
-      </button>
-      <button class="nav-item" data-nav="survival">
-        <svg><use href="#i-shield"/></svg><span class="nav-text">스타터 생존 검증</span><span class="nav-count" id="nav-survival-count">–</span>
-      </button>
-      <button class="nav-item" data-nav="guide">
-        <svg><use href="#i-book"/></svg><span class="nav-text">내 스타터·PoB 비교</span><span class="nav-count" id="nav-guide-count">–</span>
-      </button>
-      <button class="nav-item" data-nav="buffs">
-        <svg><use href="#i-bolt"/></svg><span class="nav-text">상향 탐지·내 스타터</span><span class="nav-count" id="nav-buff-count">–</span>
-      </button>
-      <div class="nav-foot">
-        <div><strong id="foot-game">PoE1 3.30</strong></div>
-        <div id="foot-library">스타터 –개</div>
-        <div id="foot-live" class="path" style="display:none"></div>
-        <div class="path" id="foot-path"></div>
-      </div>
-    </nav>
-
     <div class="content" id="content">
+      <div class="legacy-topbar" id="legacy-topbar" hidden>
+        <button class="btn ghost back-wizard" type="button" data-wiz-home="1">
+          <svg><use href="#i-chevron"/></svg><span>위자드로 돌아가기</span>
+        </button>
+        <span class="lt-name" id="legacy-name">보조 도구</span>
+        <span class="lt-hint">1단계 패치 확인으로 돌아가려면 왼쪽 버튼</span>
+      </div>
+
       <!-- ======================= 위자드 1. 패치 확인 ======================= -->
       <section class="view active wizard-view" data-view="step1">
         <div class="w1-top">
@@ -176,6 +167,7 @@
         <div class="wiz-summary slim" id="w1-summary" hidden></div>
         <div class="w1-split" id="w1-split" hidden>
           <aside class="w1-master">
+            <div class="w1-step-label"><span class="n">1</span> 전직·스킬 고르기</div>
             <div class="w1-seg" id="w1-mode"></div>
             <label class="search wiz-search">
               <svg><use href="#i-search"/></svg>
@@ -186,6 +178,14 @@
             <div class="w1-list" id="w1-list"></div>
             <div class="wiz-more"><button class="btn subtle" id="w1-more" type="button">더 보기</button></div>
           </aside>
+          <div class="w1-connector" id="w1-connector" aria-hidden="true">
+            <span class="cx-rail"></span>
+            <span class="cx-run"></span>
+            <span class="cx-chip">
+              <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
           <section class="w1-detail" id="w1-detail"></section>
         </div>
         <details class="w1-groups-wrap" id="w1-groups-wrap" hidden>

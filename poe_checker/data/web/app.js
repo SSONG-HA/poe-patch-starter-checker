@@ -236,13 +236,30 @@
   }
 
   // ------------------------------------------------------------------ views
+  const LEGACY_NAMES = {
+    dashboard: '시즌 아카이브·추천',
+    survival: '스타터 생존 검증',
+    guide: '내 스타터·PoB 비교',
+    buffs: '대폭 상향 탐지 · 내 스타터',
+  };
+
   function showView(name) {
     S.view = name;
     $$('.view').forEach((v) => v.classList.toggle('active', v.dataset.view === name));
     $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.nav === name));
+    $$('.tool-link').forEach((b) => b.classList.toggle('is-on', b.dataset.nav === name));
+    const bar = $('#legacy-topbar');
+    if (bar) {
+      bar.hidden = false;
+      const label = $('#legacy-name');
+      if (label) label.textContent = LEGACY_NAMES[name] || '보조 도구';
+    }
     const content = $('#content');
     if (content) content.scrollTop = 0;
   }
+
+  // 위자드(2단계·3단계)로 들어오면 사이드 보조 뷰가 아니라 위자드 화면을 보여 준다.
+  window.AppNav = showView;
 
   // ------------------------------------------------------------------ header
   function renderGames() {

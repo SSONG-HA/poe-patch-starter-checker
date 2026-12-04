@@ -1,5 +1,5 @@
 /* ==========================================================================
-   v3.1.0 — 3단계 위자드 (직관 개편)
+   v3.1.1 — 3단계 위자드 (블랙&화이트 · 좌→우 선택 흐름 · 한국어 카드)
    1단계: 전직 ↔ 스킬 양방향 추천 (마스터-디테일)
    2단계: 빌드 요약 → 패치 판정 → 코어템·예상 비용
    3단계: 5단계 탭 + 단계별 젬 링크(소켓 색)·PoB 복사
@@ -121,17 +121,34 @@
   // ------------------------------------------------------------------ navigation
   function showStep(step) {
     W.step = step;
-    $$('.wizard-view').forEach((v) => v.classList.toggle('active', v.dataset.view === `step${step}`));
+    $$('.view').forEach((v) => v.classList.toggle('active', v.dataset.view === `step${step}`));
     $$('.step').forEach((b) => b.classList.toggle('is-active', Number(b.dataset.step) === step));
     $$('.nav-item').forEach((b) => b.classList.remove('active'));
+    $$('.tool-link').forEach((b) => b.classList.remove('is-on'));
+    const bar = $('#legacy-topbar');
+    if (bar) bar.hidden = true;
     const content = $('#content');
     if (content) content.scrollTop = 0;
   }
 
+  const LEGACY_NAMES = {
+    dashboard: '시즌 아카이브·추천',
+    survival: '스타터 생존 검증',
+    guide: '내 스타터·PoB 비교',
+    buffs: '대폭 상향 탐지 · 내 스타터',
+  };
+
   function showLegacy(view) {
     $$('.view').forEach((v) => v.classList.toggle('active', v.dataset.view === view));
     $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.nav === view));
+    $$('.tool-link').forEach((b) => b.classList.toggle('is-on', b.dataset.nav === view));
     $$('.step').forEach((b) => b.classList.remove('is-active'));
+    const bar = $('#legacy-topbar');
+    if (bar) {
+      bar.hidden = false;
+      const name = $('#legacy-name');
+      if (name) name.textContent = LEGACY_NAMES[view] || '보조 도구';
+    }
     const viewEl = $(`.view[data-view="${view}"]`);
     if (viewEl) viewEl.scrollTop = 0;
     const content = $('#content');
@@ -272,23 +289,34 @@
     </div>`;
   }
 
+  // 한국어 요약(카드 본문)과 영문 원문(접이식). 카드에는 한국어가 먼저 나온다.
+  function koLines(summary, cls = 'wiz-ko-line') {
+    return (summary || []).filter(Boolean)
+      .map((line) => `<div class="${cls}">${esc(line)}</div>`).join('');
+  }
+
+  function rawDetails(evidence, ko, label = '영문 원문') {
+    const raw = (evidence || []).filter(Boolean)
+      .map((line) => `<div class="wiz-raw-line">${esc(line)}</div>`).join('');
+    if (!raw) return '';
+    const koText = koLines(ko, 'wiz-raw-ko');
+    return `<details class="wiz-raw"><summary>${esc(label)}</summary>
+      <div class="wiz-raw-body">${koText}${raw}</div></details>`;
+  }
+
   function changeRow(row) {
     const scope = row.scope_ko ? badge(row.scope_ko, 'b-scope') : '';
     const go = row.kind === 'active'
       ? `<button class="wiz-row-go" type="button" data-skill="${esc(row.name)}">2단계: 스타일 보기 →</button>`
       : '';
-    const metrics = (row.summary_ko || []).map((m) => `<span class="wiz-metric">${esc(m)}</span>`).join('');
-    const changed = metrics
-      ? `<div class="wiz-row-metrics">${metrics}<span class="wiz-metric-note">수치 변경</span></div>`
-      : '<div class="wiz-row-metrics"><span class="wiz-metric-note">정성 변경</span></div>';
-    const raw = (row.evidence || []).map((line) => `<div class="wiz-raw-line">${esc(line)}</div>`).join('');
-    const rawBlock = raw
-      ? `<details class="wiz-raw"><summary>원문 보기</summary><div class="wiz-raw-body">${raw}</div></details>`
-      : '';
+    const ko = koLines(row.summary_ko);
+    const changed = ko
+      ? `<div class="wiz-ko">${ko}</div>`
+      : '<div class="wiz-row-metrics"><span class="wiz-metric-note">문구 변경 — 영문 원문 참고</span></div>';
     return `<div class="wiz-row">
       <div class="wiz-row-top">${badge(row.badge)}${scope}<span class="wiz-row-name">${esc(row.name_ko)}</span></div>
       ${changed}
-      ${rawBlock}
+      ${rawDetails(row.evidence, null)}
       ${go}
     </div>`;
   }
@@ -405,6 +433,12 @@
     W.selType = type;
     W.selName = name;
     renderList();
+    const cx = $('#w1-connector');
+    if (cx) {
+      cx.classList.remove('is-pulse');
+      void cx.offsetWidth;
+      cx.classList.add('is-pulse');
+    }
     const active = $('.w1-item.is-on');
     if (active) active.scrollIntoView({ block: 'nearest' });
     const d = W.data1;
@@ -437,10 +471,11 @@
     const mine = changes.filter((c) => c.owner && c.owner === a.name);
     const patchBlock = mine.length
       ? `<div class="d-patch">${mine.slice(0, 4).map((c) => `
-          <div class="d-patch-row">${badge(c.badge)}<span>${esc(c.name_ko)}</span>
-            <details class="wiz-raw"><summary>원문</summary><div class="wiz-raw-body">
-              ${(c.evidence || []).map((x) => `<div class="wiz-raw-line">${esc(x)}</div>`).join('')}
-            </div></details></div>`).join('')}</div>`
+          <div class="d-patch-row">
+            <div class="d-pr-top">${badge(c.badge)}<span class="d-pr-name">${esc(c.name_ko)}</span></div>
+            ${koLines(c.summary_ko)}
+            ${rawDetails(c.evidence, c.evidence_ko)}
+          </div>`).join('')}</div>`
       : `<div class="d-note">${icon('i-info', 14)} 이번 패치에 이 전직 노드 변경은 없습니다.</div>`;
 
     $('#w1-detail').innerHTML = `
@@ -467,12 +502,13 @@
         <span class="d-meta">${esc(a.reason || '')}</span>
         <span class="d-go">이 전직으로 2단계 →</span>
       </button>`).join('');
-    const metrics = (s.summary_ko || []).map((m) => `<span class="wiz-metric">${esc(m)}</span>`).join('');
-    const raw = (s.evidence || []).map((line) => `<div class="wiz-raw-line">${esc(line)}</div>`).join('');
     const patch = s.direction === 'unchanged'
       ? `<div class="d-note">${icon('i-info', 14)} 이번 패치노트에 이 스킬 변경이 없습니다 — 안전한 선택입니다.</div>`
-      : `<div class="d-patch"><div class="d-patch-row">${badge(s.badge)}${metrics || '<span class="wiz-metric-note">정성 변경</span>'}
-          <details class="wiz-raw"><summary>원문</summary><div class="wiz-raw-body">${raw}</div></details></div></div>`;
+      : `<div class="d-patch"><div class="d-patch-row">
+          <div class="d-pr-top">${badge(s.badge)}<span class="d-pr-name">이번 패치 변경</span></div>
+          ${koLines(s.summary_ko) || '<span class="wiz-metric-note">문구 변경 — 영문 원문 참고</span>'}
+          ${rawDetails(s.evidence, s.evidence_ko)}
+        </div></div>`;
 
     $('#w1-detail').innerHTML = `
       <div class="d-head">
@@ -542,7 +578,10 @@
     const verdictIcon = { nerf: '!', buff: '↑', mixed: '↕', caution: '?', watch: 'i', none: '✓', unknown: '?' }[ind.verdict] || '✓';
     const directLine = direct.direction === 'unchanged'
       ? `<span class="v-line">${icon('i-info', 13)} 이번 패치에 이 스킬 직접 변경 없음</span>`
-      : `<span class="v-line">${badge(direct.badge)} ${(direct.summary_ko || []).map(esc).join(' · ') || '정성 변경'}</span>`;
+      : `<div class="v-line v-direct">${badge(direct.badge)}
+          <div class="wiz-ko">${koLines(direct.summary_ko) || '<div class="wiz-metric-note">문구 변경 — 영문 원문 참고</div>'}</div>
+          ${rawDetails(direct.evidence, direct.evidence_ko)}
+        </div>`;
 
     const items = (core.uniques || []).map((u) => `
       <div class="cost-row ${u.known ? '' : 'is-unknown'}">
@@ -644,13 +683,15 @@
   function hitCard(h) {
     const core = h.core ? '<span class="badge b-nerf">코어</span>' : '';
     const basis = h.total ? `${h.basis} ${h.count}/${h.total}` : h.basis || '';
-    const metrics = (h.summary_ko || []).map((m) => `<span class="wiz-metric">${esc(m)}</span>`).join('');
-    const raw = (h.evidence || []).slice(0, 2).map((line) => `<div class="wiz-raw-line">${esc(line)}</div>`).join('');
+    const title = h.node && h.node !== h.name_ko ? h.node : h.name_ko;
+    const sub = h.node && h.node !== h.name_ko ? h.name_ko : '';
+    const ko = koLines(h.summary_ko);
     return `<div class="w2-hit">
       <div class="h-top">${badge(h.badge)}${core}<span class="h-kind">${esc(h.kind_label)}</span></div>
-      <div class="h-name">${esc(h.name_ko)}</div>
-      ${metrics ? `<div class="wiz-row-metrics">${metrics}</div>` : ''}
-      ${raw ? `<details class="wiz-raw"><summary>원문 보기</summary><div class="wiz-raw-body">${raw}</div></details>` : ''}
+      <div class="h-name">${esc(title)}</div>
+      ${sub ? `<div class="h-sub">${esc(sub)}</div>` : ''}
+      ${ko ? `<div class="wiz-ko">${ko}</div>` : '<div class="h-emph">문구만 변경 — 영문 원문 참고</div>'}
+      ${rawDetails((h.evidence || []).slice(0, 2), h.evidence_ko)}
       <div class="h-basis">${esc(basis)}</div>
     </div>`;
   }
@@ -987,12 +1028,14 @@
     });
 
     document.addEventListener('click', (e) => {
-      const navBtn = e.target.closest('.nav-item, .tool-link[data-nav]');
+      if (e.target.closest('[data-wiz-home]')) {
+        showStep(1);
+        if (!W.data1) loadStep1({});
+        return;
+      }
+      const navBtn = e.target.closest('.tool-link[data-nav]');
       if (navBtn && navBtn.dataset.nav) {
-        if (navBtn.classList.contains('tool-link')) {
-          const mirror = document.querySelector(`.nav-item[data-nav="${navBtn.dataset.nav}"]`);
-          if (mirror) { mirror.click(); return; }
-        }
+        if (typeof window.AppNav === 'function') window.AppNav(navBtn.dataset.nav);
         showLegacy(navBtn.dataset.nav);
         return;
       }
