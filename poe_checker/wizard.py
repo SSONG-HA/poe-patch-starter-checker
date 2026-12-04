@@ -1121,8 +1121,14 @@ def guide_markdown(guide: dict) -> str:
             lines.append(f"- 젬 전환: {stage['swap']}")
         pob = stage.get("pob") or {}
         if pob.get("available"):
-            lines.append(f"- 이 단계 PoB: {pob.get('label', '')} · {pob.get('title', '')} "
-                         f"({pob.get('points', 0)}포인트) — 앱의 「PoB 복사」 버튼으로 코드를 받습니다.")
+            label, title = str(pob.get("label") or ""), str(pob.get("title") or "")
+            points = pob.get("points") or 0
+            meta = title or label
+            if label and title and label != title:
+                meta = f"{label} · {title}"
+            if points and f"{points}포인트" not in meta:
+                meta += f" ({points}포인트)"
+            lines.append(f"- 이 단계 PoB: {meta} — 앱의 「PoB 복사」 버튼으로 코드를 받습니다.")
         lines.append("")
     if guide["core"]["uniques"]:
         lines.append("## 코어 구성")
