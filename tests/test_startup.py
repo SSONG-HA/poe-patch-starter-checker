@@ -267,7 +267,14 @@ def test_native_window_watchdog_switches_to_browser(monkeypatch, tmp_path):
     assert window.destroyed is True
     assert opened.get("url") == "http://127.0.0.1:9/"
     assert startup.native_failed_recently() is True
-    log = (tmp_path / "startup.log").read_text(encoding="utf-8")
+    # 감시 스레드가 덤프를 쓰기 전에 창 루프가 끝날 수 있다 — 잠깐 기다린다(CI 타이밍 완화).
+    deadline = time.monotonic() + 3
+    log = ""
+    while time.monotonic() < deadline:
+        log = (tmp_path / "startup.log").read_text(encoding="utf-8")
+        if "thread dump" in log:
+            break
+        time.sleep(0.02)
     assert "thread dump" in log
 
 
