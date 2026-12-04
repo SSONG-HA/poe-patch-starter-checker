@@ -346,9 +346,10 @@ def scan_patch(notes: patchnotes.PatchNotes, *, game: str = "", analyzed_at: str
                          if naming.norm(c.name) == naming.norm(canonical) and c.kind == kind
                          and naming.norm(c.owner) == naming.norm(owner)), None)
         if existing is not None:
-            for line in evidence:
+            for line, line_ko in zip(evidence, summary_ko_lines):
                 if line not in existing.evidence and len(existing.evidence) < 6:
                     existing.evidence.append(line)
+                    existing.evidence_ko.append(line_ko)
             for line in summary:
                 if line not in existing.summary_ko and len(existing.summary_ko) < 4:
                     existing.summary_ko.append(line)
