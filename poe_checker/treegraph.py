@@ -184,6 +184,31 @@ def ascendancy_class_label(ascendancy: str, game: str = datafiles.GAME_POE1) -> 
     return f"{class_label(cls, game)} → {asc_ko}"
 
 
+
+def class_id(class_name: str) -> int | None:
+    """PoB `<Spec classId>` — 트리 자료의 직업 순서(0부터). 모르면 None."""
+    tree = graph()
+    if not tree or not class_name:
+        return None
+    for index, row in enumerate(tree.classes):
+        if row.get("name") == class_name:
+            return index
+    return None
+
+
+def ascend_class_id(ascendancy: str) -> int | None:
+    """PoB `<Spec ascendClassId>` — 그 직업 안에서의 전직 순서 + 1(1부터). 모르면 None."""
+    tree = graph()
+    name = (ascendancy or "").removesuffix("P2")
+    if not tree or not name:
+        return None
+    for row in tree.classes:
+        rows = list(row.get("ascendancies") or [])
+        if name in rows:
+            return rows.index(name) + 1
+    return None
+
+
 # ---------------------------------------------------------------------------
 # 연결성 · 단계별 노드 집합
 # ---------------------------------------------------------------------------
@@ -249,7 +274,25 @@ def progressive_nodes(final_nodes: list[str], start: str,
             points += 1
             if points >= budget:
                 break
-    return allocated
+    return _prune_sockets(allocated, start, tree)
+
+
+def _prune_sockets(nodes: list[str], start: str, tree: TreeGraph) -> list[str]:
+    """주얼 소켓을 거쳐야 닿는 노드는 떼어 낸다 — PoB 에서 끊긴 트리로 보이던 원인."""
+    wanted = {str(n) for n in nodes if not tree.is_socket(str(n))}
+    if start not in wanted:
+        return list(nodes)
+    reached = {start}
+    queue = deque([start])
+    while queue:
+        current = queue.popleft()
+        for nxt in tree.neighbors(current):
+            if nxt in wanted and nxt not in reached:
+                reached.add(nxt)
+                queue.append(nxt)
+    if reached == wanted:
+        return list(nodes)
+    return [n for n in nodes if n in reached or tree.is_socket(str(n))]
 
 
 def budgets() -> tuple[int | None, ...]:

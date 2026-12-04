@@ -15,7 +15,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from . import datafiles, deltas, korean, leveling, naming, patchnotes, patch_ko, pob, pricing, skilldb, stagepob, trade, treegraph
+from . import (datafiles, defense, deltas, korean, leveling, naming, patchnotes, patch_ko, pob,
+               pricing, skilldb, stagepob, trade, treegraph)
 
 # ---------------------------------------------------------------------------
 # 배지
@@ -710,12 +711,27 @@ def core_preview(skill: skilldb.Skill, game: str, *, refresh_price: bool = False
     }
 
 
-def step2_payload(scan: PatchScan | None, game: str, name: str) -> dict:
+
+def _defense_row(skill, game: str, library=None, ascendancy: str = "") -> dict:
+    """방어구 베이스 가이드 — 검증 PoB 장비 우선, 없으면 전직 기준."""
+    asc = ascendancy or (skill.ascendancies[0].name if skill.ascendancies else "")
+    start = treegraph.class_of(asc, game) if asc else ""
+    xml = ""
+    if library is not None:
+        try:
+            _entry, xml = _stage_build(skill, library, game)
+        except Exception:  # noqa: BLE001 - PoB 를 못 읽어도 가이드는 나간다
+            xml = ""
+    return defense.guide(asc, start, xml)
+
+
+def step2_payload(scan: PatchScan | None, game: str, name: str, library=None) -> dict:
     skill = skilldb.get_skill(game, name)
     if skill is None:
         raise KeyError(name)
     change = scan.by_key().get(skill.key) if scan else None
-    ascendancies = _asc_rows(skill, scan, datafiles.normalize_game(game))
+    key_game = datafiles.normalize_game(game)
+    ascendancies = _asc_rows(skill, scan, key_game)
     payload = {
         "skill": skill.to_dict(),
         "ascendancies": ascendancies,
@@ -728,6 +744,7 @@ def step2_payload(scan: PatchScan | None, game: str, name: str) -> dict:
         },
         "similar": skilldb.similar(game, name),
         "core": core_preview(skill, game),
+        "defense": _defense_row(skill, key_game, library),
     }
     payload["indirect"] = (indirect_check(scan, skill) if scan else
                            {"verdict": "unknown", "label": "패치노트를 먼저 분석해 주세요.",
@@ -950,10 +967,16 @@ def _stage_content(skill: skilldb.Skill, ascendancy: str, stage_index: int,
     }
 
 
-def _stage_build(skill: skilldb.Skill, library, game: str):
-    """이 스킬의 검증 스타터 중 실제 PoB 파일이 있는 첫 빌드."""
+def _stage_build(skill: skilldb.Skill, library, game: str, ascendancy: str = ""):
+    """이 스킬의 검증 스타터 중 PoB 파일이 있는 빌드.
+
+    화면에서 전직을 골랐으면 **그 전직의 빌드만** 쓴다. 다른 직업 PoB 를 그대로
+    내보내면 PoB 에 엉뚱한 직업이 찍힌다(정우 님 제보, 2026-12-04).
+    """
     if library is None:
         return None, ""
+    keys = [naming.norm(ascendancy)] if ascendancy else []
+    fallback: tuple | None = None
     for row in skill.builds:
         try:
             entry = library.get(row.get("id", ""))
@@ -962,36 +985,138 @@ def _stage_build(skill: skilldb.Skill, library, game: str):
         if entry is None:
             continue
         try:
-            payload = entry.payload()
-            xml = pob.resolve_source(payload)
+            xml = pob.resolve_source(entry.payload())
         except Exception:  # noqa: BLE001
             continue
-        if xml:
+        if not xml:
+            continue
+        if not keys:
             return entry, xml
-    return None, ""
+        try:
+            profile = pob.parse_pob_xml(xml, name=entry.name, game=game)
+        except Exception:  # noqa: BLE001
+            profile = None
+        if profile is not None and naming.norm(profile.ascendancy) in keys:
+            return entry, xml
+        if fallback is None:
+            fallback = (entry, xml)
+    return (None, "") if keys else (fallback or (None, ""))
 
 
-def _skeleton_build(skill: skilldb.Skill, library, game: str):
-    """내장 PoB 가 없는 스킬 — 같은 전직·같은 분류의 검증 스타터를 「레벨링 뼈대」로."""
+def _skeleton_build(skill: skilldb.Skill, library, game: str, ascendancy: str = ""):
+    """내장 PoB 가 없는 스킬 — 같은 전직의 동종 스타터를 「레벨링 뼈대」로.
+
+    화면에서 고른 전직이 있으면 그 전직의 빌드를 가장 먼저 본다. 없으면 같은 직업으로
+    내려가고, 그래도 없으면 같은 분류·피해 유형으로 넓힌다(PoB XML 의 직업은
+    stagepob 이 고른 전직으로 다시 못박는다).
+    """
     if library is None:
         return None, ""
     wants = {a.name for a in skill.ascendancies}
+    start_class = treegraph.class_of(ascendancy, game) if ascendancy else ""
     scored: list[tuple[int, skilldb.Skill]] = []
     for other in skilldb.all_skills(game):
         if not other.has_verified_build or other.key == skill.key:
             continue
         score = 0
+        if ascendancy and any(naming.norm(a.name) == naming.norm(ascendancy)
+                              for a in other.ascendancies):
+            score += 12         # 고른 전직과 같은 빌드가 1순위
+        elif start_class and any(treegraph.class_of(a.name, game) == start_class
+                                 for a in other.ascendancies):
+            score += 8          # 같은 시작 직업
         if other.category == skill.category:
             score += 3
         score += 2 * len({a.name for a in other.ascendancies} & wants)
-        score += len(set(other.damage_types) & set(skill.damage_types))
+        score += 2 * len(set(other.damage_types) & set(skill.damage_types))
         if score:
             scored.append((score, other))
-    for _, other in sorted(scored, key=lambda row: (-row[0], row[1].name_ko))[:4]:
+    ordered = [row for _, row in sorted(scored, key=lambda row: (-row[0], row[1].name_ko))]
+
+    def same_class(other: skilldb.Skill) -> bool:
+        return bool(start_class) and any(treegraph.class_of(a.name, game) == start_class
+                                         for a in other.ascendancies)
+
+    # 1) 고른 전직 그대로  2) 같은 시작 직업  3) 그래도 없으면 아무거나(직업은 코드에서 못박는다)
+    def build_of_class(other: skilldb.Skill) -> tuple | None:
+        """같은 시작 직업의 PoB 만 고른다(전직은 달라도 된다 — 직업은 코드에서 못박는다)."""
+        for row in other.builds:
+            try:
+                entry = library.get(row.get("id", ""))
+                if entry is None:
+                    continue
+                xml = pob.resolve_source(entry.payload())
+                profile = pob.parse_pob_xml(xml, name=entry.name, game=game)
+            except Exception:  # noqa: BLE001
+                continue
+            if profile is not None and profile.class_name == start_class:
+                return entry, xml
+        return None
+
+    # 1) 고른 전직 그대로
+    for other in ordered:
+        if not any(naming.norm(a.name) == naming.norm(ascendancy) for a in other.ascendancies):
+            continue
+        entry, payload = _stage_build(other, library, game, ascendancy)
+        if entry is not None:
+            return entry, payload
+    # 2) 같은 시작 직업(전직만 다름)
+    for other in [row for row in ordered if same_class(row)]:
+        hit = build_of_class(other)
+        if hit is not None:
+            return hit
+    # 3) 그래도 없으면 아무거나 — 코드에 직업을 못박아 내보낸다.
+    for other in ordered[:6]:
         entry, payload = _stage_build(other, library, game)
         if entry is not None:
             return entry, payload
     return None, ""
+
+
+
+def _stage_skill_sets(stages: list[dict], *, skeleton: bool = False) -> dict:
+    """구간별 「주력 + 보조 + 함께 쓰는 스킬」 — PoB 코드 <Skills> 용.
+
+    · 빌드업 구간: 화면에 보이는 빌드업 링크 그대로.
+    · 뼈대 PoB(다른 스킬 빌드를 빌려온 경우): 그 파일의 스킬은 이 스킬이 아니므로
+      모든 구간을 화면 링크로 바꿔 넣는다(코드와 설명이 어긋나지 않게).
+    """
+    out: dict[str, dict] = {}
+    for stage in stages:
+        links = stage.get("links") or {}
+        buildup = links.get("buildup") or {}
+        gems = links.get("gems") or []
+        if not gems:
+            continue
+        if not buildup and not skeleton:
+            continue
+        main = gems[0].get("name", "")
+        if not main:
+            continue
+        out[stage["key"]] = {
+            "title": (f"{buildup.get('target_ko')} 전환 전" if buildup
+                      else f"{stage.get('label', '')} — {gems[0].get('name_ko', '')}"),
+            "main": main,
+            "supports": [g.get("name", "") for g in gems[1:] if g.get("support")],
+            "also": [g.get("name", "") for g in (buildup.get("also") or []) if g.get("name")],
+        }
+    return out
+
+
+
+def _build_matches_skill(entry, skill, game: str) -> bool:
+    """빌려온 PoB 의 주력 스킬이 이 스킬(또는 그 기본 젬)과 같은 계열인가."""
+    try:
+        profile = pob.parse_pob_xml(pob.resolve_source(entry.payload()), name=entry.name,
+                                    game=game)
+    except Exception:  # noqa: BLE001
+        return False
+    def family(name: str) -> str:
+        return naming.norm(leveling.base_of(name) or name)
+
+    wanted = {family(skill.name)}
+    have = {family(g.name) for g in profile.main_skills}
+    return bool(wanted & have)
 
 
 def build_guide(scan: PatchScan | None, game: str, name: str, ascendancy: str = "",
@@ -1007,24 +1132,44 @@ def build_guide(scan: PatchScan | None, game: str, name: str, ascendancy: str = 
     stages = [_stage_content(skill, asc_ko, i, key_game) for i in range(5)]
 
     # 5단계 PoB — 실제 검증 스타터의 PoB 파일에서 구간별 코드를 만든다.
-    entry, source = _stage_build(skill, library, key_game)
+    entry, source = _stage_build(skill, library, key_game, asc_name)
     build_kind = "verified"
     build_note = "검증 스타터의 실제 PoB 에서 이 단계 트리를 만듭니다."
     if entry is None:
-        entry, source = _skeleton_build(skill, library, key_game)
+        entry, source = _skeleton_build(skill, library, key_game, asc_name)
         build_kind = "skeleton" if entry is not None else "none"
-        build_note = ("내장 PoB 가 없는 스킬입니다 — 같은 전직/피해 유형의 검증 스타터 PoB 를 "
+        build_note = ("내장 PoB 가 없는 스킬입니다 — 같은 시작 직업의 검증 스타터 PoB 를 "
                       "레벨링 뼈대로 엮습니다(직접 커스텀 참고)." if entry is not None
                       else "연결할 PoB 가 없습니다.")
+        if entry is not None:
+            build_note = (
+                f"내장 PoB 가 없는 스킬입니다 — 같은 시작 직업의 검증 스타터 「{entry.name}」 를 "
+                f"레벨링 뼈대로 쓰고, PoB 의 직업·전직은 화면에서 고른 "
+                f"{asc_ko}({treegraph.class_label(start_class, key_game)}) 로 맞췄습니다.")
+    for stage in stages:
+        stage["links"] = leveling.links_for(
+            skill, stage["key"], key_game,
+            pob_xml=source if build_kind == "verified" else "",
+            verified=(build_kind == "verified"), class_name=start_class)
+        stage["link"] = stage["links"]["text"]  # 변성·후반 전용 젬을 뺀 실제 레벨링 링크
+
+    # 5단계 PoB — 빌드업 구간은 그 구간 스킬 세트를 코드 안에도 넣는다
+    # (화면 설명과 코드의 <Skills> 가 어긋나지 않게).
+    skills_by_stage = _stage_skill_sets(stages, skeleton=(build_kind == "skeleton"))
+    # 빌려온 뼈대 PoB 의 트리 세트는 이 스킬 것이 아니다 — 같은 스킬 계열일 때만 그대로 쓴다.
+    author_ok = True
+    if build_kind == "skeleton" and entry is not None:
+        author_ok = _build_matches_skill(entry, skill, key_game)
     plan = stagepob.plan(source, ascendancy=asc_name, game=key_game,
-                         skeleton=(build_kind == "skeleton")) if source else None
+                         skeleton=(build_kind == "skeleton"),
+                         skills_by_stage=skills_by_stage,
+                         author_ok=author_ok) if source else None
     code_by_key = {row["key"]: row for row in (plan or {}).get("stages", [])}
 
     for stage in stages:
-        stage["links"] = leveling.links_for(skill, stage["key"], key_game)
-        stage["link"] = stage["links"]["text"]  # 변성·후반 전용 젬을 뺀 실제 레벨링 링크
         row = code_by_key.get(stage["key"]) or {}
         stage["pob"] = {
+            "kind": row.get("kind", ""),
             "label": row.get("kind_label", ""),
             "title": row.get("title", ""),
             "points": row.get("points", 0),
@@ -1032,7 +1177,10 @@ def build_guide(scan: PatchScan | None, game: str, name: str, ascendancy: str = 
             "note": row.get("note", ""),
             "available": bool(row.get("code")),
         }
-        stage["swap"] = leveling.SWAP_TIMING.get(stage["key"], "")
+        buildup = stage["links"].get("buildup") or {}
+        condition = stage["links"].get("condition") or {}
+        stage["swap"] = (buildup.get("swap_text") or condition.get("text")
+                         or leveling.SWAP_TIMING.get(stage["key"], ""))
 
     core_preview_data = core_preview(skill, key_game)
 
@@ -1109,6 +1257,7 @@ def build_guide(scan: PatchScan | None, game: str, name: str, ascendancy: str = 
             "items": core_preview_data["uniques"],
             "league": core_preview_data["league"],
         },
+        "defense": _defense_row(skill, key_game, library, asc_name),
         "gem_sources": gem_sources,
         "act_checks": checks,
         "glossary": [{"term": t, "desc": d} for t, d in _GLOSSARY],
@@ -1146,9 +1295,28 @@ def guide_markdown(guide: dict) -> str:
         lines.append(f"### {stage['label']} ({stage['level_range']})")
         lines.append(f"- 목표: {stage['goal']}")
         lines.append(f"- 링크: {stage['link']}")
-        link_text = (stage.get("links") or {}).get("text")
+        links = stage.get("links") or {}
+        link_text = links.get("text")
         if link_text:
             lines.append(f"- 소켓: {link_text}")
+        buildup = links.get("buildup") or {}
+        if buildup:
+            lines.append(f"- 빌드업: {buildup.get('badge', '')} — {buildup.get('source_label', '')}")
+            if buildup.get("why"):
+                lines.append(f"- 왜 이 스킬로 미나: {buildup['why']}")
+            if buildup.get("node_reason"):
+                lines.append(f"- {buildup['node_reason']}")
+            for row in buildup.get("steps") or []:
+                gems = " · ".join(g.get("name_ko", "") for g in row.get("gems") or [])
+                note = f" ({row['note']})" if row.get("note") else ""
+                lines.append(f"  - {row.get('lv', '')}: {gems}{note}")
+            if buildup.get("also"):
+                lines.append("- 함께 쓰는 스킬: " + ", ".join(
+                    g.get("name_ko", "") for g in buildup["also"]))
+            lines.append(f"- {buildup.get('swap_badge', '🔄 전환 조건')}: "
+                         f"{buildup.get('swap_at', '')} — {buildup.get('swap_text', '')}")
+        elif links.get("availability"):
+            lines.append(f"- 젬 입수: {links['availability']}")
         for note in stage["notes"]:
             lines.append(f"- {note}")
         if stage["transitions"]:
@@ -1175,6 +1343,13 @@ def guide_markdown(guide: dict) -> str:
             lines.append("- 보조 젬: " + ", ".join(s["name_ko"] for s in guide["core"]["supports"]))
         if guide["core"]["keystones"]:
             lines.append("- 키스톤: " + ", ".join(k["name_ko"] for k in guide["core"]["keystones"]))
+        lines.append("")
+    defense_row = guide.get("defense") or {}
+    if defense_row:
+        lines.append("## 방어구 베이스")
+        lines.append(f"- **{defense_row.get('label', '')}** ({defense_row.get('bases', '')}) — {defense_row.get('tip', '')}")
+        if defense_row.get("detail"):
+            lines.append(f"- 근거: {defense_row['detail']}")
         lines.append("")
     if guide["gem_sources"]:
         lines.append("## 액트별 젬 입수처")

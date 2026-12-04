@@ -1,0 +1,1353 @@
+{
+ "schema": 2,
+ "source": "v3.1.2 · PoE1 3.30 액트 빌드업 표 (젬 요구 레벨·입수처는 같은 데이터의 gem_requirements.json)",
+ "note": "액트는 「최종 스킬과 같은 속성」이 아니라 「그 직업으로 가장 편하게 밀리는 스킬」로 민다(정우 님 지시, 2026-12-04). 직업별 레벨링 사다리를 먼저 쓰고, 메커니즘이 특정 램프를 요구하는 스킬만 gems 항목에서 덮어쓴다.",
+ "npc_ko": {
+  "Nessa": "네사",
+  "Yeena": "예나",
+  "Clarissa": "클라리사",
+  "Siosa": "시오사",
+  "Petarus and Vanja": "페타루스·반야",
+  "Lilly Roth": "릴리 로스"
+ },
+ "quest_ko": {
+  "Breaking Some Eggs": "로아 알 깨트리기",
+  "Enemy at the Gate": "눈 앞의 적",
+  "Intruders in Black": "검은 침략자",
+  "Mercy Mission": "자비로운 임무",
+  "The Caged Brute": "감금된 덩치",
+  "The Siren's Cadence": "사이렌의 마침곡",
+  "The Twilight Strand": "황혼의 해안",
+  "Sharp and Cruel": "예리하고 잔인한",
+  "The Root of the Problem": "문제의 근원",
+  "A Fixture of Fate": "운명의 흔적",
+  "Lost in Love": "떠나보낸 연인",
+  "Sever the Right Hand": "오른팔 잘라내기",
+  "The Eternal Nightmare": "영원한 악몽",
+  "An Indomitable Spirit": "불굴의 혼백",
+  "Breaking the Seal": "봉인 해제"
+ },
+ "lead": "액트는 가장 진행하기 쉬운 스킬로 밀고, 레벨·세팅이 갖춰지면 주력 스킬로 갈아탑니다.",
+ "variants": {
+  "why": "변성 젬은 액트 1~3 상점에 없습니다 — 1차 미궁의 신성한 샘(변성 폰)이나 거래소에서만 나옵니다. 그래서 액트는 기본 젬으로 밀고, 미궁이 열린 뒤에 바꿉니다.",
+  "swap_at": "1차 미궁(액트 3) 이후",
+  "swap": "1차 미궁 변성 폰에서 기본 젬을 변성 젬으로 교체(또는 거래소 구매). 미궁 폰은 같은 기본 젬 계열만 후보로 나옵니다."
+ },
+ "classes": {
+  "Marauder": {
+   "branches": {
+    "attack_melee": {
+     "note": "대지 강타 → 산산조각 — 액트에서 가장 안정적으로 밀립니다.",
+     "node": "노드: 생명력·방어·근접 루트(대지 강타·산산조각)를 그대로 쓰고, 전환할 때 공격 노드 몇 개만 옮기면 됩니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Ground Slam",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Sunder",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    },
+    "attack_bow": {
+     "note": "부식성 화살 → 번개 화살.",
+     "node": "노드: 활·투사체·원소 루트를 유지 — 번개 화살과 같은 축.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Caustic Arrow",
+       "supports": [
+        "Void Manipulation",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Lightning Arrow",
+       "supports": [
+        "Added Lightning Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    },
+    "default": {
+     "note": "대지 강타 → 산산조각 — 액트에서 가장 안정적으로 밀립니다.",
+     "node": "노드: 생명력·방어·근접 루트(대지 강타·산산조각)를 그대로 쓰고, 전환할 때 공격 노드 몇 개만 옮기면 됩니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Ground Slam",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Sunder",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    },
+    "minion": {
+     "note": "격노의 유령 → 면죄 — 소환수가 몸을 대신 맞아 줘 액트가 편합니다.",
+     "node": "노드: 소환수 피해·생명력·젬 레벨 루트를 그대로 유지 — 전환해도 트리를 거의 안 바꿉니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Summon Raging Spirit",
+       "supports": [
+        "Minion Damage",
+        "Added Lightning Damage"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Absolution",
+       "supports": [
+        "Minion Damage",
+        "Added Lightning Damage"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Duelist": {
+   "branches": {
+    "attack_melee": {
+     "note": "대지 강타 → 산산조각 — 액트에서 가장 안정적으로 밀립니다.",
+     "node": "노드: 생명력·방어·근접 루트(대지 강타·산산조각)를 그대로 쓰고, 전환할 때 공격 노드 몇 개만 옮기면 됩니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Ground Slam",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Sunder",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    },
+    "attack_bow": {
+     "note": "부식성 화살 → 번개 화살.",
+     "node": "노드: 활·투사체·원소 루트를 유지 — 번개 화살과 같은 축.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Caustic Arrow",
+       "supports": [
+        "Void Manipulation",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Lightning Arrow",
+       "supports": [
+        "Added Lightning Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    },
+    "default": {
+     "note": "대지 강타 → 산산조각 — 액트에서 가장 안정적으로 밀립니다.",
+     "node": "노드: 생명력·방어·근접 루트(대지 강타·산산조각)를 그대로 쓰고, 전환할 때 공격 노드 몇 개만 옮기면 됩니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Ground Slam",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Sunder",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Witch": {
+   "branches": {
+    "minion": {
+     "note": "격노의 유령 → 면죄 — 소환수가 몸을 대신 맞아 줘 액트가 편합니다.",
+     "node": "노드: 소환수 피해·생명력·젬 레벨 루트를 그대로 유지 — 전환해도 트리를 거의 안 바꿉니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Summon Raging Spirit",
+       "supports": [
+        "Minion Damage",
+        "Added Lightning Damage"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Absolution",
+       "supports": [
+        "Minion Damage",
+        "Added Lightning Damage"
+       ]
+      }
+     ]
+    },
+    "chaos_spell": {
+     "note": "전염 → 정수 흡수 카오스 지속 피해.",
+     "node": "노드: 카오스·지속 피해·주문 루트를 유지 — 금단의 의식과 같은 피해 축이라 전환이 가볍습니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Contagion",
+       "supports": [
+        "Void Manipulation",
+        "Efficacy"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Essence Drain",
+       "supports": [
+        "Void Manipulation",
+        "Efficacy"
+       ]
+      }
+     ]
+    },
+    "chaos_attack": {
+     "note": "부식성 화살 → 독성 혼합물.",
+     "node": "노드: 카오스·지속·투사체 루트를 유지 — 독성 혼합물과 같은 축이라 전환 부담이 적습니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Caustic Arrow",
+       "supports": [
+        "Void Manipulation",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Poisonous Concoction",
+       "supports": [
+        "Void Manipulation",
+        "Deadly Ailments"
+       ]
+      }
+     ]
+    },
+    "trap": {
+     "note": "폭발 덫 → 화염 계열 덫·지뢰(폭발 덫에 연쇄 지뢰를 붙이는 방식).",
+     "node": "노드: 함정·지뢰 피해와 설치 속도 루트를 유지 — 주력이 함정·지뢰면 그대로 씁니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Explosive Trap",
+       "supports": [
+        "Multiple Traps",
+        "Added Fire Damage"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Explosive Trap",
+       "also": [
+        "Blastchain Mine"
+       ],
+       "supports": [
+        "Multiple Traps",
+        "Trap and Mine Damage"
+       ]
+      }
+     ]
+    },
+    "spell": {
+     "note": "구르는 불길(몰려오는 마그마) → 아마겟돈 낙인.",
+     "node": "노드: 주문·원소 피해 루트를 유지 — 액트 후반 아마겟돈 낙인(28레벨)으로 넘어가도 같은 노드를 씁니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Rolling Magma",
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Rolling Magma",
+       "also": [
+        "Flame Wall"
+       ],
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      }
+     ]
+    },
+    "default": {
+     "note": "구르는 불길(몰려오는 마그마) → 아마겟돈 낙인.",
+     "node": "노드: 주문·원소 피해 루트를 유지 — 액트 후반 아마겟돈 낙인(28레벨)으로 넘어가도 같은 노드를 씁니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Rolling Magma",
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Rolling Magma",
+       "also": [
+        "Flame Wall"
+       ],
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Shadow": {
+   "branches": {
+    "chaos_spell": {
+     "note": "전염 → 정수 흡수 카오스 지속 피해.",
+     "node": "노드: 카오스·지속 피해·주문 루트를 유지 — 금단의 의식과 같은 피해 축이라 전환이 가볍습니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Contagion",
+       "supports": [
+        "Void Manipulation",
+        "Efficacy"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Essence Drain",
+       "supports": [
+        "Void Manipulation",
+        "Efficacy"
+       ]
+      }
+     ]
+    },
+    "chaos_attack": {
+     "note": "부식성 화살 → 독성 혼합물.",
+     "node": "노드: 카오스·지속·투사체 루트를 유지 — 독성 혼합물과 같은 축이라 전환 부담이 적습니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Caustic Arrow",
+       "supports": [
+        "Void Manipulation",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Poisonous Concoction",
+       "supports": [
+        "Void Manipulation",
+        "Deadly Ailments"
+       ]
+      }
+     ]
+    },
+    "trap": {
+     "note": "폭발 덫 → 화염 계열 덫·지뢰(폭발 덫에 연쇄 지뢰를 붙이는 방식).",
+     "node": "노드: 함정·지뢰 피해와 설치 속도 루트를 유지 — 주력이 함정·지뢰면 그대로 씁니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Explosive Trap",
+       "supports": [
+        "Multiple Traps",
+        "Added Fire Damage"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Explosive Trap",
+       "also": [
+        "Blastchain Mine"
+       ],
+       "supports": [
+        "Multiple Traps",
+        "Trap and Mine Damage"
+       ]
+      }
+     ]
+    },
+    "attack_melee": {
+     "note": "환영 무기 투척 → 서리 칼날 — 민첩 근접도 액트가 편합니다.",
+     "node": "노드: 민첩·근접·투사체 루트를 유지.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Spectral Throw",
+       "supports": [
+        "Faster Attacks",
+        "Added Cold Damage"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Frost Blades",
+       "supports": [
+        "Faster Attacks",
+        "Added Cold Damage"
+       ]
+      }
+     ]
+    },
+    "attack_bow": {
+     "note": "부식성 화살 → 독성 혼합물.",
+     "node": "노드: 카오스·지속·투사체 루트를 유지 — 독성 혼합물과 같은 축이라 전환 부담이 적습니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Caustic Arrow",
+       "supports": [
+        "Void Manipulation",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Poisonous Concoction",
+       "supports": [
+        "Void Manipulation",
+        "Deadly Ailments"
+       ]
+      }
+     ]
+    },
+    "spell": {
+     "note": "구르는 불길(몰려오는 마그마) → 아마겟돈 낙인.",
+     "node": "노드: 주문·원소 피해 루트를 유지 — 액트 후반 아마겟돈 낙인(28레벨)으로 넘어가도 같은 노드를 씁니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Rolling Magma",
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Rolling Magma",
+       "also": [
+        "Flame Wall"
+       ],
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      }
+     ]
+    },
+    "default": {
+     "note": "전염 → 정수 흡수 카오스 지속 피해.",
+     "node": "노드: 카오스·지속 피해·주문 루트를 유지 — 금단의 의식과 같은 피해 축이라 전환이 가볍습니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Contagion",
+       "supports": [
+        "Void Manipulation",
+        "Efficacy"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Essence Drain",
+       "supports": [
+        "Void Manipulation",
+        "Efficacy"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Ranger": {
+   "branches": {
+    "chaos_attack": {
+     "note": "부식성 화살 → 독성 혼합물.",
+     "node": "노드: 카오스·지속·투사체 루트를 유지 — 독성 혼합물과 같은 축이라 전환 부담이 적습니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Caustic Arrow",
+       "supports": [
+        "Void Manipulation",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Poisonous Concoction",
+       "supports": [
+        "Void Manipulation",
+        "Deadly Ailments"
+       ]
+      }
+     ]
+    },
+    "attack_bow": {
+     "note": "부식성 화살 → 번개 화살.",
+     "node": "노드: 활·투사체·원소 루트를 유지 — 번개 화살과 같은 축.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Caustic Arrow",
+       "supports": [
+        "Void Manipulation",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Lightning Arrow",
+       "supports": [
+        "Added Lightning Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    },
+    "attack_melee": {
+     "note": "부식성 화살 → 독성 혼합물.",
+     "node": "노드: 카오스·지속·투사체 루트를 유지 — 독성 혼합물과 같은 축이라 전환 부담이 적습니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Caustic Arrow",
+       "supports": [
+        "Void Manipulation",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Poisonous Concoction",
+       "supports": [
+        "Void Manipulation",
+        "Deadly Ailments"
+       ]
+      }
+     ]
+    },
+    "default": {
+     "note": "부식성 화살 → 번개 화살.",
+     "node": "노드: 활·투사체·원소 루트를 유지 — 번개 화살과 같은 축.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Caustic Arrow",
+       "supports": [
+        "Void Manipulation",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Lightning Arrow",
+       "supports": [
+        "Added Lightning Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Templar": {
+   "branches": {
+    "minion": {
+     "note": "격노의 유령 → 면죄 — 소환수가 몸을 대신 맞아 줘 액트가 편합니다.",
+     "node": "노드: 소환수 피해·생명력·젬 레벨 루트를 그대로 유지 — 전환해도 트리를 거의 안 바꿉니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Summon Raging Spirit",
+       "supports": [
+        "Minion Damage",
+        "Added Lightning Damage"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Absolution",
+       "supports": [
+        "Minion Damage",
+        "Added Lightning Damage"
+       ]
+      }
+     ]
+    },
+    "chaos_spell": {
+     "note": "전염 → 정수 흡수 카오스 지속 피해.",
+     "node": "노드: 카오스·지속 피해·주문 루트를 유지 — 금단의 의식과 같은 피해 축이라 전환이 가볍습니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Contagion",
+       "supports": [
+        "Void Manipulation",
+        "Efficacy"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Essence Drain",
+       "supports": [
+        "Void Manipulation",
+        "Efficacy"
+       ]
+      }
+     ]
+    },
+    "trap": {
+     "note": "폭발 덫 → 화염 계열 덫·지뢰(폭발 덫에 연쇄 지뢰를 붙이는 방식).",
+     "node": "노드: 함정·지뢰 피해와 설치 속도 루트를 유지 — 주력이 함정·지뢰면 그대로 씁니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Explosive Trap",
+       "supports": [
+        "Multiple Traps",
+        "Added Fire Damage"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Explosive Trap",
+       "also": [
+        "Blastchain Mine"
+       ],
+       "supports": [
+        "Multiple Traps",
+        "Trap and Mine Damage"
+       ]
+      }
+     ]
+    },
+    "totem": {
+     "note": "신성한 화염 토템 하나로 액트를 밀 수 있습니다.",
+     "node": "노드: 토템·화염 루트를 그대로 유지.",
+     "steps": [
+      {
+       "lv": "1~27",
+       "main": "Holy Flame Totem",
+       "supports": [
+        "Added Fire Damage",
+        "Elemental Focus"
+       ]
+      }
+     ]
+    },
+    "spell": {
+     "note": "구르는 불길(몰려오는 마그마) → 아마겟돈 낙인.",
+     "node": "노드: 주문·원소 피해 루트를 유지 — 액트 후반 아마겟돈 낙인(28레벨)으로 넘어가도 같은 노드를 씁니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Rolling Magma",
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Rolling Magma",
+       "also": [
+        "Flame Wall"
+       ],
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      }
+     ]
+    },
+    "default": {
+     "note": "구르는 불길(몰려오는 마그마) → 아마겟돈 낙인.",
+     "node": "노드: 주문·원소 피해 루트를 유지 — 액트 후반 아마겟돈 낙인(28레벨)으로 넘어가도 같은 노드를 씁니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Rolling Magma",
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Rolling Magma",
+       "also": [
+        "Flame Wall"
+       ],
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      }
+     ]
+    },
+    "attack_melee": {
+     "note": "대지 강타 → 산산조각 — 액트에서 가장 안정적으로 밀립니다.",
+     "node": "노드: 생명력·방어·근접 루트(대지 강타·산산조각)를 그대로 쓰고, 전환할 때 공격 노드 몇 개만 옮기면 됩니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Ground Slam",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Sunder",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Scion": {
+   "branches": {
+    "attack_melee": {
+     "note": "대지 강타 → 산산조각 — 액트에서 가장 안정적으로 밀립니다.",
+     "node": "노드: 생명력·방어·근접 루트(대지 강타·산산조각)를 그대로 쓰고, 전환할 때 공격 노드 몇 개만 옮기면 됩니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Ground Slam",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Sunder",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    },
+    "attack_bow": {
+     "note": "부식성 화살 → 번개 화살.",
+     "node": "노드: 활·투사체·원소 루트를 유지 — 번개 화살과 같은 축.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Caustic Arrow",
+       "supports": [
+        "Void Manipulation",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Lightning Arrow",
+       "supports": [
+        "Added Lightning Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    },
+    "spell": {
+     "note": "구르는 불길(몰려오는 마그마) → 아마겟돈 낙인.",
+     "node": "노드: 주문·원소 피해 루트를 유지 — 액트 후반 아마겟돈 낙인(28레벨)으로 넘어가도 같은 노드를 씁니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Rolling Magma",
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Rolling Magma",
+       "also": [
+        "Flame Wall"
+       ],
+       "supports": [
+        "Added Fire Damage",
+        "Combustion"
+       ]
+      }
+     ]
+    },
+    "default": {
+     "note": "대지 강타 → 산산조각 — 액트에서 가장 안정적으로 밀립니다.",
+     "node": "노드: 생명력·방어·근접 루트(대지 강타·산산조각)를 그대로 쓰고, 전환할 때 공격 노드 몇 개만 옮기면 됩니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Ground Slam",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Sunder",
+       "supports": [
+        "Added Fire Damage",
+        "Faster Attacks"
+       ]
+      }
+     ]
+    },
+    "minion": {
+     "note": "격노의 유령 → 면죄 — 소환수가 몸을 대신 맞아 줘 액트가 편합니다.",
+     "node": "노드: 소환수 피해·생명력·젬 레벨 루트를 그대로 유지 — 전환해도 트리를 거의 안 바꿉니다.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Summon Raging Spirit",
+       "supports": [
+        "Minion Damage",
+        "Added Lightning Damage"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Absolution",
+       "supports": [
+        "Minion Damage",
+        "Added Lightning Damage"
+       ]
+      }
+     ]
+    },
+    "chaos_spell": {
+     "note": "전염 → 정수 흡수 카오스 지속 피해.",
+     "node": "노드: 카오스·지속 피해·주문 루트를 유지.",
+     "steps": [
+      {
+       "lv": "1~11",
+       "main": "Contagion",
+       "supports": [
+        "Void Manipulation",
+        "Efficacy"
+       ]
+      },
+      {
+       "lv": "12~27",
+       "main": "Essence Drain",
+       "supports": [
+        "Void Manipulation",
+        "Efficacy"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "gems": {
+  "Righteous Fire": {
+   "why": "정의의 화염(16레벨)은 켜 두는 동안 생명력을 계속 태우는 스킬이라, 화염 저항 75%와 생명력 재생이 없으면 켜자마자 죽습니다. 화염 주문에 억지로 맞추지 말고, 야만전사 기준으로 가장 편한 대지 강타 → 산산조각으로 액트를 민 뒤 저항·재생이 갖춰지면 갈아탑니다.",
+   "swap": {
+    "at": "16레벨 이후 · 액트 2~4",
+    "text": "화염 저항 75% · 생명력 재생(또는 '생명력 전환' 보조)을 갖춘 뒤 교체. 저항이 모자라면 4연결에 생명력 전환을 넣어 자해를 마나로 돌립니다."
+   }
+  },
+  "Forbidden Rite": {
+   "why": "금단의 의식(16레벨 · 액트 2)은 시전할 때마다 최대 생명력 40%와 에쉴 25%를 카오스 자해로 태웁니다. 카오스 저항이 -60%인 액트에서는 자해만으로 죽습니다. 마녀·그림자는 전염 · 정수 흡수 카오스 지속 피해가 가장 편한 액트 진행이라 그걸로 밀다가 넘어갑니다.",
+   "steps13": [
+    {
+     "lv": "1~11",
+     "gems": [
+      "Contagion"
+     ],
+     "note": "전염(4레벨)만으로 밀고"
+    },
+    {
+     "lv": "12~23",
+     "gems": [
+      "Essence Drain",
+      "Contagion"
+     ],
+     "note": "정수 흡수가 합류(액트 1 사이렌의 마침곡)"
+    },
+    {
+     "lv": "24~",
+     "gems": [
+      "Essence Drain",
+      "Contagion",
+      "Bane"
+     ],
+     "note": "파멸(24레벨 · 액트 3 클라리사)을 더해 정리 속도 보완"
+    }
+   ],
+   "acts13": {
+    "main": "Essence Drain",
+    "also": [
+     "Contagion"
+    ],
+    "supports": [
+     "Void Manipulation",
+     "Efficacy"
+    ]
+   },
+   "acts410": {
+    "main": "Forbidden Rite",
+    "also": [
+     "Bane"
+    ],
+    "supports": [
+     "Void Manipulation",
+     "Controlled Destruction",
+     "Faster Casting",
+     "Added Chaos Damage"
+    ]
+   },
+   "swap": {
+    "at": "액트 4~6 · 20레벨 이후",
+    "text": "카오스 저항 0% 이상 · 생명력 2,000 · 자해를 되돌릴 회복(생명력 재생이나 흡수)을 갖춘 뒤 교체."
+   },
+   "node": "노드: 카오스·지속 피해·주문 루트를 유지 — 금단의 의식과 같은 피해 축이라 전환이 가볍습니다."
+  },
+  "Forbidden Rite of Soul Sacrifice": {
+   "why": "영혼 희생의 금단의 의식은 변성 젬이라 1차 미궁 이후에야 나오고, 자해도 그대로입니다. 액트는 전염 · 정수 흡수 카오스 지속 피해로 밀고, 카오스 저항과 회복이 갖춰진 뒤에 바꿉니다.",
+   "steps13": [
+    {
+     "lv": "1~11",
+     "gems": [
+      "Contagion"
+     ],
+     "note": "전염(4레벨)으로 시작"
+    },
+    {
+     "lv": "12~23",
+     "gems": [
+      "Essence Drain",
+      "Contagion"
+     ],
+     "note": "정수 흡수 합류"
+    },
+    {
+     "lv": "24~",
+     "gems": [
+      "Essence Drain",
+      "Contagion",
+      "Bane"
+     ],
+     "note": "파멸 추가"
+    }
+   ],
+   "acts13": {
+    "main": "Essence Drain",
+    "also": [
+     "Contagion"
+    ],
+    "supports": [
+     "Void Manipulation",
+     "Efficacy"
+    ]
+   },
+   "acts410": {
+    "main": "Forbidden Rite",
+    "also": [
+     "Bane"
+    ],
+    "supports": [
+     "Void Manipulation",
+     "Controlled Destruction",
+     "Faster Casting",
+     "Added Chaos Damage"
+    ]
+   },
+   "swap": {
+    "at": "1차 미궁 이후 + 액트 4~6",
+    "text": "기본 금단의 의식(16레벨)으로 먼저 넘어가고, 카오스 저항 0% 이상 · 생명력 2,000 · 회복이 갖춰지면 변성(영혼 희생)으로 교체."
+   },
+   "node": "노드: 카오스·지속 피해·주문 루트를 유지 — 금단의 의식과 같은 피해 축입니다."
+  },
+  "Summon Holy Relic": {
+   "why": "신성한 유물은 4레벨부터 있지만, 유물이 딜을 내려면 소환수 피해 · 젬 레벨 · '내가 때리면 유물이 따라 때리는' 구조가 필요해 액트 초반엔 거의 아무것도 못 합니다. 마녀·성전사는 격노의 유령 → 면죄가 가장 편한 액트 진행이라 그걸로 밀고, 소환수 세팅이 갖춰진 액트 5~7에 전환합니다.",
+   "steps13": [
+    {
+     "lv": "1~11",
+     "gems": [
+      "Summon Raging Spirit"
+     ],
+     "note": "격노의 유령(4레벨)으로 밀고"
+    },
+    {
+     "lv": "12~",
+     "gems": [
+      "Absolution"
+     ],
+     "note": "면죄(액트 1 사이렌의 마침곡 보상)로 교체"
+    }
+   ],
+   "acts13": {
+    "main": "Absolution",
+    "also": [
+     "Summon Raging Spirit"
+    ],
+    "supports": [
+     "Minion Damage",
+     "Added Lightning Damage"
+    ]
+   },
+   "acts410": {
+    "main": "Summon Holy Relic",
+    "also": [
+     "Absolution"
+    ],
+    "supports": [
+     "Minion Damage",
+     "Unbound Ailments",
+     "Void Manipulation",
+     "Minion Life"
+    ]
+   },
+   "swap": {
+    "at": "액트 5~7 · 40레벨 전후",
+    "text": "소환수 피해 트리 · 주력 젬 레벨 +1 · 유물과 함께 쓸 타격 스킬(면죄·징벌) 4연결이 준비되면 교체. 신념의 변성은 1차 미궁 이후."
+   },
+   "node": "노드: 소환수 피해·생명력·젬 레벨 루트를 유지 — 유물도 같은 소환수 노드를 씁니다."
+  },
+  "Summon Holy Relic of Conviction": {
+   "why": "신념의 신성한 유물 소환은 변성 젬이라 미궁 이후에야 나옵니다. 게다가 유물이 딜을 내려면 소환수 피해 · 젬 레벨 · 타격 구조가 필요합니다. 격노의 유령 → 면죄(12레벨)로 액트를 밀고 세팅이 갖춰진 뒤 바꿉니다.",
+   "steps13": [
+    {
+     "lv": "1~11",
+     "gems": [
+      "Summon Raging Spirit"
+     ],
+     "note": "격노의 유령으로 밀고"
+    },
+    {
+     "lv": "12~",
+     "gems": [
+      "Absolution"
+     ],
+     "note": "면죄로 교체"
+    }
+   ],
+   "acts13": {
+    "main": "Absolution",
+    "also": [
+     "Summon Raging Spirit"
+    ],
+    "supports": [
+     "Minion Damage",
+     "Added Lightning Damage"
+    ]
+   },
+   "acts410": {
+    "main": "Summon Holy Relic",
+    "also": [
+     "Absolution"
+    ],
+    "supports": [
+     "Minion Damage",
+     "Unbound Ailments",
+     "Void Manipulation",
+     "Minion Life"
+    ]
+   },
+   "swap": {
+    "at": "1차 미궁 이후 + 액트 5~7",
+    "text": "기본 유물로 먼저 넘어간 뒤, 소환수 피해 트리와 젬 레벨 +1이 갖춰지면 신념의 변성으로 교체."
+   },
+   "node": "노드: 소환수 피해·생명력·젬 레벨 루트를 유지 — 유물도 같은 소환수 노드를 씁니다."
+  },
+  "Absolution": {
+   "why": "면죄는 12레벨 젬입니다. 그 전까지는 격노의 유령(4레벨)으로 밀고 12레벨에 갈아탑니다 — 마녀·성전사의 가장 편한 액트 진행입니다.",
+   "steps13": [
+    {
+     "lv": "1~11",
+     "gems": [
+      "Summon Raging Spirit"
+     ],
+     "note": "격노의 유령으로 밀고"
+    },
+    {
+     "lv": "12~",
+     "gems": [
+      "Absolution"
+     ],
+     "note": "면죄로 교체"
+    }
+   ],
+   "acts13": {
+    "main": "Summon Raging Spirit",
+    "also": [],
+    "supports": [
+     "Minion Damage",
+     "Added Lightning Damage"
+    ]
+   },
+   "swap": {
+    "at": "12레벨 · 액트 1~2",
+    "text": "면죄 젬을 확보(사이렌의 마침곡 보상 또는 네사 상점)하면 바로 교체."
+   },
+   "node": "노드: 소환수 피해·생명력 루트를 유지 — 면죄도 소환수 계열입니다."
+  },
+  "Dominating Blow": {
+   "why": "지배의 맹타는 28레벨 젬입니다. 성전사는 격노의 유령 → 면죄로 액트를 밀다가, 액트 3에서 지배의 맹타 젬을 얻고 소환수 트리가 갖춰지면 갈아탑니다.",
+   "swap": {
+    "at": "28레벨 · 액트 3",
+    "text": "지배의 맹타 젬(액트 3 오른팔 잘라내기)과 소환수 트리가 준비되면 교체."
+   },
+   "node": "노드: 소환수 피해·생명력 루트를 유지 — 지배의 맹타도 소환수 계열입니다."
+  },
+  "Dominating Blow of Inspiring": {
+   "why": "격려의 지배의 맹타는 28레벨 변성 젬입니다. 격노의 유령 → 면죄로 액트를 밀다가, 액트 3에서 지배의 맹타를 얻고 미궁 이후 변성으로 바꿉니다.",
+   "swap": {
+    "at": "28레벨 · 액트 3 이후(변성은 미궁)",
+    "text": "지배의 맹타 기본 젬을 먼저 쓰고, 1차 미궁 변성 폰에서 격려의 변성으로 교체."
+   },
+   "node": "노드: 소환수 피해·생명력 루트를 유지 — 지배의 맹타도 소환수 계열입니다."
+  },
+  "Raise Spectre": {
+   "why": "망령 소환은 28레벨 젬이고, 액트 2~3에는 쓸 만한 망령 시체도 없습니다. 격노의 유령 → 면죄로 액트를 밀고, 액트 4 이후 좋은 시체를 만나면 바꿉니다.",
+   "swap": {
+    "at": "28레벨 · 액트 4 이후",
+    "text": "망령 젬 + 원하는 시체(액트 4~ 사냥)가 준비되면 교체."
+   },
+   "node": "노드: 소환수 피해·생명력·젬 레벨 루트를 유지."
+  },
+  "Animate Guardian": {
+   "why": "수호자 기동은 28레벨이고 그 자체로 딜을 내는 스킬이 아닙니다. 격노의 유령 → 면죄로 액트를 밀고, 액트 3 이후 장비를 물릴 여유가 생기면 데려옵니다.",
+   "swap": {
+    "at": "28레벨 · 액트 3 이후",
+    "text": "수호자 기동 젬과 물릴 장비(생명력·저항)가 준비되면 교체."
+   },
+   "node": "노드: 소환수 피해·생명력 루트를 유지."
+  },
+  "Explosive Arrow": {
+   "why": "폭발 화살은 28레벨 젬이고 폭발을 쌓으려면 공격 속도와 5연결이 필요합니다. 성전사는 신성한 화염 토템으로 액트를 밀다가(폭발 화살 발리스타 스타터의 실제 레벨링), 28레벨에 갈아탑니다.",
+   "swap": {
+    "at": "28레벨 · 액트 3",
+    "text": "폭발 화살 젬과 4~5연결이 준비되면 교체."
+   },
+   "node": "노드: 화염·투사체·토템(발리스타) 루트를 유지 — 액트는 토템/화염으로 밀어도 전환이 가볍습니다."
+  },
+  "Boneshatter": {
+   "why": "뼈 박살은 28레벨 젬이라 쌓이는 외상 피해를 버틸 생명력·재생도 필요합니다. 야만전사는 대지 강타 → 산산조각으로 액트를 밀고 28레벨에 갈아탑니다.",
+   "swap": {
+    "at": "28레벨 · 액트 3",
+    "text": "뼈 박살 젬과 재생(생명력 재생·'생명력 전환')이 준비되면 교체."
+   },
+   "node": "노드: 생명력·방어·근접 루트를 유지 — 뼈 박살도 같은 근접 루트입니다."
+  },
+  "Boneshatter of Complex Trauma": {
+   "why": "복합 외상의 뼈 박살은 28레벨 변성 젬이라 외상 중첩을 버틸 재생도 필요합니다. 대지 강타 → 산산조각으로 액트를 밀고, 28레벨에 기본 뼈 박살로 넘어간 뒤 미궁에서 변성으로 바꿉니다.",
+   "swap": {
+    "at": "28레벨 + 1차 미궁 이후",
+    "text": "기본 뼈 박살로 먼저 넘어가고, 재생과 5연결이 갖춰지면 복합 외상 변성으로 교체."
+   },
+   "node": "노드: 생명력·방어·근접 루트를 유지 — 뼈 박살도 같은 근접 루트입니다."
+  },
+  "Vaal Cold Snap": {
+   "why": "바알 한파는 16레벨 젬이고 바알 젬은 상점에서 팔지 않습니다(바알 희생·거래소). 마녀는 소환수(격노의 유령 → 면죄)로 액트를 밀다가, 한파 젬을 얻고 냉기 지속 피해 세팅이 되면 바꿉니다.",
+   "swap": {
+    "at": "16레벨 이후",
+    "text": "바알 한파를 얻으면(바알 희생 결과·거래소) 교체. 일반 한파만으로도 운용됩니다."
+   },
+   "node": "노드: 냉기·지속 피해 루트를 유지 — 소환수로 밀어도 액트 후 냉기 지속 노드만 찍으면 됩니다."
+  },
+  "Tornado of Elemental Turbulence": {
+   "why": "격동하는 원소의 회오리는 34레벨 변성 젬이라 액트 1~3에는 아예 없습니다. 성전사는 신성한 화염 토템으로 액트를 밀고, 회오리 기본 젬(34레벨)과 미궁 변성을 얻은 뒤 바꿉니다.",
+   "swap": {
+    "at": "34레벨 + 1차 미궁 이후",
+    "text": "회오리 기본 젬을 얻고 미궁 변성 폰에서 격동하는 변성으로 교체."
+   },
+   "node": "노드: 원소·주문 루트를 유지."
+  },
+  "Cast on Critical Strike": {
+   "why": "치명타 시 시전은 드랍·거래소 전용 보조라 액트에서 쓸 수 없습니다. 액트는 직접 시전(또는 평타 계열)으로 밀고, 치명타 확률과 5연결이 갖춰진 뒤에 CoC로 바꿉니다.",
+   "swap": {
+    "at": "액트 8~10 이후",
+    "text": "치명타 확률 40% 이상 · 5연결 · 주문 피해 무기(또는 스킬 젬 레벨)가 준비되면 CoC 링크로 교체."
+   },
+   "node": "노드: 치명타·주문 루트를 유지 — CoC는 같은 치명타 노드를 씁니다."
+  }
+ },
+ "archetypes": {
+  "_note": "직업 정보가 없는 경우(전직 미정) 마지막으로 쓰는 분류별 초반 젬. 요구 레벨 데이터로 검증된 것만 넣는다.",
+  "melee": {
+   "main": "Ground Slam",
+   "supports": [
+    "Added Fire Damage",
+    "Faster Attacks"
+   ]
+  },
+  "bow": {
+   "main": "Burning Arrow",
+   "supports": [
+    "Added Fire Damage",
+    "Faster Attacks"
+   ]
+  },
+  "spell": {
+   "main": "Fireball",
+   "supports": [
+    "Added Fire Damage",
+    "Arcane Surge"
+   ]
+  },
+  "spell|화염": {
+   "main": "Rolling Magma",
+   "supports": [
+    "Added Fire Damage",
+    "Combustion"
+   ]
+  },
+  "spell|냉기": {
+   "main": "Freezing Pulse",
+   "supports": [
+    "Added Cold Damage",
+    "Efficacy"
+   ]
+  },
+  "spell|번개": {
+   "main": "Spark",
+   "supports": [
+    "Added Lightning Damage",
+    "Arcane Surge"
+   ]
+  },
+  "spell|물리": {
+   "main": "Ethereal Knives",
+   "supports": [
+    "Added Fire Damage",
+    "Efficacy"
+   ]
+  },
+  "spell|카오스": {
+   "main": "Contagion",
+   "supports": [
+    "Void Manipulation",
+    "Efficacy"
+   ]
+  },
+  "minion": {
+   "main": "Summon Raging Spirit",
+   "supports": [
+    "Minion Damage",
+    "Added Lightning Damage"
+   ]
+  },
+  "totem": {
+   "main": "Holy Flame Totem",
+   "supports": [
+    "Added Fire Damage",
+    "Elemental Focus"
+   ]
+  },
+  "trap": {
+   "main": "Explosive Trap",
+   "supports": [
+    "Multiple Traps",
+    "Added Fire Damage"
+   ]
+  },
+  "dot": {
+   "main": "Fireball",
+   "supports": [
+    "Added Fire Damage",
+    "Combustion"
+   ]
+  },
+  "dot|화염": {
+   "main": "Rolling Magma",
+   "supports": [
+    "Added Fire Damage",
+    "Combustion"
+   ]
+  },
+  "dot|냉기": {
+   "main": "Freezing Pulse",
+   "supports": [
+    "Added Cold Damage",
+    "Efficacy"
+   ]
+  },
+  "dot|번개": {
+   "main": "Spark",
+   "supports": [
+    "Added Lightning Damage",
+    "Arcane Surge"
+   ]
+  },
+  "dot|물리": {
+   "main": "Ground Slam",
+   "supports": [
+    "Added Fire Damage",
+    "Faster Attacks"
+   ]
+  },
+  "dot|카오스": {
+   "main": "Contagion",
+   "supports": [
+    "Void Manipulation",
+    "Efficacy"
+   ]
+  },
+  "default": {
+   "main": "Fireball",
+   "supports": [
+    "Added Fire Damage",
+    "Arcane Surge"
+   ]
+  }
+ }
+}

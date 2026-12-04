@@ -1185,7 +1185,8 @@ class AppState:
         if not (name or "").strip():
             raise ApiError("스킬을 선택해 주세요.")
         try:
-            return wizard.step2_payload(self.current_scan(), game or self.game, name)
+            return wizard.step2_payload(self.current_scan(), game or self.game, name,
+                                        library=self.library)
         except KeyError as exc:
             raise ApiError(f"'{name}' 스킬을 찾지 못했습니다.", status=404) from exc
 

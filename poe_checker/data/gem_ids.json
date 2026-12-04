@@ -1,0 +1,3349 @@
+{
+ "source": "Path of Building Data/Gems.lua (PoE1)",
+ "gems": {
+  "Absolution": {
+   "gemId": "Metadata/Items/Gems/SkillGemAbsolution",
+   "variantId": "Absolution"
+  },
+  "Absolution of Inspiring": {
+   "gemId": "Metadata/Items/Gems/SkillGemAbsolutionAltX",
+   "variantId": "AbsolutionAltX"
+  },
+  "Added Chaos Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAddedChaosDamage",
+   "variantId": "SupportAddedChaosDamage"
+  },
+  "Added Cold Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAddedColdDamage",
+   "variantId": "SupportAddedColdDamage"
+  },
+  "Added Fire Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAddedFireDamage",
+   "variantId": "SupportAddedFireDamage"
+  },
+  "Added Lightning Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAddedLightningDamage",
+   "variantId": "SupportAddedLightningDamage"
+  },
+  "Additional Accuracy": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAdditionalAccuracy",
+   "variantId": "SupportAdditionalAccuracy"
+  },
+  "Advanced Traps": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAdvancedTraps",
+   "variantId": "SupportAdvancedTraps"
+  },
+  "Alchemist's Mark": {
+   "gemId": "Metadata/Items/Gems/SkillGemAlchemistsMark",
+   "variantId": "AlchemistsMark"
+  },
+  "Ambush": {
+   "gemId": "Metadata/Items/Gems/SkillGemAmbush",
+   "variantId": "Ambush"
+  },
+  "Ancestral Call": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAncestralCall",
+   "variantId": "SupportAncestralCall"
+  },
+  "Ancestral Cry": {
+   "gemId": "Metadata/Items/Gems/SkillGemAncestralCry",
+   "variantId": "AncestralCry"
+  },
+  "Anger": {
+   "gemId": "Metadata/Items/Gems/SkillGemAnger",
+   "variantId": "Anger"
+  },
+  "Animate Guardian": {
+   "gemId": "Metadata/Items/Gems/SkillGemAnimateGuardian",
+   "variantId": "AnimateGuardian"
+  },
+  "Animate Guardian of Smiting": {
+   "gemId": "Metadata/Items/Gems/SkillGemAnimateGuardianAltX",
+   "variantId": "AnimateGuardianAltX"
+  },
+  "Animate Weapon": {
+   "gemId": "Metadata/Items/Gems/SkillGemAnimateWeapon",
+   "variantId": "AnimateWeapon"
+  },
+  "Animate Weapon of Ranged Arms": {
+   "gemId": "Metadata/Items/Gems/SkillGemAnimateWeaponAltY",
+   "variantId": "AnimateWeaponAltY"
+  },
+  "Animate Weapon of Self Reflection": {
+   "gemId": "Metadata/Items/Gems/SkillGemAnimateWeaponAltX",
+   "variantId": "AnimateWeaponAltX"
+  },
+  "Annihilation": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAnnhilation",
+   "variantId": "SupportAnnhilation"
+  },
+  "Arc": {
+   "gemId": "Metadata/Items/Gems/SkillGemArc",
+   "variantId": "Arc"
+  },
+  "Arc of Oscillating": {
+   "gemId": "Metadata/Items/Gems/SkillGemArcAltY",
+   "variantId": "ArcAltY"
+  },
+  "Arc of Surging": {
+   "gemId": "Metadata/Items/Gems/SkillGemArcAltX",
+   "variantId": "ArcAltX"
+  },
+  "Arcane Cloak": {
+   "gemId": "Metadata/Items/Gems/SkillGemArcaneCloak",
+   "variantId": "ArcaneCloak"
+  },
+  "Arcane Link": {
+   "gemId": "Metadata/Items/Gems/SkillGemArcaneLink",
+   "variantId": "ArcaneLink"
+  },
+  "Arcane Surge": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportArcaneSurge",
+   "variantId": "SupportArcaneSurge"
+  },
+  "Arcanist Brand": {
+   "gemId": "Metadata/Items/Gems/SkillGemBrandSupport",
+   "variantId": "BrandSupport"
+  },
+  "Archmage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportArchmage",
+   "variantId": "SupportArchmage"
+  },
+  "Arctic Armour": {
+   "gemId": "Metadata/Items/Gems/SkillGemArcticArmour",
+   "variantId": "ArcticArmour"
+  },
+  "Armageddon Brand": {
+   "gemId": "Metadata/Items/Gems/SkillGemArmageddonBrand",
+   "variantId": "ArmageddonBrand"
+  },
+  "Armageddon Brand of Recall": {
+   "gemId": "Metadata/Items/Gems/SkillGemArmageddonBrandAltY",
+   "variantId": "ArmageddonBrandAltY"
+  },
+  "Armageddon Brand of Volatility": {
+   "gemId": "Metadata/Items/Gems/SkillGemArmageddonBrandAltX",
+   "variantId": "ArmageddonBrandAltX"
+  },
+  "Arrogance": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportArrogance",
+   "variantId": "SupportArrogance"
+  },
+  "Arrow Nova": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportArrowNova",
+   "variantId": "SupportArrowNova"
+  },
+  "Artillery Ballista": {
+   "gemId": "Metadata/Items/Gems/SkillGemArtilleryBallista",
+   "variantId": "ArtilleryBallista"
+  },
+  "Artillery Ballista of Cross Strafe": {
+   "gemId": "Metadata/Items/Gems/SkillGemArtilleryBallistaAltX",
+   "variantId": "ArtilleryBallistaAltX"
+  },
+  "Artillery Ballista of Focus Fire": {
+   "gemId": "Metadata/Items/Gems/SkillGemArtilleryBallistaAltY",
+   "variantId": "ArtilleryBallistaAltY"
+  },
+  "Assassin's Mark": {
+   "gemId": "Metadata/Items/Gems/SkillGemAssassinsMark",
+   "variantId": "AssassinsMark"
+  },
+  "Autoexertion": {
+   "gemId": "Metadata/Items/Gems/SkillGemAutoexertion",
+   "variantId": "Autoexertion"
+  },
+  "Automation": {
+   "gemId": "Metadata/Items/Gems/SkillGemAutomation",
+   "variantId": "Automation"
+  },
+  "Awakened Added Chaos Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedAddedChaosDamage",
+   "variantId": "SupportAwakenedAddedChaosDamage"
+  },
+  "Awakened Added Cold Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedAddedColdDamage",
+   "variantId": "SupportAwakenedAddedColdDamage"
+  },
+  "Awakened Added Fire Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedAddedFireDamage",
+   "variantId": "SupportAwakenedAddedFireDamage"
+  },
+  "Awakened Added Lightning Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedAddedLightningDamage",
+   "variantId": "SupportAwakenedAddedLightningDamage"
+  },
+  "Awakened Ancestral Call": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedAncestralCall",
+   "variantId": "SupportAwakenedAncestralCall"
+  },
+  "Awakened Arrow Nova": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedArrowNova",
+   "variantId": "SupportAwakenedArrowNova"
+  },
+  "Awakened Blasphemy": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedBlasphemy",
+   "variantId": "SupportAwakenedBlasphemy"
+  },
+  "Awakened Brutality": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedBrutality",
+   "variantId": "SupportAwakenedBrutality"
+  },
+  "Awakened Burning Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedBurningDamage",
+   "variantId": "SupportAwakenedBurningDamage"
+  },
+  "Awakened Cast On Critical Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedCastOnCriticalStrike",
+   "variantId": "SupportAwakenedCastOnCriticalStrike"
+  },
+  "Awakened Cast While Channelling": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedCastWhileChannelling",
+   "variantId": "SupportAwakenedCastWhileChannelling"
+  },
+  "Awakened Chain": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedChain",
+   "variantId": "SupportAwakenedChain"
+  },
+  "Awakened Cold Penetration": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedColdPenetration",
+   "variantId": "SupportAwakenedColdPenetration"
+  },
+  "Awakened Controlled Destruction": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedControlledDestruction",
+   "variantId": "SupportAwakenedControlledDestruction"
+  },
+  "Awakened Deadly Ailments": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedDeadlyAilments",
+   "variantId": "SupportAwakenedDeadlyAilments"
+  },
+  "Awakened Elemental Damage with Attacks": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedElementalDamageWithAttacks",
+   "variantId": "SupportAwakenedElementalDamageWithAttacks"
+  },
+  "Awakened Elemental Focus": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedElementalFocus",
+   "variantId": "SupportAwakenedElementalFocus"
+  },
+  "Awakened Empower": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedEmpower",
+   "variantId": "SupportAwakenedEmpower"
+  },
+  "Awakened Enhance": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedEnhance",
+   "variantId": "SupportAwakenedEnhance"
+  },
+  "Awakened Enlighten": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedEnlighten",
+   "variantId": "SupportAwakenedEnlighten"
+  },
+  "Awakened Fire Penetration": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedFirePenetration",
+   "variantId": "SupportAwakenedFirePenetration"
+  },
+  "Awakened Fork": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedFork",
+   "variantId": "SupportAwakenedFork"
+  },
+  "Awakened Generosity": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedGenerosity",
+   "variantId": "SupportAwakenedGenerosity"
+  },
+  "Awakened Greater Multiple Projectiles": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedGreaterMultipleProjectiles",
+   "variantId": "SupportAwakenedGreaterMultipleProjectiles"
+  },
+  "Awakened Hextouch": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedHextouch",
+   "variantId": "SupportAwakenedHextouch"
+  },
+  "Awakened Increased Area of Effect": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedIncreasedAreaofEffect",
+   "variantId": "SupportAwakenedIncreasedAreaofEffect"
+  },
+  "Awakened Lightning Penetration": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedLightningPenetration",
+   "variantId": "SupportAwakenedLightningPenetration"
+  },
+  "Awakened Melee Physical Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedMeleePhysicalDamage",
+   "variantId": "SupportAwakenedMeleePhysicalDamage"
+  },
+  "Awakened Melee Splash": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedMeleeSplash",
+   "variantId": "SupportAwakenedMeleeSplash"
+  },
+  "Awakened Minion Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedMinionDamage",
+   "variantId": "SupportAwakenedMinionDamage"
+  },
+  "Awakened Multistrike": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedMultistrike",
+   "variantId": "SupportAwakenedMultistrike"
+  },
+  "Awakened Spell Cascade": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedSpellCascade",
+   "variantId": "SupportAwakenedSpellCascade"
+  },
+  "Awakened Spell Echo": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedSpellEcho",
+   "variantId": "SupportAwakenedSpellEcho"
+  },
+  "Awakened Swift Affliction": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedSwiftAffliction",
+   "variantId": "SupportAwakenedSwiftAffliction"
+  },
+  "Awakened Unbound Ailments": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedUnboundAilments",
+   "variantId": "SupportAwakenedUnboundAilments"
+  },
+  "Awakened Unleash": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedUnleash",
+   "variantId": "SupportAwakenedUnleash"
+  },
+  "Awakened Vicious Projectiles": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedViciousProjectiles",
+   "variantId": "SupportAwakenedViciousProjectiles"
+  },
+  "Awakened Void Manipulation": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportAwakenedVoidManipulation",
+   "variantId": "SupportAwakenedVoidManipulation"
+  },
+  "Ball Lightning": {
+   "gemId": "Metadata/Items/Gems/SkillGemBallLightning",
+   "variantId": "BallLightning"
+  },
+  "Ball Lightning of Orbiting": {
+   "gemId": "Metadata/Items/Gems/SkillGemBallLightningAltX",
+   "variantId": "BallLightningAltX"
+  },
+  "Ball Lightning of Static": {
+   "gemId": "Metadata/Items/Gems/SkillGemBallLightningAltY",
+   "variantId": "BallLightningAltY"
+  },
+  "Ballista Totem": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBallistaTotem",
+   "variantId": "SupportBallistaTotem"
+  },
+  "Bane": {
+   "gemId": "Metadata/Items/Gems/SkillGemBane",
+   "variantId": "Bane"
+  },
+  "Bane of Condemnation": {
+   "gemId": "Metadata/Items/Gems/SkillGemBaneAltX",
+   "variantId": "BaneAltX"
+  },
+  "Barrage": {
+   "gemId": "Metadata/Items/Gems/SkillGemBarrage",
+   "variantId": "Barrage"
+  },
+  "Barrage Support": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBarrage",
+   "variantId": "SupportBarrage"
+  },
+  "Barrage of Volley Fire": {
+   "gemId": "Metadata/Items/Gems/SkillGemBarrageAltX",
+   "variantId": "BarrageAltX"
+  },
+  "Battlemage's Cry": {
+   "gemId": "Metadata/Items/Gems/SkillGemBattlemagesCry",
+   "variantId": "BattlemagesCry"
+  },
+  "Bear Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemBearTrap",
+   "variantId": "BearTrap"
+  },
+  "Bear Trap of Skewers": {
+   "gemId": "Metadata/Items/Gems/SkillGemBearTrapAltX",
+   "variantId": "BearTrapAltX"
+  },
+  "Behead": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBehead",
+   "variantId": "SupportBehead"
+  },
+  "Berserk": {
+   "gemId": "Metadata/Items/Gems/SkillGemBerserk",
+   "variantId": "Berserk"
+  },
+  "Blade Blast": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeBlast",
+   "variantId": "BladeBlast"
+  },
+  "Blade Blast of Dagger Detonation": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeBlastAltY",
+   "variantId": "BladeBlastAltY"
+  },
+  "Blade Blast of Unloading": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeBlastAltX",
+   "variantId": "BladeBlastAltX"
+  },
+  "Blade Flurry": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeFlurry",
+   "variantId": "BladeFlurry"
+  },
+  "Blade Flurry of Incision": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeFlurryAltX",
+   "variantId": "BladeFlurryAltX"
+  },
+  "Blade Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeTrap",
+   "variantId": "BladeTrap"
+  },
+  "Blade Trap of Greatswords": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeTrapAltX",
+   "variantId": "BladeTrapAltX"
+  },
+  "Blade Trap of Laceration": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeTrapAltY",
+   "variantId": "BladeTrapAltY"
+  },
+  "Blade Vortex": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeVortex",
+   "variantId": "BladeVortex"
+  },
+  "Blade Vortex of the Scythe": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeVortexAltX",
+   "variantId": "BladeVortexAltX"
+  },
+  "Bladefall": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladefall",
+   "variantId": "Bladefall"
+  },
+  "Bladefall of Impaling": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladefallAltY",
+   "variantId": "BladefallAltY"
+  },
+  "Bladefall of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladefallAltZ",
+   "variantId": "BladefallAltZ"
+  },
+  "Bladefall of Volleys": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladefallAltX",
+   "variantId": "BladefallAltX"
+  },
+  "Bladestorm": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladestorm",
+   "variantId": "Bladestorm"
+  },
+  "Bladestorm of Uncertainty": {
+   "gemId": "Metadata/Items/Gems/SkillGemBladestormAltX",
+   "variantId": "BladestormAltX"
+  },
+  "Blasphemy": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBlasphemy",
+   "variantId": "SupportBlasphemy"
+  },
+  "Blast Rain": {
+   "gemId": "Metadata/Items/Gems/SkillGemBlastRain",
+   "variantId": "BlastRain"
+  },
+  "Blast Rain of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemBlastRainAltX",
+   "variantId": "BlastRainAltX"
+  },
+  "Blastchain Mine": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBlastchainMine",
+   "variantId": "SupportBlastchainMine"
+  },
+  "Blazing Salvo": {
+   "gemId": "Metadata/Items/Gems/SkillGemBlazingSalvo",
+   "variantId": "BlazingSalvo"
+  },
+  "Blessed Call": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBlessedCall",
+   "variantId": "SupportBlessedCall"
+  },
+  "Blight": {
+   "gemId": "Metadata/Items/Gems/SkillGemBlight",
+   "variantId": "Blight"
+  },
+  "Blight of Atrophy": {
+   "gemId": "Metadata/Items/Gems/SkillGemBlightAltY",
+   "variantId": "BlightAltY"
+  },
+  "Blight of Contagion": {
+   "gemId": "Metadata/Items/Gems/SkillGemBlightAltX",
+   "variantId": "BlightAltX"
+  },
+  "Blind": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBlind",
+   "variantId": "SupportBlind"
+  },
+  "Blink Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemBlinkArrow",
+   "variantId": "BlinkArrow"
+  },
+  "Blink Arrow of Bombarding Clones": {
+   "gemId": "Metadata/Items/Gems/SkillGemBlinkArrowAltX",
+   "variantId": "BlinkArrowAltX"
+  },
+  "Blink Arrow of Prismatic Clones": {
+   "gemId": "Metadata/Items/Gems/SkillGemBlinkArrowAltY",
+   "variantId": "BlinkArrowAltY"
+  },
+  "Block Chance Reduction": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBlockChanceReduction",
+   "variantId": "SupportBlockChanceReduction"
+  },
+  "Blood Rage": {
+   "gemId": "Metadata/Items/Gems/SkillGemBloodRage",
+   "variantId": "BloodRage"
+  },
+  "Blood and Sand": {
+   "gemId": "Metadata/Items/Gems/SkillGemBloodAndSand",
+   "variantId": "BloodAndSand"
+  },
+  "Bloodlust": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBloodlust",
+   "variantId": "SupportBloodlust"
+  },
+  "Bloodsoaked Banner": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBloodsoakedBanner",
+   "variantId": "SupportBloodsoakedBanner"
+  },
+  "Bloodthirst": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBloodthirst",
+   "variantId": "SupportBloodthirst"
+  },
+  "Bodyswap": {
+   "gemId": "Metadata/Items/Gems/SkillGemBodyswap",
+   "variantId": "Bodyswap"
+  },
+  "Bodyswap of Sacrifice": {
+   "gemId": "Metadata/Items/Gems/SkillGemBodyswapAltX",
+   "variantId": "BodyswapAltX"
+  },
+  "Bone Offering": {
+   "gemId": "Metadata/Items/Gems/SkillGemBoneOffering",
+   "variantId": "BoneOffering"
+  },
+  "Bonechill": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBonechill",
+   "variantId": "SupportBonechill"
+  },
+  "Boneshatter": {
+   "gemId": "Metadata/Items/Gems/SkillGemBoneshatter",
+   "variantId": "Boneshatter"
+  },
+  "Boneshatter of Carnage": {
+   "gemId": "Metadata/Items/Gems/SkillGemBoneshatterAltY",
+   "variantId": "BoneshatterAltY"
+  },
+  "Boneshatter of Complex Trauma": {
+   "gemId": "Metadata/Items/Gems/SkillGemBoneshatterAltX",
+   "variantId": "BoneshatterAltX"
+  },
+  "Bonespire": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBonespire",
+   "variantId": "SupportBonespire"
+  },
+  "Brand Recall": {
+   "gemId": "Metadata/Items/Gems/SkillGemBrandRecall",
+   "variantId": "BrandRecall"
+  },
+  "Brutality": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBrutality",
+   "variantId": "SupportBrutality"
+  },
+  "Burning Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemBurningArrow",
+   "variantId": "BurningArrow"
+  },
+  "Burning Arrow of Vigour": {
+   "gemId": "Metadata/Items/Gems/SkillGemBurningArrowAltX",
+   "variantId": "BurningArrowAltX"
+  },
+  "Burning Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportBurningDamage",
+   "variantId": "SupportBurningDamage"
+  },
+  "Cast On Critical Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCastOnCriticalStrike",
+   "variantId": "SupportCastOnCriticalStrike"
+  },
+  "Cast on Death": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCastOnDeath",
+   "variantId": "SupportCastOnDeath"
+  },
+  "Cast on Melee Kill": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCastonMeleeKill",
+   "variantId": "SupportCastonMeleeKill"
+  },
+  "Cast on Ward Break": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCastOnWardBreak",
+   "variantId": "SupportCastOnWardBreak"
+  },
+  "Cast when Damage Taken": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCastWhenDamageTaken",
+   "variantId": "SupportCastWhenDamageTaken"
+  },
+  "Cast when Stunned": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCastWhenStunned",
+   "variantId": "SupportCastWhenStunned"
+  },
+  "Cast while Channelling": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCastWhileChannelling",
+   "variantId": "SupportCastWhileChannelling"
+  },
+  "Caustic Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemCausticArrow",
+   "variantId": "CausticArrow"
+  },
+  "Caustic Arrow of Poison": {
+   "gemId": "Metadata/Items/Gems/SkillGemCausticArrowAltX",
+   "variantId": "CausticArrowAltX"
+  },
+  "Chain": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportChain",
+   "variantId": "SupportChain"
+  },
+  "Chain Hook": {
+   "gemId": "Metadata/Items/Gems/SkillGemChainHook",
+   "variantId": "ChainHook"
+  },
+  "Chain Hook of Angling": {
+   "gemId": "Metadata/Items/Gems/SkillGemChainHookAltX",
+   "variantId": "ChainHookAltX"
+  },
+  "Chain Hook of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemChainHookAltY",
+   "variantId": "ChainHookAltY"
+  },
+  "Chance to Bleed": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportChancetoBleed",
+   "variantId": "SupportChancetoBleed"
+  },
+  "Chance to Flee": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportChancetoFlee",
+   "variantId": "SupportChancetoFlee"
+  },
+  "Chance to Poison": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportChancetoPoison",
+   "variantId": "SupportChancetoPoison"
+  },
+  "Charged Dash": {
+   "gemId": "Metadata/Items/Gems/SkillGemChargedDash",
+   "variantId": "ChargedDash"
+  },
+  "Charged Dash of Projection": {
+   "gemId": "Metadata/Items/Gems/SkillGemChargedDashAltX",
+   "variantId": "ChargedDashAltX"
+  },
+  "Charged Mines": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportChargedMines",
+   "variantId": "SupportChargedMines"
+  },
+  "Charged Traps": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportChargedTraps",
+   "variantId": "SupportChargedTraps"
+  },
+  "Clarity": {
+   "gemId": "Metadata/Items/Gems/SkillGemClarity",
+   "variantId": "Clarity"
+  },
+  "Cleave": {
+   "gemId": "Metadata/Items/Gems/SkillGemCleave",
+   "variantId": "Cleave"
+  },
+  "Cleave of Rage": {
+   "gemId": "Metadata/Items/Gems/SkillGemCleaveAltX",
+   "variantId": "CleaveAltX"
+  },
+  "Close Combat": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCloseCombat",
+   "variantId": "SupportCloseCombat"
+  },
+  "Cluster Traps": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportClusterTraps",
+   "variantId": "SupportClusterTraps"
+  },
+  "Cobra Lash": {
+   "gemId": "Metadata/Items/Gems/SkillGemCobraLash",
+   "variantId": "CobraLash"
+  },
+  "Cold Penetration": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportColdPenetration",
+   "variantId": "SupportColdPenetration"
+  },
+  "Cold Snap": {
+   "gemId": "Metadata/Items/Gems/SkillGemColdSnap",
+   "variantId": "ColdSnap"
+  },
+  "Cold Snap of Power": {
+   "gemId": "Metadata/Items/Gems/SkillGemColdSnapAltX",
+   "variantId": "ColdSnapAltX"
+  },
+  "Cold to Fire": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportColdtoFire",
+   "variantId": "SupportColdtoFire"
+  },
+  "Combustion": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCombustion",
+   "variantId": "SupportCombustion"
+  },
+  "Communion": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMinionPact",
+   "variantId": "SupportMinionPact"
+  },
+  "Companionship": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCompanionship",
+   "variantId": "SupportCompanionship"
+  },
+  "Concentrated Effect": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportConcentratedEffect",
+   "variantId": "SupportConcentratedEffect"
+  },
+  "Conductivity": {
+   "gemId": "Metadata/Items/Gems/SkillGemConductivity",
+   "variantId": "Conductivity"
+  },
+  "Conflagration": {
+   "gemId": "Metadata/Items/Gems/SkillGemConflagration",
+   "variantId": "Conflagration"
+  },
+  "Congregation": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCongregation",
+   "variantId": "SupportCongregation"
+  },
+  "Consecrated Path": {
+   "gemId": "Metadata/Items/Gems/SkillGemConsecratedPath",
+   "variantId": "ConsecratedPath"
+  },
+  "Consecrated Path of Endurance": {
+   "gemId": "Metadata/Items/Gems/SkillGemConsecratedPathAltX",
+   "variantId": "ConsecratedPathAltX"
+  },
+  "Constriction": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportConstriction",
+   "variantId": "SupportConstriction"
+  },
+  "Contagion": {
+   "gemId": "Metadata/Items/Gems/SkillGemContagion",
+   "variantId": "Contagion"
+  },
+  "Contagion of Subsiding": {
+   "gemId": "Metadata/Items/Gems/SkillGemContagionAltX",
+   "variantId": "ContagionAltX"
+  },
+  "Contagion of Transference": {
+   "gemId": "Metadata/Items/Gems/SkillGemContagionAltY",
+   "variantId": "ContagionAltY"
+  },
+  "Controlled Blaze": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportControlledBlaze",
+   "variantId": "SupportControlledBlaze"
+  },
+  "Controlled Destruction": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportControlledDestruction",
+   "variantId": "SupportControlledDestruction"
+  },
+  "Conversion Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemConversionTrap",
+   "variantId": "ConversionTrap"
+  },
+  "Convocation": {
+   "gemId": "Metadata/Items/Gems/SkillGemConvocation",
+   "variantId": "Convocation"
+  },
+  "Cooldown Recovery": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCooldownRecovery",
+   "variantId": "SupportCooldownRecovery"
+  },
+  "Corrupting Cry": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCorruptingCry",
+   "variantId": "SupportCorruptingCry"
+  },
+  "Corrupting Fever": {
+   "gemId": "Metadata/Items/Gems/SkillGemCorruptingFever",
+   "variantId": "CorruptingFever"
+  },
+  "Coursing Current": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCrustaceousGrasp",
+   "variantId": "SupportCrustaceousGrasp"
+  },
+  "Crackling Lance": {
+   "gemId": "Metadata/Items/Gems/SkillGemCracklingLance",
+   "variantId": "CracklingLance"
+  },
+  "Crackling Lance of Branching": {
+   "gemId": "Metadata/Items/Gems/SkillGemCracklingLanceAltX",
+   "variantId": "CracklingLanceAltX"
+  },
+  "Crackling Lance of Disintegration": {
+   "gemId": "Metadata/Items/Gems/SkillGemCracklingLanceAltY",
+   "variantId": "CracklingLanceAltY"
+  },
+  "Creeping Frost": {
+   "gemId": "Metadata/Items/Gems/SkillGemCreepingFrost",
+   "variantId": "CreepingFrost"
+  },
+  "Creeping Frost of Floes": {
+   "gemId": "Metadata/Items/Gems/SkillGemCreepingFrostAltX",
+   "variantId": "CreepingFrostAltX"
+  },
+  "Cremation": {
+   "gemId": "Metadata/Items/Gems/SkillGemCremation",
+   "variantId": "Cremation"
+  },
+  "Cremation of Exhuming": {
+   "gemId": "Metadata/Items/Gems/SkillGemCremationAltX",
+   "variantId": "CremationAltX"
+  },
+  "Cremation of the Volcano": {
+   "gemId": "Metadata/Items/Gems/SkillGemCremationAltY",
+   "variantId": "CremationAltY"
+  },
+  "Critical Strike Affliction": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCriticalStrikeAffliction",
+   "variantId": "SupportCriticalStrikeAffliction"
+  },
+  "Cruelty": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCruelty",
+   "variantId": "SupportCruelty"
+  },
+  "Crushing Fist": {
+   "gemId": "Metadata/Items/Gems/SkillGemCrushingFist",
+   "variantId": "CrushingFist"
+  },
+  "Crystalfall": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCrystalfall",
+   "variantId": "SupportCrystalfall"
+  },
+  "Cull the Weak": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCullTheWeak",
+   "variantId": "SupportCullTheWeak"
+  },
+  "Culling Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCullingStrike",
+   "variantId": "SupportCullingStrike"
+  },
+  "Cursed Ground": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportCursedGround",
+   "variantId": "SupportCursedGround"
+  },
+  "Cyclone": {
+   "gemId": "Metadata/Items/Gems/SkillGemCyclone",
+   "variantId": "Cyclone"
+  },
+  "Cyclone of Tumult": {
+   "gemId": "Metadata/Items/Gems/SkillGemCycloneAltX",
+   "variantId": "CycloneAltX"
+  },
+  "Damage on Full Life": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportDamageOnFullLife",
+   "variantId": "SupportDamageOnFullLife"
+  },
+  "Dark Bargain": {
+   "gemId": "Metadata/Items/Gems/SkillGemDarkPact",
+   "variantId": "DarkPact"
+  },
+  "Dark Bargain of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemDarkPactAltX",
+   "variantId": "DarkPactAltX"
+  },
+  "Dash": {
+   "gemId": "Metadata/Items/Gems/SkillGemDash",
+   "variantId": "Dash"
+  },
+  "Deadly Ailments": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportDeadlyAilments",
+   "variantId": "SupportDeadlyAilments"
+  },
+  "Decay": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportDecay",
+   "variantId": "SupportDecay"
+  },
+  "Decoy Totem": {
+   "gemId": "Metadata/Items/Gems/SkillGemDecoyTotem",
+   "variantId": "DecoyTotem"
+  },
+  "Defiance Banner": {
+   "gemId": "Metadata/Items/Gems/SkillGemDefianceBanner",
+   "variantId": "DefianceBanner"
+  },
+  "Desecrate": {
+   "gemId": "Metadata/Items/Gems/SkillGemDesecrate",
+   "variantId": "Desecrate"
+  },
+  "Despair": {
+   "gemId": "Metadata/Items/Gems/SkillGemDespair",
+   "variantId": "Despair"
+  },
+  "Destitution": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportDestitution",
+   "variantId": "SupportDestitution"
+  },
+  "Destructive Link": {
+   "gemId": "Metadata/Items/Gems/SkillGemDestructiveLink",
+   "variantId": "DestructiveLink"
+  },
+  "Determination": {
+   "gemId": "Metadata/Items/Gems/SkillGemDetermination",
+   "variantId": "Determination"
+  },
+  "Detonate Dead": {
+   "gemId": "Metadata/Items/Gems/SkillGemDetonateDead",
+   "variantId": "DetonateDead"
+  },
+  "Detonate Dead of Chain Reaction": {
+   "gemId": "Metadata/Items/Gems/SkillGemDetonateDeadAltY",
+   "variantId": "DetonateDeadAltY"
+  },
+  "Detonate Dead of Scavenging": {
+   "gemId": "Metadata/Items/Gems/SkillGemDetonateDeadAltX",
+   "variantId": "DetonateDeadAltX"
+  },
+  "Detonate Mines": {
+   "gemId": "Metadata/Items/Gems/SkillGemGemDetonateMines",
+   "variantId": "GemDetonateMines"
+  },
+  "Devour": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportDevour",
+   "variantId": "SupportDevour"
+  },
+  "Devouring Totem": {
+   "gemId": "Metadata/Items/Gems/SkillGemDevouringTotem",
+   "variantId": "DevouringTotem"
+  },
+  "Diminishment": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportDiminishment",
+   "variantId": "SupportDiminishment"
+  },
+  "Discharge": {
+   "gemId": "Metadata/Items/Gems/SkillGemDischarge",
+   "variantId": "Discharge"
+  },
+  "Discharge of Misery": {
+   "gemId": "Metadata/Items/Gems/SkillGemDischargeAltX",
+   "variantId": "DischargeAltX"
+  },
+  "Discipline": {
+   "gemId": "Metadata/Items/Gems/SkillGemDiscipline",
+   "variantId": "Discipline"
+  },
+  "Disempower": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportDisempower",
+   "variantId": "SupportDisempower"
+  },
+  "Divine Blast": {
+   "gemId": "Metadata/Items/Gems/SkillGemDivineBlast",
+   "variantId": "DivineBlast"
+  },
+  "Divine Blast of Radiance": {
+   "gemId": "Metadata/Items/Gems/SkillGemDivineBlastAltX",
+   "variantId": "DivineBlastAltX"
+  },
+  "Divine Blessing": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportDivineBlessing",
+   "variantId": "SupportDivineBlessing"
+  },
+  "Divine Ire": {
+   "gemId": "Metadata/Items/Gems/SkillGemDivineIre",
+   "variantId": "DivineIre"
+  },
+  "Divine Ire of Disintegration": {
+   "gemId": "Metadata/Items/Gems/SkillGemDivineIreAltY",
+   "variantId": "DivineIreAltY"
+  },
+  "Divine Ire of Holy Lightning": {
+   "gemId": "Metadata/Items/Gems/SkillGemDivineIreAltX",
+   "variantId": "DivineIreAltX"
+  },
+  "Divine Retribution": {
+   "gemId": "Metadata/Items/Gems/SkillGemDivineRetribution",
+   "variantId": "DivineRetribution"
+  },
+  "Divine Sentinel": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportDivineSentinel",
+   "variantId": "SupportDivineSentinel"
+  },
+  "Dominating Blow": {
+   "gemId": "Metadata/Items/Gems/SkillGemDominatingBlow",
+   "variantId": "DominatingBlow"
+  },
+  "Dominating Blow of Inspiring": {
+   "gemId": "Metadata/Items/Gems/SkillGemDominatingBlowAltX",
+   "variantId": "DominatingBlowAltX"
+  },
+  "Double Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemDoubleStrike",
+   "variantId": "DoubleStrike"
+  },
+  "Double Strike of Impaling": {
+   "gemId": "Metadata/Items/Gems/SkillGemDoubleStrikeAltX",
+   "variantId": "DoubleStrikeAltX"
+  },
+  "Double Strike of Momentum": {
+   "gemId": "Metadata/Items/Gems/SkillGemDoubleStrikeAltY",
+   "variantId": "DoubleStrikeAltY"
+  },
+  "Dread Banner": {
+   "gemId": "Metadata/Items/Gems/SkillGemDreadBanner",
+   "variantId": "DreadBanner"
+  },
+  "Dual Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemDualStrike",
+   "variantId": "DualStrike"
+  },
+  "Dual Strike of Ambidexterity": {
+   "gemId": "Metadata/Items/Gems/SkillGemDualStrikeAltX",
+   "variantId": "DualStrikeAltX"
+  },
+  "Earthbreaker": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportEarthbreaker",
+   "variantId": "SupportEarthbreaker"
+  },
+  "Earthquake": {
+   "gemId": "Metadata/Items/Gems/SkillGemEarthquake",
+   "variantId": "Earthquake"
+  },
+  "Earthquake of Amplification": {
+   "gemId": "Metadata/Items/Gems/SkillGemEarthquakeAltX",
+   "variantId": "EarthquakeAltX"
+  },
+  "Earthshatter": {
+   "gemId": "Metadata/Items/Gems/SkillGemEarthshatter",
+   "variantId": "Earthshatter"
+  },
+  "Earthshatter of Fragility": {
+   "gemId": "Metadata/Items/Gems/SkillGemEarthshatterAltX",
+   "variantId": "EarthshatterAltX"
+  },
+  "Earthshatter of Prominence": {
+   "gemId": "Metadata/Items/Gems/SkillGemEarthshatterAltY",
+   "variantId": "EarthshatterAltY"
+  },
+  "Eclipse": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportEclipse",
+   "variantId": "SupportEclipse"
+  },
+  "Efficacy": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportEfficacy",
+   "variantId": "SupportEfficacy"
+  },
+  "Eldritch Blasphemy": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportEldritchBlasphemy",
+   "variantId": "SupportEldritchBlasphemy"
+  },
+  "Elemental Army": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportElementalArmy",
+   "variantId": "SupportElementalArmy"
+  },
+  "Elemental Damage with Attacks": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportElementalDamageWithAttacks",
+   "variantId": "SupportElementalDamageWithAttacks"
+  },
+  "Elemental Focus": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportElementalFocus",
+   "variantId": "SupportElementalFocus"
+  },
+  "Elemental Hit": {
+   "gemId": "Metadata/Items/Gems/SkillGemElementalHit",
+   "variantId": "ElementalHit"
+  },
+  "Elemental Hit of the Spectrum": {
+   "gemId": "Metadata/Items/Gems/SkillGemElementalHitAltX",
+   "variantId": "ElementalHitAltX"
+  },
+  "Elemental Penetration": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportElementalPenetration",
+   "variantId": "SupportElementalPenetration"
+  },
+  "Elemental Proliferation": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportElementalProliferation",
+   "variantId": "SupportElementalProliferation"
+  },
+  "Elemental Weakness": {
+   "gemId": "Metadata/Items/Gems/SkillGemElementalWeakness",
+   "variantId": "ElementalWeakness"
+  },
+  "Empower": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportEmpower",
+   "variantId": "SupportEmpower"
+  },
+  "Encumbrance": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportEncumbrance",
+   "variantId": "SupportEncumbrance"
+  },
+  "Endurance Charge on Melee Stun": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportEnduranceChargeOnMeleeStun",
+   "variantId": "SupportEnduranceChargeOnMeleeStun"
+  },
+  "Enduring Cry": {
+   "gemId": "Metadata/Items/Gems/SkillGemEnduringCry",
+   "variantId": "EnduringCry"
+  },
+  "Energy Blade": {
+   "gemId": "Metadata/Items/Gems/SkillGemEnergyBlade",
+   "variantId": "EnergyBlade"
+  },
+  "Energy Leech": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportEnergyLeech",
+   "variantId": "SupportEnergyLeech"
+  },
+  "Enfeeble": {
+   "gemId": "Metadata/Items/Gems/SkillGemEnfeeble",
+   "variantId": "Enfeeble"
+  },
+  "Enhance": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportEnhance",
+   "variantId": "SupportEnhance"
+  },
+  "Enlighten": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportEnlighten",
+   "variantId": "SupportEnlighten"
+  },
+  "Ensnaring Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemEnsnaringArrow",
+   "variantId": "EnsnaringArrow"
+  },
+  "Essence Drain": {
+   "gemId": "Metadata/Items/Gems/SkillGemEssenceDrain",
+   "variantId": "EssenceDrain"
+  },
+  "Essence Drain of Desperation": {
+   "gemId": "Metadata/Items/Gems/SkillGemEssenceDrainAltX",
+   "variantId": "EssenceDrainAltX"
+  },
+  "Essence Drain of Wickedness": {
+   "gemId": "Metadata/Items/Gems/SkillGemEssenceDrainAltY",
+   "variantId": "EssenceDrainAltY"
+  },
+  "Eternal Blessing": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportEternalBlessing",
+   "variantId": "SupportEternalBlessing"
+  },
+  "Ethereal Knives": {
+   "gemId": "Metadata/Items/Gems/SkillGemEtherealKnives",
+   "variantId": "EtherealKnives"
+  },
+  "Ethereal Knives of Lingering Blades": {
+   "gemId": "Metadata/Items/Gems/SkillGemEtherealKnivesAltX",
+   "variantId": "EtherealKnivesAltX"
+  },
+  "Ethereal Knives of the Massacre": {
+   "gemId": "Metadata/Items/Gems/SkillGemEtherealKnivesAltY",
+   "variantId": "EtherealKnivesAltY"
+  },
+  "Eviscerate": {
+   "gemId": "Metadata/Items/Gems/SkillGemEviscerate",
+   "variantId": "Eviscerate"
+  },
+  "Excommunicate": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportExcommunicate",
+   "variantId": "SupportExcommunicate"
+  },
+  "Exemplar": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportExemplar",
+   "variantId": "SupportExemplar"
+  },
+  "Expert Retaliation": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportExpertRetaliation",
+   "variantId": "SupportExpertRetaliation"
+  },
+  "Explosive Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemExplosiveArrow",
+   "variantId": "ExplosiveArrow"
+  },
+  "Explosive Concoction": {
+   "gemId": "Metadata/Items/Gems/SkillGemExplosiveConcoction",
+   "variantId": "ExplosiveConcoction"
+  },
+  "Explosive Concoction of Destruction": {
+   "gemId": "Metadata/Items/Gems/SkillGemExplosiveConcoctionAltX",
+   "variantId": "ExplosiveConcoctionAltX"
+  },
+  "Explosive Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemExplosiveTrap",
+   "variantId": "ExplosiveTrap"
+  },
+  "Explosive Trap of Magnitude": {
+   "gemId": "Metadata/Items/Gems/SkillGemExplosiveTrapAltY",
+   "variantId": "ExplosiveTrapAltY"
+  },
+  "Explosive Trap of Shrapnel": {
+   "gemId": "Metadata/Items/Gems/SkillGemExplosiveTrapAltX",
+   "variantId": "ExplosiveTrapAltX"
+  },
+  "Exsanguinate": {
+   "gemId": "Metadata/Items/Gems/SkillGemExsanguinate",
+   "variantId": "Exsanguinate"
+  },
+  "Exsanguinate of Transmission": {
+   "gemId": "Metadata/Items/Gems/SkillGemExsanguinateAltX",
+   "variantId": "ExsanguinateAltX"
+  },
+  "Eye of Winter": {
+   "gemId": "Metadata/Items/Gems/SkillGemEyeOfWinter",
+   "variantId": "EyeOfWinter"
+  },
+  "Eye of Winter of Finality": {
+   "gemId": "Metadata/Items/Gems/SkillGemEyeOfWinterAltX",
+   "variantId": "EyeOfWinterAltX"
+  },
+  "Eye of Winter of Transience": {
+   "gemId": "Metadata/Items/Gems/SkillGemEyeOfWinterAltY",
+   "variantId": "EyeOfWinterAltY"
+  },
+  "Faster Attacks": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFasterAttacks",
+   "variantId": "SupportFasterAttacks"
+  },
+  "Faster Casting": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFasterCasting",
+   "variantId": "SupportFasterCasting"
+  },
+  "Faster Projectiles": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFasterProjectiles",
+   "variantId": "SupportFasterProjectiles"
+  },
+  "Feeding Frenzy": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFeedingFrenzy",
+   "variantId": "SupportFeedingFrenzy"
+  },
+  "Fire Penetration": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFirePenetration",
+   "variantId": "SupportFirePenetration"
+  },
+  "Fire Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemFireTrap",
+   "variantId": "FireTrap"
+  },
+  "Fire Trap of Blasting": {
+   "gemId": "Metadata/Items/Gems/SkillGemFireTrapAltX",
+   "variantId": "FireTrapAltX"
+  },
+  "Fireball": {
+   "gemId": "Metadata/Items/Gems/SkillGemFireball",
+   "variantId": "Fireball"
+  },
+  "Fireball of Radiation": {
+   "gemId": "Metadata/Items/Gems/SkillGemFireballAltX",
+   "variantId": "FireballAltX"
+  },
+  "Firestorm": {
+   "gemId": "Metadata/Items/Gems/SkillGemFirestorm",
+   "variantId": "Firestorm"
+  },
+  "Firestorm of Meteors": {
+   "gemId": "Metadata/Items/Gems/SkillGemFirestormAltX",
+   "variantId": "FirestormAltX"
+  },
+  "Firestorm of Pelting": {
+   "gemId": "Metadata/Items/Gems/SkillGemFirestormAltY",
+   "variantId": "FirestormAltY"
+  },
+  "Fissure": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFissure",
+   "variantId": "SupportFissure"
+  },
+  "Fist of War": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFistofWar",
+   "variantId": "SupportFistofWar"
+  },
+  "Flame Dash": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlameDash",
+   "variantId": "FlameDash"
+  },
+  "Flame Dash of Return": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlameDashAltY",
+   "variantId": "FlameDashAltY"
+  },
+  "Flame Link": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlameLink",
+   "variantId": "FlameLink"
+  },
+  "Flame Surge": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlameSurge",
+   "variantId": "FlameSurge"
+  },
+  "Flame Surge of Combusting": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlameSurgeAltX",
+   "variantId": "FlameSurgeAltX"
+  },
+  "Flame Wall": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlameWall",
+   "variantId": "FlameWall"
+  },
+  "Flameblast": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlameblast",
+   "variantId": "Flameblast"
+  },
+  "Flameblast of Celerity": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlameblastAltX",
+   "variantId": "FlameblastAltX"
+  },
+  "Flameblast of Contraction": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlameblastAltY",
+   "variantId": "FlameblastAltY"
+  },
+  "Flamethrower Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlamethrowerTrap",
+   "variantId": "FlamethrowerTrap"
+  },
+  "Flamethrower Trap of Stability": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlamethrowerTrapAltX",
+   "variantId": "FlamethrowerTrapAltX"
+  },
+  "Flamewood": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFlamewood",
+   "variantId": "SupportFlamewood"
+  },
+  "Flammability": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlammability",
+   "variantId": "Flammability"
+  },
+  "Flesh Offering": {
+   "gemId": "Metadata/Items/Gems/SkillGemFleshOffering",
+   "variantId": "FleshOffering"
+  },
+  "Flesh and Stone": {
+   "gemId": "Metadata/Items/Gems/SkillGemFleshAndStone",
+   "variantId": "FleshAndStone"
+  },
+  "Flicker Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlickerStrike",
+   "variantId": "FlickerStrike"
+  },
+  "Flicker Strike of Power": {
+   "gemId": "Metadata/Items/Gems/SkillGemFlickerStrikeAltX",
+   "variantId": "FlickerStrikeAltX"
+  },
+  "Focused Ballista": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFocusedBallista",
+   "variantId": "SupportFocusedBallista"
+  },
+  "Focused Channelling": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFocusedChannelling",
+   "variantId": "SupportFocusedChannelling"
+  },
+  "Forbidden Rite": {
+   "gemId": "Metadata/Items/Gems/SkillGemForbiddenRite",
+   "variantId": "ForbiddenRite"
+  },
+  "Forbidden Rite of Soul Sacrifice": {
+   "gemId": "Metadata/Items/Gems/SkillGemForbiddenRiteAltX",
+   "variantId": "ForbiddenRiteAltX"
+  },
+  "Fork": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFork",
+   "variantId": "SupportFork"
+  },
+  "Fortify": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFortify",
+   "variantId": "SupportFortify"
+  },
+  "Foulgrasp": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFoulgrasp",
+   "variantId": "SupportFoulgrasp"
+  },
+  "Freezing Pulse": {
+   "gemId": "Metadata/Items/Gems/SkillGemFreezingPulse",
+   "variantId": "FreezingPulse"
+  },
+  "Frenzy": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrenzy",
+   "variantId": "Frenzy"
+  },
+  "Frenzy of Onslaught": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrenzyAltX",
+   "variantId": "FrenzyAltX"
+  },
+  "Fresh Meat": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFreshMeat",
+   "variantId": "SupportFreshMeat"
+  },
+  "Frigid Bond": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFrigidBond",
+   "variantId": "SupportFrigidBond"
+  },
+  "Frost Blades": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostBlades",
+   "variantId": "FrostBlades"
+  },
+  "Frost Blades of Katabasis": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostBladesAltX",
+   "variantId": "FrostBladesAltX"
+  },
+  "Frost Bomb": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostBomb",
+   "variantId": "FrostBomb"
+  },
+  "Frost Bomb of Forthcoming": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostBombAltY",
+   "variantId": "FrostBombAltY"
+  },
+  "Frost Bomb of Instability": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostBombAltX",
+   "variantId": "FrostBombAltX"
+  },
+  "Frost Shield": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostShield",
+   "variantId": "FrostShield"
+  },
+  "Frost Wall": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostWall",
+   "variantId": "FrostWall"
+  },
+  "Frostbite": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostbite",
+   "variantId": "Frostbite"
+  },
+  "Frostblink": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostblink",
+   "variantId": "Frostblink"
+  },
+  "Frostblink of Wintry Blast": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostblinkAltX",
+   "variantId": "FrostblinkAltX"
+  },
+  "Frostbolt": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostBolt",
+   "variantId": "FrostBolt"
+  },
+  "Frostmage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportFrostmage",
+   "variantId": "SupportFrostmage"
+  },
+  "Frozen Legion": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrozenLegion",
+   "variantId": "FrozenLegion"
+  },
+  "Frozen Legion of Rallying": {
+   "gemId": "Metadata/Items/Gems/SkillGemFrozenLegionAltX",
+   "variantId": "FrozenLegionAltX"
+  },
+  "Galvanic Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemGalvanicArrow",
+   "variantId": "GalvanicArrow"
+  },
+  "Galvanic Arrow of Energy": {
+   "gemId": "Metadata/Items/Gems/SkillGemGalvanicArrowAltX",
+   "variantId": "GalvanicArrowAltX"
+  },
+  "Galvanic Arrow of Surging": {
+   "gemId": "Metadata/Items/Gems/SkillGemGalvanicArrowAltY",
+   "variantId": "GalvanicArrowAltY"
+  },
+  "Galvanic Field": {
+   "gemId": "Metadata/Items/Gems/SkillGemGalvanicField",
+   "variantId": "GalvanicField"
+  },
+  "Galvanic Field of Intensity": {
+   "gemId": "Metadata/Items/Gems/SkillGemGalvanicFieldAltX",
+   "variantId": "GalvanicFieldAltX"
+  },
+  "General's Cry": {
+   "gemId": "Metadata/Items/Gems/SkillGemGeneralsCry",
+   "variantId": "GeneralsCry"
+  },
+  "Generosity": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGenerosity",
+   "variantId": "SupportGenerosity"
+  },
+  "Glacial Cascade": {
+   "gemId": "Metadata/Items/Gems/SkillGemGlacialCascade",
+   "variantId": "GlacialCascade"
+  },
+  "Glacial Cascade of the Fissure": {
+   "gemId": "Metadata/Items/Gems/SkillGemGlacialCascadeAltX",
+   "variantId": "GlacialCascadeAltX"
+  },
+  "Glacial Hammer": {
+   "gemId": "Metadata/Items/Gems/SkillGemGlacialHammer",
+   "variantId": "GlacialHammer"
+  },
+  "Glacial Hammer of Shattering": {
+   "gemId": "Metadata/Items/Gems/SkillGemGlacialHammerAltX",
+   "variantId": "GlacialHammerAltX"
+  },
+  "Glacial Shield Swipe": {
+   "gemId": "Metadata/Items/Gems/SkillGemGlacialShieldSwipe",
+   "variantId": "GlacialShieldSwipe"
+  },
+  "Gluttony": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGluttony",
+   "variantId": "SupportGluttony"
+  },
+  "Grace": {
+   "gemId": "Metadata/Items/Gems/SkillGemGrace",
+   "variantId": "Grace"
+  },
+  "Greater Ancestral Call": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGreaterAncestralCall",
+   "variantId": "SupportGreaterAncestralCall"
+  },
+  "Greater Chain": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGreaterChain",
+   "variantId": "SupportGreaterChain"
+  },
+  "Greater Devour": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGreaterDevour",
+   "variantId": "SupportGreaterDevour"
+  },
+  "Greater Fork": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGreaterFork",
+   "variantId": "SupportGreaterFork"
+  },
+  "Greater Kinetic Instability": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGreaterKineticInstability",
+   "variantId": "SupportGreaterKineticInstability"
+  },
+  "Greater Multiple Projectiles": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGreaterMultipleProjectiles",
+   "variantId": "SupportGreaterMultipleProjectiles"
+  },
+  "Greater Multistrike": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGreaterMultistrike",
+   "variantId": "SupportGreaterMultistrike"
+  },
+  "Greater Spell Cascade": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGreaterSpellCascade",
+   "variantId": "SupportGreaterSpellCascade"
+  },
+  "Greater Spell Echo": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGreaterSpellEcho",
+   "variantId": "SupportGreaterSpellEcho"
+  },
+  "Greater Unleash": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGreaterUnleash",
+   "variantId": "SupportGreaterUnleash"
+  },
+  "Greater Volley": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGreaterVolley",
+   "variantId": "SupportGreaterVolley"
+  },
+  "Ground Slam": {
+   "gemId": "Metadata/Items/Gems/SkillGemGroundSlam",
+   "variantId": "GroundSlam"
+  },
+  "Ground Slam of Earthshaking": {
+   "gemId": "Metadata/Items/Gems/SkillGemGroundSlamAltX",
+   "variantId": "GroundSlamAltX"
+  },
+  "Guardian's Blessing": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportGuardiansBlessing",
+   "variantId": "SupportGuardiansBlessing"
+  },
+  "Hallow": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportHallow",
+   "variantId": "SupportHallow"
+  },
+  "Haste": {
+   "gemId": "Metadata/Items/Gems/SkillGemHaste",
+   "variantId": "Haste"
+  },
+  "Hatred": {
+   "gemId": "Metadata/Items/Gems/SkillGemHatred",
+   "variantId": "Hatred"
+  },
+  "Heavy Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemHeavyStrike",
+   "variantId": "HeavyStrike"
+  },
+  "Heavy Strike of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemHeavyStrikeAltY",
+   "variantId": "HeavyStrikeAltY"
+  },
+  "Herald of Agony": {
+   "gemId": "Metadata/Items/Gems/SkillGemHeraldOfAgony",
+   "variantId": "HeraldOfAgony"
+  },
+  "Herald of Ash": {
+   "gemId": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
+   "variantId": "HeraldOfAsh"
+  },
+  "Herald of Ice": {
+   "gemId": "Metadata/Items/Gems/SkillGemHeraldOfIce",
+   "variantId": "HeraldOfIce"
+  },
+  "Herald of Purity": {
+   "gemId": "Metadata/Items/Gems/SkillGemHeraldOfPurity",
+   "variantId": "HeraldOfPurity"
+  },
+  "Herald of Thunder": {
+   "gemId": "Metadata/Items/Gems/SkillGemHeraldOfThunder",
+   "variantId": "HeraldOfThunder"
+  },
+  "Hex Bloom": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportHexBloom",
+   "variantId": "SupportHexBloom"
+  },
+  "Hexblast": {
+   "gemId": "Metadata/Items/Gems/SkillGemHexblast",
+   "variantId": "Hexblast"
+  },
+  "Hexblast of Contradiction": {
+   "gemId": "Metadata/Items/Gems/SkillGemHexblastAltX",
+   "variantId": "HexblastAltX"
+  },
+  "Hexblast of Havoc": {
+   "gemId": "Metadata/Items/Gems/SkillGemHexblastAltY",
+   "variantId": "HexblastAltY"
+  },
+  "Hexpass": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportHexpass",
+   "variantId": "SupportHexpass"
+  },
+  "Hextoad": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportHextoad",
+   "variantId": "SupportHextoad"
+  },
+  "Hextouch": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportHextouch",
+   "variantId": "SupportHextouch"
+  },
+  "High-Impact Mine": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportHighImpactMine",
+   "variantId": "SupportHighImpactMine"
+  },
+  "Hiveborn": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportHiveborn",
+   "variantId": "SupportHiveborn"
+  },
+  "Holy Flame Totem": {
+   "gemId": "Metadata/Items/Gems/SkillGemHolyFlameTotem",
+   "variantId": "HolyFlameTotem"
+  },
+  "Holy Flame Totem of Ire": {
+   "gemId": "Metadata/Items/Gems/SkillGemHolyFlameTotemAltX",
+   "variantId": "HolyFlameTotemAltX"
+  },
+  "Holy Hammers": {
+   "gemId": "Metadata/Items/Gems/SkillGemHolyHammers",
+   "variantId": "HolyHammers"
+  },
+  "Holy Hammers of Spirals": {
+   "gemId": "Metadata/Items/Gems/SkillGemHolyHammersAltX",
+   "variantId": "HolyHammersAltX"
+  },
+  "Holy Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemHolyStrike",
+   "variantId": "HolyStrike"
+  },
+  "Holy Sweep": {
+   "gemId": "Metadata/Items/Gems/SkillGemSweep",
+   "variantId": "Sweep"
+  },
+  "Holy Sweep of Hammerfalls": {
+   "gemId": "Metadata/Items/Gems/SkillGemSweepAltX",
+   "variantId": "SweepAltX"
+  },
+  "Hydrosphere": {
+   "gemId": "Metadata/Items/Gems/SkillGemHydrosphere",
+   "variantId": "Hydrosphere"
+  },
+  "Hypothermia": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportHypothermia",
+   "variantId": "SupportHypothermia"
+  },
+  "Ice Bite": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportIceBite",
+   "variantId": "SupportIceBite"
+  },
+  "Ice Crash": {
+   "gemId": "Metadata/Items/Gems/SkillGemIceCrash",
+   "variantId": "IceCrash"
+  },
+  "Ice Crash of Cadence": {
+   "gemId": "Metadata/Items/Gems/SkillGemIceCrashAltX",
+   "variantId": "IceCrashAltX"
+  },
+  "Ice Nova": {
+   "gemId": "Metadata/Items/Gems/SkillGemIceNova",
+   "variantId": "IceNova"
+  },
+  "Ice Nova of Deep Freeze": {
+   "gemId": "Metadata/Items/Gems/SkillGemIceNovaAltY",
+   "variantId": "IceNovaAltY"
+  },
+  "Ice Nova of Frostbolts": {
+   "gemId": "Metadata/Items/Gems/SkillGemIceNovaAltX",
+   "variantId": "IceNovaAltX"
+  },
+  "Ice Shot": {
+   "gemId": "Metadata/Items/Gems/SkillGemIceShot",
+   "variantId": "IceShot"
+  },
+  "Ice Shot of Penetration": {
+   "gemId": "Metadata/Items/Gems/SkillGemIceShotAltX",
+   "variantId": "IceShotAltX"
+  },
+  "Ice Spear": {
+   "gemId": "Metadata/Items/Gems/SkillGemIceSpear",
+   "variantId": "IceSpear"
+  },
+  "Ice Spear of Splitting": {
+   "gemId": "Metadata/Items/Gems/SkillGemIceSpearAltX",
+   "variantId": "IceSpearAltX"
+  },
+  "Ice Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemIceTrap",
+   "variantId": "IceTrap"
+  },
+  "Ice Trap of Hollowness": {
+   "gemId": "Metadata/Items/Gems/SkillGemIceTrapAltX",
+   "variantId": "IceTrapAltX"
+  },
+  "Icicle Mine": {
+   "gemId": "Metadata/Items/Gems/SkillGemIcicleMine",
+   "variantId": "IcicleMine"
+  },
+  "Icicle Mine of Fanning": {
+   "gemId": "Metadata/Items/Gems/SkillGemIcicleMineAltX",
+   "variantId": "IcicleMineAltX"
+  },
+  "Icicle Mine of Sabotage": {
+   "gemId": "Metadata/Items/Gems/SkillGemIcicleMineAltY",
+   "variantId": "IcicleMineAltY"
+  },
+  "Ignite Proliferation": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportIgniteProliferation",
+   "variantId": "SupportIgniteProliferation"
+  },
+  "Immolate": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportImmolate",
+   "variantId": "SupportImmolate"
+  },
+  "Immortal Call": {
+   "gemId": "Metadata/Items/Gems/SkillGemImmortalCall",
+   "variantId": "ImmortalCall"
+  },
+  "Impale": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportImpale",
+   "variantId": "SupportImpale"
+  },
+  "Impending Doom": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportImpendingDoom",
+   "variantId": "SupportImpendingDoom"
+  },
+  "Impotence": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportImpotence",
+   "variantId": "SupportImpotence"
+  },
+  "Incinerate": {
+   "gemId": "Metadata/Items/Gems/SkillGemIncinerate",
+   "variantId": "Incinerate"
+  },
+  "Incinerate of Expanse": {
+   "gemId": "Metadata/Items/Gems/SkillGemIncinerateAltX",
+   "variantId": "IncinerateAltX"
+  },
+  "Incinerate of Venting": {
+   "gemId": "Metadata/Items/Gems/SkillGemIncinerateAltY",
+   "variantId": "IncinerateAltY"
+  },
+  "Increased Area of Effect": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportIncreasedAreaofEffect",
+   "variantId": "SupportIncreasedAreaofEffect"
+  },
+  "Increased Critical Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportIncreasedCriticalDamage",
+   "variantId": "SupportIncreasedCriticalDamage"
+  },
+  "Increased Critical Strikes": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportIncreasedCriticalStrikes",
+   "variantId": "SupportIncreasedCriticalStrikes"
+  },
+  "Infernal Blow": {
+   "gemId": "Metadata/Items/Gems/SkillGemInfernalBlow",
+   "variantId": "InfernalBlow"
+  },
+  "Infernal Blow of Immolation": {
+   "gemId": "Metadata/Items/Gems/SkillGemInfernalBlowAltX",
+   "variantId": "InfernalBlowAltX"
+  },
+  "Infernal Cry": {
+   "gemId": "Metadata/Items/Gems/SkillGemInfernalCry",
+   "variantId": "InfernalCry"
+  },
+  "Infernal Legion": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportInfernalLegion",
+   "variantId": "SupportInfernalLegion"
+  },
+  "Infused Channelling": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportInfusedChannelling",
+   "variantId": "SupportInfusedChannelling"
+  },
+  "Innervate": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportInnervate",
+   "variantId": "SupportInnervate"
+  },
+  "Inspiration": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportInspiration",
+   "variantId": "SupportInspiration"
+  },
+  "Intensify": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportIntensify",
+   "variantId": "SupportIntensify"
+  },
+  "Intimidating Cry": {
+   "gemId": "Metadata/Items/Gems/SkillGemIntimidatingCry",
+   "variantId": "IntimidatingCry"
+  },
+  "Intuitive Link": {
+   "gemId": "Metadata/Items/Gems/SkillGemIntuitiveLink",
+   "variantId": "IntuitiveLink"
+  },
+  "Invention": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportInvention",
+   "variantId": "SupportInvention"
+  },
+  "Invert the Rules": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportInvertTheRules",
+   "variantId": "SupportInvertTheRules"
+  },
+  "Iron Grip": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportIronGrip",
+   "variantId": "SupportIronGrip"
+  },
+  "Iron Will": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportIronWill",
+   "variantId": "SupportIronWill"
+  },
+  "Item Quantity": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportItemQuantity",
+   "variantId": "SupportItemQuantity"
+  },
+  "Item Rarity": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportItemRarity",
+   "variantId": "SupportItemRarity"
+  },
+  "Kinetic Blast": {
+   "gemId": "Metadata/Items/Gems/SkillGemKineticBlast",
+   "variantId": "KineticBlast"
+  },
+  "Kinetic Blast of Clustering": {
+   "gemId": "Metadata/Items/Gems/SkillGemKineticBlastAltX",
+   "variantId": "KineticBlastAltX"
+  },
+  "Kinetic Bolt": {
+   "gemId": "Metadata/Items/Gems/SkillGemKineticBolt",
+   "variantId": "KineticBolt"
+  },
+  "Kinetic Bolt of Fragmentation": {
+   "gemId": "Metadata/Items/Gems/SkillGemKineticBoltAltX",
+   "variantId": "KineticBoltAltX"
+  },
+  "Kinetic Fusillade": {
+   "gemId": "Metadata/Items/Gems/SkillGemKineticFusillade",
+   "variantId": "KineticFusillade"
+  },
+  "Kinetic Fusillade of Detonation": {
+   "gemId": "Metadata/Items/Gems/SkillGemKineticFusilladeAltX",
+   "variantId": "KineticFusilladeAltX"
+  },
+  "Kinetic Instability": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportKineticInstability",
+   "variantId": "SupportKineticInstability"
+  },
+  "Kinetic Rain": {
+   "gemId": "Metadata/Items/Gems/SkillGemKineticRain",
+   "variantId": "KineticRain"
+  },
+  "Kinetic Rain of Impact": {
+   "gemId": "Metadata/Items/Gems/SkillGemKineticRainAltX",
+   "variantId": "KineticRainAltX"
+  },
+  "Knockback": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportKnockback",
+   "variantId": "SupportKnockback"
+  },
+  "Lacerate": {
+   "gemId": "Metadata/Items/Gems/SkillGemLacerate",
+   "variantId": "Lacerate"
+  },
+  "Lacerate of Butchering": {
+   "gemId": "Metadata/Items/Gems/SkillGemLacerateAltX",
+   "variantId": "LacerateAltX"
+  },
+  "Lacerate of Haemorrhage": {
+   "gemId": "Metadata/Items/Gems/SkillGemLacerateAltY",
+   "variantId": "LacerateAltY"
+  },
+  "Lancing Steel": {
+   "gemId": "Metadata/Items/Gems/SkillGemLancingSteel",
+   "variantId": "LancingSteel"
+  },
+  "Lancing Steel of Spraying": {
+   "gemId": "Metadata/Items/Gems/SkillGemLancingSteelAltX",
+   "variantId": "LancingSteelAltX"
+  },
+  "Leap Slam": {
+   "gemId": "Metadata/Items/Gems/SkillGemLeapSlam",
+   "variantId": "LeapSlam"
+  },
+  "Leap Slam of Groundbreaking": {
+   "gemId": "Metadata/Items/Gems/SkillGemLeapSlamAltX",
+   "variantId": "LeapSlamAltX"
+  },
+  "Less Duration": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportLessDuration",
+   "variantId": "SupportLessDuration"
+  },
+  "Lethal Dose": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportLethalDose",
+   "variantId": "SupportLethalDose"
+  },
+  "Lethargy": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportLethargy",
+   "variantId": "SupportLethargy"
+  },
+  "Life Gain on Hit": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportLifeGainOnHit",
+   "variantId": "SupportLifeGainOnHit"
+  },
+  "Life Leech": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportLifeLeech",
+   "variantId": "SupportLifeLeech"
+  },
+  "Lifetap": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportLifetap",
+   "variantId": "SupportLifetap"
+  },
+  "Lightning Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningArrow",
+   "variantId": "LightningArrow"
+  },
+  "Lightning Arrow of Electrocution": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningArrowAltX",
+   "variantId": "LightningArrowAltX"
+  },
+  "Lightning Conduit": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningConduit",
+   "variantId": "LightningConduit"
+  },
+  "Lightning Conduit of the Heavens": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningConduitAltX",
+   "variantId": "LightningConduitAltX"
+  },
+  "Lightning Penetration": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportLightningPenetration",
+   "variantId": "SupportLightningPenetration"
+  },
+  "Lightning Spire Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningSpireTrap",
+   "variantId": "LightningSpireTrap"
+  },
+  "Lightning Spire Trap of Overloading": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningSpireTrapAltY",
+   "variantId": "LightningSpireTrapAltY"
+  },
+  "Lightning Spire Trap of Zapping": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningSpireTrapAltX",
+   "variantId": "LightningSpireTrapAltX"
+  },
+  "Lightning Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningStrike",
+   "variantId": "LightningStrike"
+  },
+  "Lightning Strike of Arcing": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningStrikeAltX",
+   "variantId": "LightningStrikeAltX"
+  },
+  "Lightning Tendrils": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningTendrils",
+   "variantId": "LightningTendrils"
+  },
+  "Lightning Tendrils of Eccentricity": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningTendrilsAltX",
+   "variantId": "LightningTendrilsAltX"
+  },
+  "Lightning Tendrils of Escalation": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningTendrilsAltY",
+   "variantId": "LightningTendrilsAltY"
+  },
+  "Lightning Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningTrap",
+   "variantId": "LightningTrap"
+  },
+  "Lightning Trap of Sparking": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningTrapAltX",
+   "variantId": "LightningTrapAltX"
+  },
+  "Lightning Warp": {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningWarp",
+   "variantId": "LightningWarp"
+  },
+  "Living Lightning": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportLivingLightning",
+   "variantId": "SupportLivingLightning"
+  },
+  "Locus Mine": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportLocusMine",
+   "variantId": "SupportLocusMine"
+  },
+  "Machinations": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMachinations",
+   "variantId": "SupportMachinations"
+  },
+  "Maim": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMaim",
+   "variantId": "SupportMaim"
+  },
+  "Malevolence": {
+   "gemId": "Metadata/Items/Gems/SkillGemMalevolence",
+   "variantId": "Malevolence"
+  },
+  "Mana Leech": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportManaLeech",
+   "variantId": "SupportManaLeech"
+  },
+  "Mana-Infused Staff": {
+   "gemId": "Metadata/Items/Gems/SkillGemManaInfusedStaff",
+   "variantId": "ManaInfusedStaff"
+  },
+  "Manabond": {
+   "gemId": "Metadata/Items/Gems/SkillGemManabond",
+   "variantId": "Manabond"
+  },
+  "Manaforged Arrows": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportManaforgedArrows",
+   "variantId": "SupportManaforgedArrows"
+  },
+  "Mark On Hit": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMarkOnHit",
+   "variantId": "SupportMarkOnHit"
+  },
+  "Meat Shield": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMeatShield",
+   "variantId": "SupportMeatShield"
+  },
+  "Mediocrity": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMediocrity",
+   "variantId": "SupportMediocrity"
+  },
+  "Melee Physical Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMeleePhysicalDamage",
+   "variantId": "SupportMeleePhysicalDamage"
+  },
+  "Melee Splash": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMeleeSplash",
+   "variantId": "SupportMeleeSplash"
+  },
+  "Minefield": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMinefield",
+   "variantId": "SupportMinefield"
+  },
+  "Minion Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMinionDamage",
+   "variantId": "SupportMinionDamage"
+  },
+  "Minion Life": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMinionLife",
+   "variantId": "SupportMinionLife"
+  },
+  "Minion Speed": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMinionSpeed",
+   "variantId": "SupportMinionSpeed"
+  },
+  "Mirage Archer": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMirageArcher",
+   "variantId": "SupportMirageArcher"
+  },
+  "Mirror Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemMirrorArrow",
+   "variantId": "MirrorArrow"
+  },
+  "Mirror Arrow of Bombarding Clones": {
+   "gemId": "Metadata/Items/Gems/SkillGemMirrorArrowAltX",
+   "variantId": "MirrorArrowAltX"
+  },
+  "Mirror Arrow of Prismatic Clones": {
+   "gemId": "Metadata/Items/Gems/SkillGemMirrorArrowAltY",
+   "variantId": "MirrorArrowAltY"
+  },
+  "Molten Shell": {
+   "gemId": "Metadata/Items/Gems/SkillGemMoltenShell",
+   "variantId": "MoltenShell"
+  },
+  "Molten Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemMoltenStrike",
+   "variantId": "MoltenStrike"
+  },
+  "Molten Strike of the Zenith": {
+   "gemId": "Metadata/Items/Gems/SkillGemMoltenStrikeAltX",
+   "variantId": "MoltenStrikeAltX"
+  },
+  "Momentum": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMomentum",
+   "variantId": "SupportMomentum"
+  },
+  "More Duration": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMoreDuration",
+   "variantId": "SupportMoreDuration"
+  },
+  "Multiple Projectiles": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportLesserMultipleProjectiles",
+   "variantId": "SupportLesserMultipleProjectiles"
+  },
+  "Multiple Totems": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMultipleTotems",
+   "variantId": "SupportMultipleTotems"
+  },
+  "Multiple Traps": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMultipleTraps",
+   "variantId": "SupportMultipleTraps"
+  },
+  "Multistrike": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportMultistrike",
+   "variantId": "SupportMultistrike"
+  },
+  "Nightblade": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportNightblade",
+   "variantId": "SupportNightblade"
+  },
+  "Nullification": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportNullification",
+   "variantId": "SupportNullification"
+  },
+  "Orb of Storms": {
+   "gemId": "Metadata/Items/Gems/SkillGemOrbOfStorms",
+   "variantId": "OrbOfStorms"
+  },
+  "Orb of Storms of Squalls": {
+   "gemId": "Metadata/Items/Gems/SkillGemOrbOfStormsAltX",
+   "variantId": "OrbOfStormsAltX"
+  },
+  "Overcharge": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportOvercharge",
+   "variantId": "SupportOvercharge"
+  },
+  "Overexertion": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportOverexertion",
+   "variantId": "SupportOverexertion"
+  },
+  "Overheat": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportOverheat",
+   "variantId": "SupportOverheat"
+  },
+  "Overloaded Intensity": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportOverloadedIntensity",
+   "variantId": "SupportOverloadedIntensity"
+  },
+  "Pacifism": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPacifism",
+   "variantId": "SupportPacifism"
+  },
+  "Pact of Beidat": {
+   "gemId": "Metadata/Items/Gems/SkillGemPactOfBeidat",
+   "variantId": "PactOfBeidat"
+  },
+  "Pact of Ghorr": {
+   "gemId": "Metadata/Items/Gems/SkillGemPactOfGhorr",
+   "variantId": "PactOfGhorr"
+  },
+  "Pact of K'Tash": {
+   "gemId": "Metadata/Items/Gems/SkillGemPactOfKtash",
+   "variantId": "PactOfKtash"
+  },
+  "Pact of Lycia": {
+   "gemId": "Metadata/Items/Gems/SkillGemPactOfLycia",
+   "variantId": "PactOfLycia"
+  },
+  "Penance": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPenance",
+   "variantId": "SupportPenance"
+  },
+  "Penance Brand": {
+   "gemId": "Metadata/Items/Gems/SkillGemPenanceBrand",
+   "variantId": "PenanceBrand"
+  },
+  "Penance Brand of Conduction": {
+   "gemId": "Metadata/Items/Gems/SkillGemPenanceBrandAltY",
+   "variantId": "PenanceBrandAltY"
+  },
+  "Penance Brand of Dissipation": {
+   "gemId": "Metadata/Items/Gems/SkillGemPenanceBrandAltX",
+   "variantId": "PenanceBrandAltX"
+  },
+  "Perforate": {
+   "gemId": "Metadata/Items/Gems/SkillGemPerforate",
+   "variantId": "Perforate"
+  },
+  "Perforate of Bloodshed": {
+   "gemId": "Metadata/Items/Gems/SkillGemPerforateAltY",
+   "variantId": "PerforateAltY"
+  },
+  "Perforate of Duality": {
+   "gemId": "Metadata/Items/Gems/SkillGemPerforateAltX",
+   "variantId": "PerforateAltX"
+  },
+  "Pestilent Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemPestilentStrike",
+   "variantId": "PestilentStrike"
+  },
+  "Petrified Blood": {
+   "gemId": "Metadata/Items/Gems/SkillGemPetrifiedBlood",
+   "variantId": "PetrifiedBlood"
+  },
+  "Phase Run": {
+   "gemId": "Metadata/Items/Gems/SkillGemPhaseRun",
+   "variantId": "PhaseRun"
+  },
+  "Physical to Lightning": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPhysicalToLightning",
+   "variantId": "SupportPhysicalToLightning"
+  },
+  "Pierce": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPierce",
+   "variantId": "SupportPierce"
+  },
+  "Pinpoint": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPinpoint",
+   "variantId": "SupportPinpoint"
+  },
+  "Plague Bearer": {
+   "gemId": "Metadata/Items/Gems/SkillGemPlagueBearer",
+   "variantId": "PlagueBearer"
+  },
+  "Poacher's Mark": {
+   "gemId": "Metadata/Items/Gems/SkillGemPoachersMark",
+   "variantId": "PoachersMark"
+  },
+  "Point Blank": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPointBlank",
+   "variantId": "SupportPointBlank"
+  },
+  "Poisonous Concoction": {
+   "gemId": "Metadata/Items/Gems/SkillGemPoisonousConcoction",
+   "variantId": "PoisonousConcoction"
+  },
+  "Poisonous Concoction of Bouncing": {
+   "gemId": "Metadata/Items/Gems/SkillGemPoisonousConcoctionAltX",
+   "variantId": "PoisonousConcoctionAltX"
+  },
+  "Portal": {
+   "gemId": "Metadata/Items/Gems/SkillGemPortal",
+   "variantId": "Portal"
+  },
+  "Poverty": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPoverty",
+   "variantId": "SupportPoverty"
+  },
+  "Power Charge On Critical": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPowerChargeOnCritical",
+   "variantId": "SupportPowerChargeOnCritical"
+  },
+  "Power Siphon": {
+   "gemId": "Metadata/Items/Gems/SkillGemPowerSiphon",
+   "variantId": "PowerSiphon"
+  },
+  "Power Siphon of the Archmage": {
+   "gemId": "Metadata/Items/Gems/SkillGemPowerSiphonAltX",
+   "variantId": "PowerSiphonAltX"
+  },
+  "Precision": {
+   "gemId": "Metadata/Items/Gems/SkillGemPrecision",
+   "variantId": "Precision"
+  },
+  "Predator": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPredator",
+   "variantId": "SupportPredator"
+  },
+  "Pride": {
+   "gemId": "Metadata/Items/Gems/SkillGemPride",
+   "variantId": "Pride"
+  },
+  "Prismatic Burst": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPrismaticBurst",
+   "variantId": "SupportPrismaticBurst"
+  },
+  "Protective Link": {
+   "gemId": "Metadata/Items/Gems/SkillGemProtectiveLink",
+   "variantId": "ProtectiveLink"
+  },
+  "Pulverise": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPulverise",
+   "variantId": "SupportPulverise"
+  },
+  "Puncture": {
+   "gemId": "Metadata/Items/Gems/SkillGemPuncture",
+   "variantId": "Puncture"
+  },
+  "Puncture of Shanking": {
+   "gemId": "Metadata/Items/Gems/SkillGemPunctureAltX",
+   "variantId": "PunctureAltX"
+  },
+  "Punishment": {
+   "gemId": "Metadata/Items/Gems/SkillGemPunishment",
+   "variantId": "Punishment"
+  },
+  "Purifying Flame": {
+   "gemId": "Metadata/Items/Gems/SkillGemPurifyingFlame",
+   "variantId": "PurifyingFlame"
+  },
+  "Purifying Flame of Revelations": {
+   "gemId": "Metadata/Items/Gems/SkillGemPurifyingFlameAltX",
+   "variantId": "PurifyingFlameAltX"
+  },
+  "Purity of Elements": {
+   "gemId": "Metadata/Items/Gems/SkillGemPurityOfElements",
+   "variantId": "PurityOfElements"
+  },
+  "Purity of Fire": {
+   "gemId": "Metadata/Items/Gems/SkillGemPurityOfFire",
+   "variantId": "PurityOfFire"
+  },
+  "Purity of Ice": {
+   "gemId": "Metadata/Items/Gems/SkillGemPurityOfIce",
+   "variantId": "PurityOfIce"
+  },
+  "Purity of Lightning": {
+   "gemId": "Metadata/Items/Gems/SkillGemPurityOfLightning",
+   "variantId": "PurityOfLightning"
+  },
+  "Pyre": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportPyre",
+   "variantId": "SupportPyre"
+  },
+  "Pyroclast Mine": {
+   "gemId": "Metadata/Items/Gems/SkillGemPyroclastMine",
+   "variantId": "PyroclastMine"
+  },
+  "Pyroclast Mine of Sabotage": {
+   "gemId": "Metadata/Items/Gems/SkillGemPyroclastMineAltX",
+   "variantId": "PyroclastMineAltX"
+  },
+  "Quickstep": {
+   "gemId": "Metadata/Items/Gems/SkillGemQuickstepHardMode",
+   "variantId": "QuickstepHardMode"
+  },
+  "Rage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportRage",
+   "variantId": "SupportRage"
+  },
+  "Rage Vortex": {
+   "gemId": "Metadata/Items/Gems/SkillGemRageVortex",
+   "variantId": "RageVortex"
+  },
+  "Rage Vortex of Berserking": {
+   "gemId": "Metadata/Items/Gems/SkillGemRageVortexAltX",
+   "variantId": "RageVortexAltX"
+  },
+  "Rain of Arrows": {
+   "gemId": "Metadata/Items/Gems/SkillGemRainOfArrows",
+   "variantId": "RainOfArrows"
+  },
+  "Rain of Arrows of Artillery": {
+   "gemId": "Metadata/Items/Gems/SkillGemRainOfArrowsAltX",
+   "variantId": "RainOfArrowsAltX"
+  },
+  "Rain of Arrows of Saturation": {
+   "gemId": "Metadata/Items/Gems/SkillGemRainOfArrowsAltY",
+   "variantId": "RainOfArrowsAltY"
+  },
+  "Raise Spectre": {
+   "gemId": "Metadata/Items/Gems/SkillGemRaiseSpectre",
+   "variantId": "RaiseSpectre"
+  },
+  "Raise Spectre of Transience": {
+   "gemId": "Metadata/Items/Gems/SkillGemRaiseSpectreAltX",
+   "variantId": "RaiseSpectreAltX"
+  },
+  "Raise Zombie": {
+   "gemId": "Metadata/Items/Gems/SkillGemRaiseZombie",
+   "variantId": "RaiseZombie"
+  },
+  "Raise Zombie of Falling": {
+   "gemId": "Metadata/Items/Gems/SkillGemRaiseZombieAltY",
+   "variantId": "RaiseZombieAltY"
+  },
+  "Raise Zombie of Slamming": {
+   "gemId": "Metadata/Items/Gems/SkillGemRaiseZombieAltX",
+   "variantId": "RaiseZombieAltX"
+  },
+  "Rallying Cry": {
+   "gemId": "Metadata/Items/Gems/SkillGemRallyingCry",
+   "variantId": "RallyingCry"
+  },
+  "Reap": {
+   "gemId": "Metadata/Items/Gems/SkillGemReap",
+   "variantId": "Reap"
+  },
+  "Reap of Butchery": {
+   "gemId": "Metadata/Items/Gems/SkillGemReapAltX",
+   "variantId": "ReapAltX"
+  },
+  "Reave": {
+   "gemId": "Metadata/Items/Gems/SkillGemReave",
+   "variantId": "Reave"
+  },
+  "Reave of Refraction": {
+   "gemId": "Metadata/Items/Gems/SkillGemReaveAltX",
+   "variantId": "ReaveAltX"
+  },
+  "Rejuvenation Totem": {
+   "gemId": "Metadata/Items/Gems/SkillGemRejuvenationTotem",
+   "variantId": "RejuvenationTotem"
+  },
+  "Returning Projectiles": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportReturningProjectiles",
+   "variantId": "SupportReturningProjectiles"
+  },
+  "Righteous Fire": {
+   "gemId": "Metadata/Items/Gems/SkillGemRighteousFire",
+   "variantId": "RighteousFire"
+  },
+  "Righteous Fire of Arcane Devotion": {
+   "gemId": "Metadata/Items/Gems/SkillGemRighteousFireAltX",
+   "variantId": "RighteousFireAltX"
+  },
+  "Rolling Magma": {
+   "gemId": "Metadata/Items/Gems/SkillGemRollingMagma",
+   "variantId": "RollingMagma"
+  },
+  "Rupture": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportRupture",
+   "variantId": "SupportRupture"
+  },
+  "Ruthless": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportRuthless",
+   "variantId": "SupportRuthless"
+  },
+  "Sacred Wisps": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSacredWisps",
+   "variantId": "SupportSacredWisps"
+  },
+  "Sacrifice": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSacrifice",
+   "variantId": "SupportSacrifice"
+  },
+  "Sadism": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSadism",
+   "variantId": "SupportSadism"
+  },
+  "Scorching Ray": {
+   "gemId": "Metadata/Items/Gems/SkillGemScorchingRay",
+   "variantId": "ScorchingRay"
+  },
+  "Scorching Ray of Immolation": {
+   "gemId": "Metadata/Items/Gems/SkillGemScorchingRayAltX",
+   "variantId": "ScorchingRayAltX"
+  },
+  "Scornful Herald": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportScornfulHerald",
+   "variantId": "SupportScornfulHerald"
+  },
+  "Scourge Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemScourgeArrow",
+   "variantId": "ScourgeArrow"
+  },
+  "Scourge Arrow of Menace": {
+   "gemId": "Metadata/Items/Gems/SkillGemScourgeArrowAltX",
+   "variantId": "ScourgeArrowAltX"
+  },
+  "Searing Bond": {
+   "gemId": "Metadata/Items/Gems/SkillGemSearingBond",
+   "variantId": "SearingBond"
+  },
+  "Searing Bond of Detonation": {
+   "gemId": "Metadata/Items/Gems/SkillGemSearingBondAltX",
+   "variantId": "SearingBondAltX"
+  },
+  "Second Wind": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSecondWind",
+   "variantId": "SupportSecondWind"
+  },
+  "Seismic Cry": {
+   "gemId": "Metadata/Items/Gems/SkillGemSeismicCry",
+   "variantId": "SeismicCry"
+  },
+  "Seismic Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemSeismicTrap",
+   "variantId": "SeismicTrap"
+  },
+  "Seismic Trap of Swells": {
+   "gemId": "Metadata/Items/Gems/SkillGemSeismicTrapAltX",
+   "variantId": "SeismicTrapAltX"
+  },
+  "Shattering Steel": {
+   "gemId": "Metadata/Items/Gems/SkillGemShatteringSteel",
+   "variantId": "ShatteringSteel"
+  },
+  "Shattering Steel of Ammunition": {
+   "gemId": "Metadata/Items/Gems/SkillGemShatteringSteelAltX",
+   "variantId": "ShatteringSteelAltX"
+  },
+  "Shield Charge": {
+   "gemId": "Metadata/Items/Gems/SkillGemShieldCharge",
+   "variantId": "ShieldCharge"
+  },
+  "Shield Crush": {
+   "gemId": "Metadata/Items/Gems/SkillGemShieldCrush",
+   "variantId": "ShieldCrush"
+  },
+  "Shield Crush of the Chieftain": {
+   "gemId": "Metadata/Items/Gems/SkillGemShieldCrushAltX",
+   "variantId": "ShieldCrushAltX"
+  },
+  "Shield of Light": {
+   "gemId": "Metadata/Items/Gems/SkillGemShieldOfLight",
+   "variantId": "ShieldOfLight"
+  },
+  "Shock Nova": {
+   "gemId": "Metadata/Items/Gems/SkillGemShockNova",
+   "variantId": "ShockNova"
+  },
+  "Shock Nova of Procession": {
+   "gemId": "Metadata/Items/Gems/SkillGemShockNovaAltX",
+   "variantId": "ShockNovaAltX"
+  },
+  "Shockwave": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportShockwave",
+   "variantId": "SupportShockwave"
+  },
+  "Shockwave Totem": {
+   "gemId": "Metadata/Items/Gems/SkillGemShockwaveTotem",
+   "variantId": "ShockwaveTotem"
+  },
+  "Shockwave Totem of Authority": {
+   "gemId": "Metadata/Items/Gems/SkillGemShockwaveTotemAltX",
+   "variantId": "ShockwaveTotemAltX"
+  },
+  "Shrapnel Ballista": {
+   "gemId": "Metadata/Items/Gems/SkillGemShrapnelBallista",
+   "variantId": "ShrapnelBallista"
+  },
+  "Shrapnel Ballista of Steel": {
+   "gemId": "Metadata/Items/Gems/SkillGemShrapnelBallistaAltX",
+   "variantId": "ShrapnelBallistaAltX"
+  },
+  "Siege Ballista": {
+   "gemId": "Metadata/Items/Gems/SkillGemSiegeBallista",
+   "variantId": "SiegeBallista"
+  },
+  "Siege Ballista of Splintering": {
+   "gemId": "Metadata/Items/Gems/SkillGemSiegeBallistaAltX",
+   "variantId": "SiegeBallistaAltX"
+  },
+  "Siege Ballista of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemSiegeBallistaAltY",
+   "variantId": "SiegeBallistaAltY"
+  },
+  "Sigil of Power": {
+   "gemId": "Metadata/Items/Gems/SkillGemSigilOfPower",
+   "variantId": "SigilOfPower"
+  },
+  "Siphoning Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemSiphoningTrap",
+   "variantId": "SiphoningTrap"
+  },
+  "Siphoning Trap of Pain": {
+   "gemId": "Metadata/Items/Gems/SkillGemSiphoningTrapAltX",
+   "variantId": "SiphoningTrapAltX"
+  },
+  "Slower Projectiles": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSlowerProjectiles",
+   "variantId": "SupportSlowerProjectiles"
+  },
+  "Smite": {
+   "gemId": "Metadata/Items/Gems/SkillGemSmite",
+   "variantId": "Smite"
+  },
+  "Smite of Divine Judgement": {
+   "gemId": "Metadata/Items/Gems/SkillGemSmiteAltX",
+   "variantId": "SmiteAltX"
+  },
+  "Smoke Mine": {
+   "gemId": "Metadata/Items/Gems/SkillGemSmokeMine",
+   "variantId": "SmokeMine"
+  },
+  "Snipe": {
+   "gemId": "Metadata/Items/Gems/SkillGemSnipe",
+   "variantId": "Snipe"
+  },
+  "Sniper's Mark": {
+   "gemId": "Metadata/Items/Gems/SkillGemSnipersMark",
+   "variantId": "SnipersMark"
+  },
+  "Somatic Shell": {
+   "gemId": "Metadata/Items/Gems/SkillGemSomaticShell",
+   "variantId": "SomaticShell"
+  },
+  "Soul Link": {
+   "gemId": "Metadata/Items/Gems/SkillGemSoulLink",
+   "variantId": "SoulLink"
+  },
+  "Soulrend": {
+   "gemId": "Metadata/Items/Gems/SkillGemSoulrend",
+   "variantId": "Soulrend"
+  },
+  "Soulrend of Reaping": {
+   "gemId": "Metadata/Items/Gems/SkillGemSoulrendAltX",
+   "variantId": "SoulrendAltX"
+  },
+  "Soulrend of the Spiral": {
+   "gemId": "Metadata/Items/Gems/SkillGemSoulrendAltY",
+   "variantId": "SoulrendAltY"
+  },
+  "Spark": {
+   "gemId": "Metadata/Items/Gems/SkillGemSpark",
+   "variantId": "Spark"
+  },
+  "Spark of Unpredictability": {
+   "gemId": "Metadata/Items/Gems/SkillGemSparkAltY",
+   "variantId": "SparkAltY"
+  },
+  "Spark of the Nova": {
+   "gemId": "Metadata/Items/Gems/SkillGemSparkAltX",
+   "variantId": "SparkAltX"
+  },
+  "Spectral Helix": {
+   "gemId": "Metadata/Items/Gems/SkillGemSpectralHelix",
+   "variantId": "SpectralHelix"
+  },
+  "Spectral Helix of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemSpectralHelixAltY",
+   "variantId": "SpectralHelixAltY"
+  },
+  "Spectral Shield Throw": {
+   "gemId": "Metadata/Items/Gems/SkillGemSpectralShieldThrow",
+   "variantId": "SpectralShieldThrow"
+  },
+  "Spectral Shield Throw of Shattering": {
+   "gemId": "Metadata/Items/Gems/SkillGemSpectralShieldThrowAltX",
+   "variantId": "SpectralShieldThrowAltX"
+  },
+  "Spectral Shield Throw of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemSpectralShieldThrowAltY",
+   "variantId": "SpectralShieldThrowAltY"
+  },
+  "Spectral Throw": {
+   "gemId": "Metadata/Items/Gems/SkillGemSpectralThrow",
+   "variantId": "SpectralThrow"
+  },
+  "Spectral Throw of Materialising": {
+   "gemId": "Metadata/Items/Gems/SkillGemSpectralThrowAltX",
+   "variantId": "SpectralThrowAltX"
+  },
+  "Spectral Throw of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemSpectralThrowAltY",
+   "variantId": "SpectralThrowAltY"
+  },
+  "Spell Cascade": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSpellCascade",
+   "variantId": "SupportSpellCascade"
+  },
+  "Spell Echo": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSpellEcho",
+   "variantId": "SupportSpellEcho"
+  },
+  "Spell Totem": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSpellTotem",
+   "variantId": "SupportSpellTotem"
+  },
+  "Spellblade": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSpellblade",
+   "variantId": "SupportSpellblade"
+  },
+  "Spellslinger": {
+   "gemId": "Metadata/Items/Gems/SkillGemSpellslinger",
+   "variantId": "Spellslinger"
+  },
+  "Spirit Offering": {
+   "gemId": "Metadata/Items/Gems/SkillGemSpiritOffering",
+   "variantId": "SpiritOffering"
+  },
+  "Split Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemSplitArrow",
+   "variantId": "SplitArrow"
+  },
+  "Split Arrow of Splitting": {
+   "gemId": "Metadata/Items/Gems/SkillGemSplitArrowAltX",
+   "variantId": "SplitArrowAltX"
+  },
+  "Splitting Steel": {
+   "gemId": "Metadata/Items/Gems/SkillGemSplittingSteel",
+   "variantId": "SplittingSteel"
+  },
+  "Splitting Steel of Ammunition": {
+   "gemId": "Metadata/Items/Gems/SkillGemSplittingSteelAltX",
+   "variantId": "SplittingSteelAltX"
+  },
+  "Static Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemStaticStrike",
+   "variantId": "StaticStrike"
+  },
+  "Static Strike of Gathering Lightning": {
+   "gemId": "Metadata/Items/Gems/SkillGemStaticStrikeAltX",
+   "variantId": "StaticStrikeAltX"
+  },
+  "Steelskin": {
+   "gemId": "Metadata/Items/Gems/SkillGemQuickGuard",
+   "variantId": "QuickGuard"
+  },
+  "Storm Brand": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormBrand",
+   "variantId": "StormBrand"
+  },
+  "Storm Brand of Indecision": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormBrandAltX",
+   "variantId": "StormBrandAltX"
+  },
+  "Storm Burst": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormBurst",
+   "variantId": "StormBurst"
+  },
+  "Storm Burst of Repulsion": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormBurstAltX",
+   "variantId": "StormBurstAltX"
+  },
+  "Storm Call": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormCall",
+   "variantId": "StormCall"
+  },
+  "Storm Call of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormCallAltX",
+   "variantId": "StormCallAltX"
+  },
+  "Storm Rain": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormRain",
+   "variantId": "StormRain"
+  },
+  "Storm Rain of the Conduit": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormRainAltX",
+   "variantId": "StormRainAltX"
+  },
+  "Storm Rain of the Fence": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormRainAltY",
+   "variantId": "StormRainAltY"
+  },
+  "Stormbind": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormBind",
+   "variantId": "StormBind"
+  },
+  "Stormbind of Teleportation": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormBindAltX",
+   "variantId": "StormBindAltX"
+  },
+  "Stormblast Mine": {
+   "gemId": "Metadata/Items/Gems/SkillGemStormblastMine",
+   "variantId": "StormblastMine"
+  },
+  "Stun": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportStun",
+   "variantId": "SupportStun"
+  },
+  "Summon Carrion Golem": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonCarrionGolem",
+   "variantId": "SummonCarrionGolem"
+  },
+  "Summon Carrion Golem of Hordes": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonCarrionGolemAltX",
+   "variantId": "SummonCarrionGolemAltX"
+  },
+  "Summon Carrion Golem of Scavenging": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonCarrionGolemAltY",
+   "variantId": "SummonCarrionGolemAltY"
+  },
+  "Summon Chaos Golem": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonChaosGolem",
+   "variantId": "SummonChaosGolem"
+  },
+  "Summon Chaos Golem of Hordes": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonChaosGolemAltX",
+   "variantId": "SummonChaosGolemAltX"
+  },
+  "Summon Chaos Golem of the Maelström": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonChaosGolemAltY",
+   "variantId": "SummonChaosGolemAltY"
+  },
+  "Summon Flame Golem": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonFlameGolem",
+   "variantId": "SummonFlameGolem"
+  },
+  "Summon Flame Golem of Hordes": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonFlameGolemAltX",
+   "variantId": "SummonFlameGolemAltX"
+  },
+  "Summon Flame Golem of the Meteor": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonFlameGolemAltY",
+   "variantId": "SummonFlameGolemAltY"
+  },
+  "Summon Holy Relic": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonHolyRelic",
+   "variantId": "SummonHolyRelic"
+  },
+  "Summon Holy Relic of Conviction": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonHolyRelicAltX",
+   "variantId": "SummonHolyRelicAltX"
+  },
+  "Summon Ice Golem": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonIceGolem",
+   "variantId": "SummonIceGolem"
+  },
+  "Summon Ice Golem of Hordes": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonIceGolemAltX",
+   "variantId": "SummonIceGolemAltX"
+  },
+  "Summon Ice Golem of Shattering": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonIceGolemAltY",
+   "variantId": "SummonIceGolemAltY"
+  },
+  "Summon Lightning Golem": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonLightningGolem",
+   "variantId": "SummonLightningGolem"
+  },
+  "Summon Lightning Golem of Hordes": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonLightningGolemAltX",
+   "variantId": "SummonLightningGolemAltX"
+  },
+  "Summon Phantasm": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSummonPhantasm",
+   "variantId": "SupportSummonPhantasm"
+  },
+  "Summon Raging Spirit": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonRagingSpirit",
+   "variantId": "SummonRagingSpirit"
+  },
+  "Summon Raging Spirit of Enormity": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonRagingSpiritAltX",
+   "variantId": "SummonRagingSpiritAltX"
+  },
+  "Summon Reaper": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonReaper",
+   "variantId": "SummonReaper"
+  },
+  "Summon Reaper of Eviscerating": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonReaperAltY",
+   "variantId": "SummonReaperAltY"
+  },
+  "Summon Reaper of Revenants": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonReaperAltX",
+   "variantId": "SummonReaperAltX"
+  },
+  "Summon Skeletons": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonSkeletons",
+   "variantId": "SummonSkeletons"
+  },
+  "Summon Skeletons of Archers": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonSkeletonsAltX",
+   "variantId": "SummonSkeletonsAltX"
+  },
+  "Summon Skeletons of Mages": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonSkeletonsAltY",
+   "variantId": "SummonSkeletonsAltY"
+  },
+  "Summon Skitterbots": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonSkitterbots",
+   "variantId": "SummonSkitterbots"
+  },
+  "Summon Stone Golem": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonStoneGolem",
+   "variantId": "SummonStoneGolem"
+  },
+  "Summon Stone Golem of Hordes": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonStoneGolemAltX",
+   "variantId": "SummonStoneGolemAltX"
+  },
+  "Summon Stone Golem of Safeguarding": {
+   "gemId": "Metadata/Items/Gems/SkillGemSummonStoneGolemAltY",
+   "variantId": "SummonStoneGolemAltY"
+  },
+  "Sunder": {
+   "gemId": "Metadata/Items/Gems/SkillGemSunder",
+   "variantId": "Sunder"
+  },
+  "Sunder of Earthbreaking": {
+   "gemId": "Metadata/Items/Gems/SkillGemSunderAltX",
+   "variantId": "SunderAltX"
+  },
+  "Sunder of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemSunderAltY",
+   "variantId": "SunderAltY"
+  },
+  "Swift Affliction": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSwiftAffliction",
+   "variantId": "SupportSwiftAffliction"
+  },
+  "Swift Assembly": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSwiftAssembly",
+   "variantId": "SupportSwiftAssembly"
+  },
+  "Swiftbrand": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportSwiftbrand",
+   "variantId": "SupportSwiftbrand"
+  },
+  "Swordstorm": {
+   "gemId": "Metadata/Items/Gems/SkillGemSwordstorm",
+   "variantId": "Swordstorm"
+  },
+  "Taxation": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportTaxation",
+   "variantId": "SupportTaxation"
+  },
+  "Tectonic Slam": {
+   "gemId": "Metadata/Items/Gems/SkillGemTectonicSlam",
+   "variantId": "TectonicSlam"
+  },
+  "Tectonic Slam of Cataclysm": {
+   "gemId": "Metadata/Items/Gems/SkillGemTectonicSlamAltX",
+   "variantId": "TectonicSlamAltX"
+  },
+  "Tempest Shield": {
+   "gemId": "Metadata/Items/Gems/SkillGemTempestShield",
+   "variantId": "TempestShield"
+  },
+  "Temporal Chains": {
+   "gemId": "Metadata/Items/Gems/SkillGemTemporalChains",
+   "variantId": "TemporalChains"
+  },
+  "Temporal Rift": {
+   "gemId": "Metadata/Items/Gems/SkillGemTemporalRift",
+   "variantId": "TemporalRift"
+  },
+  "Thunderstorm": {
+   "gemId": "Metadata/Items/Gems/SkillGemThunderstorm",
+   "variantId": "Thunderstorm"
+  },
+  "Tornado": {
+   "gemId": "Metadata/Items/Gems/SkillGemTornado",
+   "variantId": "Tornado"
+  },
+  "Tornado Shot": {
+   "gemId": "Metadata/Items/Gems/SkillGemTornadoShot",
+   "variantId": "TornadoShot"
+  },
+  "Tornado Shot of Cloudburst": {
+   "gemId": "Metadata/Items/Gems/SkillGemTornadoShotAltX",
+   "variantId": "TornadoShotAltX"
+  },
+  "Tornado of Elemental Turbulence": {
+   "gemId": "Metadata/Items/Gems/SkillGemTornadoAltY",
+   "variantId": "TornadoAltY"
+  },
+  "Toxic Rain": {
+   "gemId": "Metadata/Items/Gems/SkillGemToxicRain",
+   "variantId": "ToxicRain"
+  },
+  "Toxic Rain of Sporeburst": {
+   "gemId": "Metadata/Items/Gems/SkillGemToxicRainAltX",
+   "variantId": "ToxicRainAltX"
+  },
+  "Toxic Rain of Withering": {
+   "gemId": "Metadata/Items/Gems/SkillGemToxicRainAltY",
+   "variantId": "ToxicRainAltY"
+  },
+  "Transfusion": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportTransfusion",
+   "variantId": "SupportTransfusion"
+  },
+  "Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportTrap",
+   "variantId": "SupportTrap"
+  },
+  "Trap and Mine Damage": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportTrapAndMineDamage",
+   "variantId": "SupportTrapAndMineDamage"
+  },
+  "Trauma": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportTrauma",
+   "variantId": "SupportTrauma"
+  },
+  "Trinity": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportTrinity",
+   "variantId": "SupportTrinity"
+  },
+  "Unbound Ailments": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportUnboundAilments",
+   "variantId": "SupportUnboundAilments"
+  },
+  "Unearth": {
+   "gemId": "Metadata/Items/Gems/SkillGemUnearth",
+   "variantId": "Unearth"
+  },
+  "Unholy Trinity": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportUnholyTrinity",
+   "variantId": "SupportUnholyTrinity"
+  },
+  "Unleash": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportUnleash",
+   "variantId": "SupportUnleash"
+  },
+  "Urgent Orders": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportUrgentOrders",
+   "variantId": "SupportUrgentOrders"
+  },
+  "Vaal Absolution": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalAbsolution",
+   "variantId": "VaalAbsolution"
+  },
+  "Vaal Animate Weapon": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalAnimateWeapon",
+   "variantId": "VaalAnimateWeapon"
+  },
+  "Vaal Arc": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalArc",
+   "variantId": "VaalArc"
+  },
+  "Vaal Arctic Armour": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalArcticArmour",
+   "variantId": "VaalArcticArmour"
+  },
+  "Vaal Blade Flurry": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalBladeFlurry",
+   "variantId": "VaalBladeFlurry"
+  },
+  "Vaal Blade Vortex": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalBladeVortex",
+   "variantId": "VaalBladeVortex"
+  },
+  "Vaal Blight": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalBlight",
+   "variantId": "VaalBlight"
+  },
+  "Vaal Breach": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalPortal",
+   "variantId": "VaalPortal"
+  },
+  "Vaal Burning Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalBurningArrow",
+   "variantId": "VaalBurningArrow"
+  },
+  "Vaal Caustic Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalCausticArrow",
+   "variantId": "VaalCausticArrow"
+  },
+  "Vaal Clarity": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalClarity",
+   "variantId": "VaalClarity"
+  },
+  "Vaal Cleave": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalCleave",
+   "variantId": "VaalCleave"
+  },
+  "Vaal Cold Snap": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalColdSnap",
+   "variantId": "VaalColdSnap"
+  },
+  "Vaal Cyclone": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalCyclone",
+   "variantId": "VaalCyclone"
+  },
+  "Vaal Detonate Dead": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalDetonateDead",
+   "variantId": "VaalDetonateDead"
+  },
+  "Vaal Discipline": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalDiscipline",
+   "variantId": "VaalDiscipline"
+  },
+  "Vaal Domination": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalDomination",
+   "variantId": "VaalDomination"
+  },
+  "Vaal Double Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalDoubleStrike",
+   "variantId": "VaalDoubleStrike"
+  },
+  "Vaal Earthquake": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalEarthquake",
+   "variantId": "VaalEarthquake"
+  },
+  "Vaal Fireball": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalFireball",
+   "variantId": "VaalFireball"
+  },
+  "Vaal Firestorm": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalFirestorm",
+   "variantId": "VaalFirestorm"
+  },
+  "Vaal Flameblast": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalFlameblast",
+   "variantId": "VaalFlameblast"
+  },
+  "Vaal Flicker Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalFlickerStrike",
+   "variantId": "VaalFlickerStrike"
+  },
+  "Vaal Glacial Hammer": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalGlacialHammer",
+   "variantId": "VaalGlacialHammer"
+  },
+  "Vaal Grace": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalGrace",
+   "variantId": "VaalGrace"
+  },
+  "Vaal Ground Slam": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalGroundSlam",
+   "variantId": "VaalGroundSlam"
+  },
+  "Vaal Haste": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalHaste",
+   "variantId": "VaalHaste"
+  },
+  "Vaal Ice Nova": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalIceNova",
+   "variantId": "VaalIceNova"
+  },
+  "Vaal Ice Shot": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalIceShot",
+   "variantId": "VaalIceShot"
+  },
+  "Vaal Immortal Call": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalImmortalCall",
+   "variantId": "VaalImmortalCall"
+  },
+  "Vaal Impurity of Fire": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalImpurityOfFire",
+   "variantId": "VaalImpurityOfFire"
+  },
+  "Vaal Impurity of Ice": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalImpurityOfIce",
+   "variantId": "VaalImpurityOfIce"
+  },
+  "Vaal Impurity of Lightning": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalImpurityOfLightning",
+   "variantId": "VaalImpurityOfLightning"
+  },
+  "Vaal Lightning Arrow": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalLightningArrow",
+   "variantId": "VaalLightningArrow"
+  },
+  "Vaal Lightning Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalLightningStrike",
+   "variantId": "VaalLightningStrike"
+  },
+  "Vaal Lightning Trap": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalLightningTrap",
+   "variantId": "VaalLightningTrap"
+  },
+  "Vaal Lightning Warp": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalLightningWarp",
+   "variantId": "VaalLightningWarp"
+  },
+  "Vaal Molten Shell": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalMoltenShell",
+   "variantId": "VaalMoltenShell"
+  },
+  "Vaal Molten Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalMoltenStrike",
+   "variantId": "VaalMoltenStrike"
+  },
+  "Vaal Power Siphon": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalPowerSiphon",
+   "variantId": "VaalPowerSiphon"
+  },
+  "Vaal Rain of Arrows": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalRainOfArrows",
+   "variantId": "VaalRainOfArrows"
+  },
+  "Vaal Reap": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalReap",
+   "variantId": "VaalReap"
+  },
+  "Vaal Reave": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalReave",
+   "variantId": "VaalReave"
+  },
+  "Vaal Rejuvenation Totem": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalRejuvenationTotem",
+   "variantId": "VaalRejuvenationTotem"
+  },
+  "Vaal Righteous Fire": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalRighteousFire",
+   "variantId": "VaalRighteousFire"
+  },
+  "Vaal Sacrifice": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportVaalSacrifice",
+   "variantId": "SupportVaalSacrifice"
+  },
+  "Vaal Smite": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalSmite",
+   "variantId": "VaalSmite"
+  },
+  "Vaal Spark": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalSpark",
+   "variantId": "VaalSpark"
+  },
+  "Vaal Spectral Throw": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalSpectralThrow",
+   "variantId": "VaalSpectralThrow"
+  },
+  "Vaal Storm Call": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalStormCall",
+   "variantId": "VaalStormCall"
+  },
+  "Vaal Summon Skeletons": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalSummonSkeletons",
+   "variantId": "VaalSummonSkeletons"
+  },
+  "Vaal Temptation": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportVaalTemptation",
+   "variantId": "SupportVaalTemptation"
+  },
+  "Vaal Venom Gyre": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalVenomGyre",
+   "variantId": "VaalVenomGyre"
+  },
+  "Vaal Volcanic Fissure": {
+   "gemId": "Metadata/Items/Gems/SkillGemVaalVolcanicFissure",
+   "variantId": "VaalVolcanicFissure"
+  },
+  "Vampiric Link": {
+   "gemId": "Metadata/Items/Gems/SkillGemVampiricLink",
+   "variantId": "VampiricLink"
+  },
+  "Vengeful Cry": {
+   "gemId": "Metadata/Items/Gems/SkillGemVengefulCry",
+   "variantId": "VengefulCry"
+  },
+  "Venom Gyre": {
+   "gemId": "Metadata/Items/Gems/SkillGemVenomGyre",
+   "variantId": "VenomGyre"
+  },
+  "Vicious Projectiles": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportViciousProjectiles",
+   "variantId": "SupportViciousProjectiles"
+  },
+  "Vigilant Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemVigilantStrike",
+   "variantId": "VigilantStrike"
+  },
+  "Vile Toxins": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportVileToxins",
+   "variantId": "SupportVileToxins"
+  },
+  "Viper Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemViperStrike",
+   "variantId": "ViperStrike"
+  },
+  "Viper Strike of the Mamba": {
+   "gemId": "Metadata/Items/Gems/SkillGemViperStrikeAltX",
+   "variantId": "ViperStrikeAltX"
+  },
+  "Vitality": {
+   "gemId": "Metadata/Items/Gems/SkillGemVitality",
+   "variantId": "Vitality"
+  },
+  "Void Manipulation": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportVoidManipulation",
+   "variantId": "SupportVoidManipulation"
+  },
+  "Void Shockwave": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportVoidShockwave",
+   "variantId": "SupportVoidShockwave"
+  },
+  "Void Sphere": {
+   "gemId": "Metadata/Items/Gems/SkillGemVoidSphere",
+   "variantId": "VoidSphere"
+  },
+  "Void Sphere of Rending": {
+   "gemId": "Metadata/Items/Gems/SkillGemVoidSphereAltX",
+   "variantId": "VoidSphereAltX"
+  },
+  "Voidstorm": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportVoidstorm",
+   "variantId": "SupportVoidstorm"
+  },
+  "Volatile Dead": {
+   "gemId": "Metadata/Items/Gems/SkillGemVolatileDead",
+   "variantId": "VolatileDead"
+  },
+  "Volatile Dead of Confinement": {
+   "gemId": "Metadata/Items/Gems/SkillGemVolatileDeadAltX",
+   "variantId": "VolatileDeadAltX"
+  },
+  "Volatile Dead of Seething": {
+   "gemId": "Metadata/Items/Gems/SkillGemVolatileDeadAltY",
+   "variantId": "VolatileDeadAltY"
+  },
+  "Volatility": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportVolatility",
+   "variantId": "SupportVolatility"
+  },
+  "Volcanic Fissure": {
+   "gemId": "Metadata/Items/Gems/SkillGemVolcanicFissure",
+   "variantId": "VolcanicFissure"
+  },
+  "Volcanic Fissure of Snaking": {
+   "gemId": "Metadata/Items/Gems/SkillGemVolcanicFissureAltX",
+   "variantId": "VolcanicFissureAltX"
+  },
+  "Volley": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportVolley",
+   "variantId": "SupportVolley"
+  },
+  "Voltaxic Burst": {
+   "gemId": "Metadata/Items/Gems/SkillGemVoltaxicBurst",
+   "variantId": "VoltaxicBurst"
+  },
+  "Vortex": {
+   "gemId": "Metadata/Items/Gems/SkillGemVortex",
+   "variantId": "Vortex"
+  },
+  "Vortex of Projection": {
+   "gemId": "Metadata/Items/Gems/SkillGemVortexAltX",
+   "variantId": "VortexAltX"
+  },
+  "Vulnerability": {
+   "gemId": "Metadata/Items/Gems/SkillGemVulnerability",
+   "variantId": "Vulnerability"
+  },
+  "Wall of Force": {
+   "gemId": "Metadata/Items/Gems/SkillGemWallOfForce",
+   "variantId": "WallOfForce"
+  },
+  "War Banner": {
+   "gemId": "Metadata/Items/Gems/SkillGemWarBanner",
+   "variantId": "WarBanner"
+  },
+  "Warlord's Mark": {
+   "gemId": "Metadata/Items/Gems/SkillGemWarlordsMark",
+   "variantId": "WarlordsMark"
+  },
+  "Wave of Conviction": {
+   "gemId": "Metadata/Items/Gems/SkillGemWaveOfConviction",
+   "variantId": "WaveOfConviction"
+  },
+  "Wave of Conviction of Trarthus": {
+   "gemId": "Metadata/Items/Gems/SkillGemWaveOfConvictionAltY",
+   "variantId": "WaveOfConvictionAltY"
+  },
+  "Whirling Blades": {
+   "gemId": "Metadata/Items/Gems/SkillGemWhirlingBlades",
+   "variantId": "WhirlingBlades"
+  },
+  "Wild Strike": {
+   "gemId": "Metadata/Items/Gems/SkillGemWildStrike",
+   "variantId": "WildStrike"
+  },
+  "Wild Strike of Extremes": {
+   "gemId": "Metadata/Items/Gems/SkillGemWildStrikeAltX",
+   "variantId": "WildStrikeAltX"
+  },
+  "Windburst": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportWindburst",
+   "variantId": "SupportWindburst"
+  },
+  "Winter Orb": {
+   "gemId": "Metadata/Items/Gems/SkillGemWinterOrb",
+   "variantId": "WinterOrb"
+  },
+  "Wintertide Brand": {
+   "gemId": "Metadata/Items/Gems/SkillGemWintertideBrand",
+   "variantId": "WintertideBrand"
+  },
+  "Wither": {
+   "gemId": "Metadata/Items/Gems/SkillGemWither",
+   "variantId": "Wither"
+  },
+  "Withering Step": {
+   "gemId": "Metadata/Items/Gems/SkillGemWitheringStep",
+   "variantId": "WitheringStep"
+  },
+  "Withering Touch": {
+   "gemId": "Metadata/Items/Gems/SkillGemSupportWitheringTouch",
+   "variantId": "SupportWitheringTouch"
+  },
+  "Wrath": {
+   "gemId": "Metadata/Items/Gems/SkillGemWrath",
+   "variantId": "Wrath"
+  },
+  "Zealotry": {
+   "gemId": "Metadata/Items/Gems/SkillGemZealotry",
+   "variantId": "Zealotry"
+  }
+ }
+}

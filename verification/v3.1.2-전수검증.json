@@ -1,0 +1,37 @@
+{
+ "skills": {
+  "skills": 561,
+  "combos": 1122,
+  "seconds": 117.0,
+  "ascendancy_mismatch": [],
+  "gem_guardrail": [],
+  "pob_problems": []
+ },
+ "prices": {
+  "league": "Covens",
+  "status": "priced",
+  "divine_rate": 91.2,
+  "total_chaos": 12766.7,
+  "items": [
+   {
+    "name": "성운",
+    "chaos": 30.0,
+    "divine": 0.33
+   },
+   {
+    "name": "마법사의 피",
+    "chaos": 12206.0,
+    "divine": 133.84
+   },
+   {
+    "name": "종자",
+    "chaos": 530.7,
+    "divine": 5.82
+   }
+  ]
+ },
+ "defense_samples": {
+  "Righteous Fire": "방어도",
+  "Summon Holy Relic of Conviction": "방어도 + 에너지 보호막"
+ }
+}

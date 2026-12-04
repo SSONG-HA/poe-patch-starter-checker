@@ -1174,3 +1174,56 @@
   .w1-master { max-height: 460px; min-height: 380px; }
   .w1-detail { min-height: 360px; }
 }
+
+/* ---------------------------------------------------------------- v3.1.2
+   방어구 베이스 · 액트 빌드업 블록 */
+.w2-defense {
+  margin-top: 12px;
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: linear-gradient(180deg, rgba(212, 175, 55, .07), rgba(212, 175, 55, .02));
+}
+.w2-defense .df-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--text); }
+.w2-defense .df-head svg { width: 15px; height: 15px; flex: none; }
+.w2-defense .df-pick { font-weight: 750; color: var(--gold); font-size: 13px; }
+.w2-defense .df-bases { font-size: 12px; color: var(--text-soft); }
+.w2-defense .df-src { margin-left: auto; font-size: 10.5px; color: var(--muted); border: 1px solid var(--line-soft); border-radius: 999px; padding: 1px 8px; }
+.w2-defense .df-tip { margin-top: 7px; font-size: 12px; color: var(--text-soft); line-height: 1.65; }
+.w2-defense .df-detail { margin-top: 5px; font-size: 10.5px; color: var(--muted); }
+
+.w3-buildup {
+  border: 1px solid rgba(212, 175, 55, .35);
+  border-radius: 12px;
+  padding: 12px 13px;
+  margin-bottom: 12px;
+  background: rgba(212, 175, 55, .05);
+}
+.w3-buildup .bd-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.w3-buildup .bd-badge {
+  background: var(--gold); color: #16130a; font-weight: 800; font-size: 11.5px;
+  border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+}
+.w3-buildup .bd-src { font-size: 10.5px; color: var(--muted); }
+.w3-buildup .bd-why { font-size: 12px; color: var(--text); line-height: 1.65; }
+.w3-buildup .bd-why b { color: var(--gold); margin-right: 5px; font-weight: 700; }
+.w3-buildup .bd-node { margin-top: 5px; font-size: 11.5px; color: var(--text-soft); line-height: 1.6; }
+.w3-buildup .bd-steps { margin-top: 9px; display: flex; flex-direction: column; gap: 5px; }
+.w3-buildup .bd-step { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; }
+.w3-buildup .bd-lv {
+  min-width: 88px; color: var(--gold-dim); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.w3-buildup .bd-gems { color: var(--text); display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.w3-buildup .bd-gem { background: rgba(255, 255, 255, .05); border-radius: 6px; padding: 1px 7px; }
+.w3-buildup .bd-gems i { color: var(--muted); font-style: normal; }
+.w3-buildup .bd-note { color: var(--muted); font-size: 10.5px; }
+.w3-buildup .bd-also { margin-top: 9px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.w3-buildup .bd-also .bd-k { font-size: 10.5px; color: var(--gold-dim); font-weight: 700; margin-right: 2px; }
+.w3-buildup .bd-swap {
+  margin-top: 10px; border-top: 1px dashed rgba(212, 175, 55, .3); padding-top: 9px;
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 11.5px;
+}
+.w3-buildup .bd-swap-badge { color: #7fd3a2; font-weight: 800; }
+.w3-buildup .bd-swap-at { color: var(--text); font-weight: 650; }
+.w3-buildup .bd-swap-txt { color: var(--text-soft); line-height: 1.6; }

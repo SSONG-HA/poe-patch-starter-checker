@@ -88,10 +88,15 @@ def test_acts13_and_410_have_no_variant_or_late_gems():
 
 
 def test_variant_main_gem_swaps_to_base_in_early_acts():
+    """변성 젬 → 기본 젬 치환은 그대로 (v3.1.2 부터는 빌드업이 먼저다 — test_v312 참고)."""
+    chip = leveling.main_chip("Boneshatter of Complex Trauma", "acts13")
+    assert chip.name == "Boneshatter"
+    assert chip.original == "Boneshatter of Complex Trauma"
+    # 28레벨 젬은 액트 1~3 주력으로 놓지 않는다 — 빌드업 스킬이 앞에 온다.
     skill = skilldb.get_skill("poe1", "Boneshatter of Complex Trauma")
-    links = leveling.links_for(skill, "acts13")
-    assert links["gems"][0]["name"] == "Boneshatter"
-    assert links["gems"][0]["original"] == "Boneshatter of Complex Trauma"
+    links = leveling.links_for(skill, "acts13", class_name="Marauder")
+    assert links["gems"][0]["name"] == "Ground Slam"
+    assert links["buildup"]["target"] == "Boneshatter of Complex Trauma"
 
 
 def test_late_variant_is_flagged_in_endgame():

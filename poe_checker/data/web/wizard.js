@@ -627,6 +627,7 @@
           </div>
         </div>
         <div class="w2-summary"><b>맵핑</b> ${esc(st.mapping || '–')}<br><b>보스전</b> ${esc(st.bossing || '–')}</div>
+        ${defenseCard(d.defense)}
         ${(st.red_flags || []).length ? `<ul class="w2-flags">${st.red_flags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
       </section>
 
@@ -749,11 +750,53 @@
     }
   }
 
+  function defenseCard(row) {
+    if (!row || !row.label) return '';
+    return `<div class="w2-defense">
+      <div class="df-head">${icon('i-shield', 15)} <b>방어구 베이스</b>
+        <span class="df-pick">${esc(row.label)}</span>
+        <span class="df-bases">${esc(row.bases || '')}</span>
+        <span class="df-src">${esc(row.source || '')}</span>
+      </div>
+      <div class="df-tip">${esc(row.tip || '')}</div>
+      ${row.detail ? `<div class="df-detail">${esc(row.detail)}</div>` : ''}
+    </div>`;
+  }
+
+  function buildupBlock(b) {
+    if (!b) return '';
+    const steps = (b.steps || []).map((row) => `
+      <div class="bd-step">
+        <span class="bd-lv">${esc(row.lv)}</span>
+        <span class="bd-gems">${(row.gems || []).map((g) =>
+          `<span class="bd-gem">${esc(g.dots || '')} ${esc(g.name_ko)}</span>`).join('<i>→</i>')}</span>
+        ${row.note ? `<span class="bd-note">${esc(row.note)}</span>` : ''}
+      </div>`).join('');
+    const also = (b.also || []).map((g) => gemChip(g)).join('');
+    return `
+      <div class="w3-buildup">
+        <div class="bd-head">
+          <span class="bd-badge">${esc(b.badge || '🛠️ 초반 빌드업 스킬 (전환 전)')}</span>
+          <span class="bd-src">${esc(b.source_label || '')}</span>
+        </div>
+        <div class="bd-why"><b>왜 이 스킬로 미나</b> ${esc(b.why || '')}</div>
+        ${b.node_reason ? `<div class="bd-node">${esc(b.node_reason)}</div>` : ''}
+        ${steps ? `<div class="bd-steps">${steps}</div>` : ''}
+        ${also ? `<div class="bd-also"><span class="bd-k">함께 쓰는 스킬</span>${also}</div>` : ''}
+        <div class="bd-swap">
+          <span class="bd-swap-badge">${esc(b.swap_badge || '🔄 전환 조건')}</span>
+          ${b.swap_at ? `<span class="bd-swap-at">${esc(b.swap_at)}</span>` : ''}
+          <span class="bd-swap-txt">${esc(b.swap_text || '')}</span>
+        </div>
+      </div>`;
+  }
+
   function gemChip(g) {
     const dots = (g.colors || []).map((c) => `<i class="socket s-${esc(c)}" title="${esc(g.color_ko || '')}"></i>`).join('');
     const cls = g.support ? 'gem-chip support' : 'gem-chip main';
+    const supportMark = g.support && !String(g.name_ko || '').endsWith('보조') ? '<em>보조</em>' : '';
     return `<span class="${cls}" title="${esc(g.name)}${g.badge ? ' · ' + esc(g.badge) : ''}">
-      ${dots}<b>${esc(g.name_ko)}</b>${g.support ? '<em>보조</em>' : ''}
+      ${dots}<b>${esc(g.name_ko)}</b>${supportMark}
       ${g.badge ? `<span class="gem-badge">${esc(g.badge)}</span>` : ''}
       ${g.note ? `<span class="gem-src">${esc(g.note)}</span>` : ''}
     </span>`;
@@ -798,6 +841,10 @@
         <details class="w3-acc" open>
           <summary>${icon('i-diamond', 14)} 코어 구성 · 예상 비용</summary>
           ${coreBlock(g)}
+        </details>
+        <details class="w3-acc" open>
+          <summary>${icon('i-shield', 14)} 방어구 베이스 (방어도 · 회피 · 에쉴)</summary>
+          ${defenseCard(g.defense)}
         </details>
         <details class="w3-acc">
           <summary>${icon('i-book', 14)} 액트별 젬 입수처</summary>
@@ -864,8 +911,10 @@
         </div>
         <div class="w3-stage-grid">
           <div class="w3-links">
+            ${buildupBlock(links.buildup)}
             <div class="w3-sub-h">이 단계 스킬 링크 <span>${esc(links.label || '')}</span></div>
             <div class="gem-row">${gems || '<span class="wiz-col-empty">링크 정보가 없습니다.</span>'}</div>
+            ${links.availability && !links.buildup ? `<div class="w3-socket-tip">${icon('i-info', 13)} ${esc(links.availability)}</div>` : ''}
             ${links.note ? `<div class="w3-socket-tip">${icon('i-info', 13)} ${esc(links.note)}</div>` : ''}
             <ul class="w3-notes">${(stage.notes || []).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
             <div class="w3-sub-h">전환 타이밍</div>

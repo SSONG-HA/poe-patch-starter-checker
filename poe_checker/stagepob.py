@@ -13,10 +13,12 @@ PoB 파일 하나에는 트리 세트(`<Spec>`)가 여러 개일 수도, 하나�
 from __future__ import annotations
 
 import copy
+import json
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from functools import lru_cache
 
-from . import datafiles, pob, pob_stages, treegraph
+from . import datafiles, korean, pob, pob_stages, treegraph
 
 STAGE_SPECS = (
     {"key": "acts13", "label": "액트 1~3", "level": "1~30레벨", "build_level": 28,
@@ -74,11 +76,21 @@ def _read_specs(root: ET.Element) -> list[_Spec]:
 
 
 def _class_name(root: ET.Element, ascendancy: str = "") -> str:
+    """화면에서 고른 전직이 있으면 그 직업이 우선이다(PoB 파일의 직업보다 먼저)."""
+    if ascendancy:
+        picked = treegraph.class_of(ascendancy)
+        if picked:
+            return picked
     build = root.find("Build")
     name = (build.get("className") if build is not None else "") or ""
     if name:
         return name
     return treegraph.class_of(ascendancy)
+
+
+def _xml_class(root: ET.Element) -> str:
+    build = root.find("Build")
+    return ((build.get("className") if build is not None else "") or "").strip()
 
 
 def _pick(specs: list[_Spec], stage: dict, final: _Spec | None) -> tuple[_Spec | None, str]:
@@ -107,7 +119,53 @@ def _generated_spec(final: _Spec, nodes: list[str], title: str) -> ET.Element:
     return element
 
 
-def _encode(root: ET.Element, spec: ET.Element, level: int | None) -> str:
+# 빌드업 구간 PoB 코드에 넣는 젬 레벨(캐릭터 레벨에 맞춘 어림값)
+_GEM_LEVEL = {"acts13": 10, "acts410": 18}
+
+
+@lru_cache(maxsize=1)
+def _gem_ids() -> dict:
+    path = datafiles.DATA_DIR / "gem_ids.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("gems") or {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _gem_element(name: str, level: int) -> ET.Element:
+    row = _gem_ids().get(name) or {}
+    variant = row.get("variantId") or name
+    return ET.Element("Gem", {
+        "count": "1", "enableGlobal1": "true", "enableGlobal2": "true",
+        "enabled": "true", "gemId": row.get("gemId") or "",
+        "level": str(level), "nameSpec": name, "quality": "0",
+        "skillId": variant, "variantId": variant,
+    })
+
+
+def _skills_element(skills: dict, level: int) -> ET.Element:
+    """빌드업 스킬 세트 — 주력 + 보조 링크, 함께 쓰는 스킬은 따로 한 칸씩."""
+    element = ET.Element("Skills", {"activeSkillSet": "1"})
+    skill_set = ET.SubElement(element, "SkillSet",
+                              {"id": "1", "title": skills.get("title") or "레벨링"})
+    main = ET.SubElement(skill_set, "Skill",
+                         {"enabled": "true", "label": "", "mainActiveSkill": "1"})
+    main.append(_gem_element(skills["main"], level))
+    for support in skills.get("supports") or []:
+        main.append(_gem_element(support, level))
+    for extra in skills.get("also") or []:
+        if extra == skills["main"]:
+            continue
+        group = ET.SubElement(skill_set, "Skill", {"enabled": "true", "label": ""})
+        group.append(_gem_element(extra, level))
+    return element
+
+
+def _encode(root: ET.Element, spec: ET.Element, level: int | None,
+            skills: dict | None = None, gem_level: int = 20,
+            class_name: str = "", ascendancy: str = "") -> str:
     tree = root.find("Tree")
     for child in list(tree.findall("Spec")):
         tree.remove(child)
@@ -116,6 +174,30 @@ def _encode(root: ET.Element, spec: ET.Element, level: int | None) -> str:
     build = root.find("Build")
     if build is not None and level:
         build.set("level", str(level))
+    # 사용자가 고른 전직으로 못박는다 — 다른 직업 PoB 를 뼈대로 썼을 때
+    # PoB 를 열면 어쌔신으로 뜨던 문제(v3.1.2 정우 님 제보)를 막는다.
+    if build is not None and class_name:
+        build.set("className", class_name)
+    if build is not None and ascendancy:
+        class_id = treegraph.class_id(class_name)
+        asc_id = treegraph.ascend_class_id(ascendancy)
+        if class_id is not None:
+            build.set("classId", str(class_id))
+        if asc_id is not None:
+            build.set("ascendClassId", str(asc_id))
+        build.set("ascendClassName", ascendancy)
+        if class_id is not None:
+            spec.set("classId", str(class_id))
+        if asc_id is not None:
+            spec.set("ascendClassId", str(asc_id))
+    if skills and skills.get("main"):
+        old_skills = root.find("Skills")
+        index = list(root).index(old_skills) if old_skills is not None else len(root)
+        if old_skills is not None:
+            root.remove(old_skills)
+        root.insert(index, _skills_element(skills, gem_level))
+        if build is not None:
+            build.set("mainSocketGroup", "1")
     xml = ET.tostring(root, encoding="unicode")
     if not xml.lstrip().startswith("<?xml"):
         xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + xml
@@ -123,7 +205,8 @@ def _encode(root: ET.Element, spec: ET.Element, level: int | None) -> str:
 
 
 def plan(xml: str, *, ascendancy: str = "", game: str = datafiles.GAME_POE1,
-         skeleton: bool = False) -> dict:
+         skeleton: bool = False, skills_by_stage: dict | None = None,
+         author_ok: bool = True) -> dict:
     """PoB XML → 5단계 계획(코드 포함)."""
     key_game = datafiles.normalize_game(game)
     try:
@@ -133,12 +216,18 @@ def plan(xml: str, *, ascendancy: str = "", game: str = datafiles.GAME_POE1,
     specs = _read_specs(root)
     final = max(specs, key=lambda s: s.points) if specs else None
     class_name = _class_name(root, ascendancy)
+    file_class = _xml_class(root)
+    # 파일의 직업이 화면에서 고른 직업과 다르면, 제작자 트리 세트를 그대로 쓰면 안 된다
+    # (다른 직업 시작 노드에서 끊긴 트리가 열린다). 이때는 고른 직업 기준으로 다시 만든다.
+    mismatched = bool(file_class and class_name and file_class != class_name)
     tree = treegraph.graph()
     start = tree.start_node(class_name) if (tree and key_game == datafiles.GAME_POE1) else ""
 
     stages: list[dict] = []
     for stage in STAGE_SPECS:
         chosen, kind = _pick(specs, stage, final)
+        if mismatched or not author_ok:
+            chosen, kind = None, "generated"
         nodes: list[str] = []
         title = ""
         points = 0
@@ -156,7 +245,10 @@ def plan(xml: str, *, ascendancy: str = "", game: str = datafiles.GAME_POE1,
         if not nodes or kind in ("generated",):
             generated = []
             if start and final is not None and key_game == datafiles.GAME_POE1:
-                generated = treegraph.progressive_nodes(final.nodes, start, stage["budget"], tree)
+                # 예산이 없는 하이엔드도 「연결된」 트리로 만든다(다른 스킬 빌드에서 빌려온
+                # 최종 트리를 그대로 쓰면 시작 노드에서 끊긴 채 열린다).
+                budget = stage["budget"] if stage["budget"] is not None else max(1, final.points)
+                generated = treegraph.progressive_nodes(final.nodes, start, budget, tree)
             if not generated:
                 # 생성할 수 없으면 최종 트리를 그대로(정직하게 표시)
                 if final is None:
@@ -187,10 +279,18 @@ def plan(xml: str, *, ascendancy: str = "", game: str = datafiles.GAME_POE1,
                                               and (root.find("Build").get("level") or "").isdigit())
                                           else None)
         try:
-            code = _encode(copy.deepcopy(root), copy.deepcopy(spec_element), level)
+            skills = (skills_by_stage or {}).get(stage["key"])
+            code = _encode(copy.deepcopy(root), copy.deepcopy(spec_element), level, skills,
+                           _GEM_LEVEL.get(stage["key"], 20), class_name, ascendancy)
         except Exception:  # noqa: BLE001 - 한 단계 실패가 전체를 막지 않게
             code = ""
             note = "이 단계 PoB 코드를 만들지 못했습니다."
+        if skills and code:
+            def _ko(name: str) -> str:
+                return korean.translate_name(datafiles.GAME_POE1, name) or name
+            names = " + ".join([_ko(skills["main"])] + [_ko(s) for s in (skills.get("supports") or [])])
+            note = (note + " " if note else "") + (
+                f"스킬은 이 구간 빌드업 구성으로 넣었습니다 — {names}.")
         stages.append({
             "key": stage["key"],
             "label": stage["label"],
