@@ -2,7 +2,7 @@
  "skills": {
   "skills": 561,
   "combos": 1122,
-  "seconds": 117.0,
+  "seconds": 119.6,
   "ascendancy_mismatch": [],
   "gem_guardrail": [],
   "pob_problems": []
@@ -11,22 +11,22 @@
   "league": "Covens",
   "status": "priced",
   "divine_rate": 91.2,
-  "total_chaos": 12766.7,
+  "total_chaos": 12781.0,
   "items": [
    {
     "name": "성운",
-    "chaos": 30.0,
+    "chaos": 29.7,
     "divine": 0.33
    },
    {
     "name": "마법사의 피",
-    "chaos": 12206.0,
-    "divine": 133.84
+    "chaos": 12220.0,
+    "divine": 133.99
    },
    {
     "name": "종자",
-    "chaos": 530.7,
-    "divine": 5.82
+    "chaos": 531.3,
+    "divine": 5.83
    }
   ]
  },
